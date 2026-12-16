@@ -1,0 +1,20 @@
+# Fichiers personnels (voir CLAUDE.md)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Données : jamais dans le dépôt
+*.csv
+*.xlsx
+exports/
+output/
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
