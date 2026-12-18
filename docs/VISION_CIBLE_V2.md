@@ -1,14 +1,14 @@
 # Vision cible de la V2
 
-*Proposition du 17/12/2026, rédigée par Nicolas avec Claude, **à valider avec Baptiste**. Une fois validée, elle intègre le backlog de la V1 partagé par Baptiste (ajout du 18/12, voir la partie 12) et sert de base au cadrage de tous les tickets (`/cadrer`), avant tout développement. Elle ne remplace ni `DECISIONS.md` (qui fait foi sur les décisions) ni `FEUILLE_DE_ROUTE.md` (qui sera mise à jour à partir de la partie 10).*
+*Proposition du 17/12/2026, rédigée par Nicolas avec Claude, **relue par Baptiste le 18/12** (ses réponses sont dans la partie 11 et reportées dans le texte). Une fois validée, elle intègre le backlog de la V1 partagé par Baptiste (ajout du 18/12, voir la partie 12) et sert de base au cadrage de tous les tickets (`/cadrer`), avant tout développement. Elle ne remplace ni `DECISIONS.md` (qui fait foi sur les décisions) ni `FEUILLE_DE_ROUTE.md` (qui sera mise à jour à partir de la partie 10).*
 
-**Comment relire ce document.** Les parties 1 à 9 décrivent la cible. La partie 10 propose le découpage en tickets, son ordre et sa charge. La partie 12 montre ce que devient chaque élément du backlog de Baptiste. La partie 11 liste ce que Baptiste doit trancher ou compléter : c'est par elle qu'il faut commencer si le temps manque.
+**Comment relire ce document.** Les parties 1 à 9 décrivent la cible. La partie 10 propose le découpage en tickets, son ordre et sa charge. La partie 12 montre ce que devient chaque élément du backlog de Baptiste. La partie 11 donne les réponses de Baptiste et ce qui reste à trancher.
 
 ---
 
 ## 1. En une page
 
-**Ce que la V2 doit permettre au lancement** (SGCD de l'Aisne et personnels de l'Université Gustave Eiffel, prévu en janvier 2027) :
+**Ce que la V2 doit permettre au lancement** (SGCD de l'Aisne et personnels de l'Université Gustave Eiffel ; janvier 2027 est une cible, pas une date fixe : elle s'adapte à l'avancement) :
 
 1. Un agent se connecte par **ProConnect**, remplit le **formulaire**, voit son **bilan** et ses **alternatives** avec une **carte**, est **mis en relation** avec des collègues compatibles, et retrouve tout cela dans un espace permanent.
 2. L'équipe gère les données dans un **Grist V2 propre**, qui rend les mêmes services que la base V1, sans ses défauts.
@@ -116,7 +116,7 @@ Règles de construction :
 
 `Parametres` est la seule table que l'équipe modifie et que les calculs lisent : changer le coût au kilomètre s'y fait en une ligne, avec sa source. Une modification y est une décision : elle se note dans `DECISIONS.md`.
 
-Pages prévues pour l'équipe dans le document : agents par site, bilans, mises en relation en attente, e-mails en échec, paramètres.
+Pages de l'équipe (Baptiste, 18/12) : **on n'en prépare pas à l'avance**. L'équipe crée ses vues filtrées dans Grist selon ses besoins, comme en V1. Une seule page de contrôle est prévue, pour déboguer : nombre de répondants et cellules vides.
 
 ### 3.4 Tableau de bord des référents
 
@@ -140,7 +140,13 @@ Indicateurs proposés. Tous sont des totaux, masqués sous 5 agents.
 | Changement | Taux de changement déclaré, par mode adopté ou envisagé (objectif 6 %) | Objectif | Après U4 |
 | Changement | Mode identifié des bénéficiaires du forfait (objectif 40 %) | Objectif | Après U3 |
 
-C'est beaucoup pour un premier tableau de bord : la question E (partie 11) demande à Baptiste d'en retenir 4 à 6 pour le lancement.
+**Retenus par Baptiste pour le lancement (18/12)** : d'abord un bilan, puis une projection.
+
+- Bilan : parts modales des répondants ; coût moyen par mode ; émissions de CO₂ totales par mode ; nombre de demandes de forfait mobilités durables et de remboursements TC, par mode.
+- Projection : le potentiel de report modal, c'est-à-dire vers quoi le service oriente les agents, et aussi ce qu'il est inutile de proposer (par exemple des actions vélo si tous les agents sont à plus de 10 km).
+- En plus, sans carte : un tableau des trajets regroupés pour les autorités organisatrices (communes d'origine, nombre d'agents, mode réaliste), avec le seuil de 5 (question M).
+
+Point à régler au cadrage : le forfait et le remboursement TC ne sont connus que si le formulaire les demande à l'agent, comme en V1. La question ne figure pas dans les étapes du formulaire relues pour cette vision.
 
 **Accès par site.** Le backlog décrit le mécanisme : une table des référents autorisés (adresse e-mail et site), utilisée par les règles d'accès de Grist pour ne montrer à chacun que les lignes de son site. C'est ce que l'essai RF0 doit valider, avec deux autres points : le widget fonctionne-t-il pour un compte en lecture seule, non propriétaire (en V1, les graphiques étaient vides pour un invité, cause jamais établie) ; les référents peuvent-ils se connecter au Grist de l'incubateur.
 
@@ -152,7 +158,7 @@ Pile décidée : un serveur Python qui affiche les écrans DSFR, hébergé sur S
 
 | Écran | Ce que l'agent y fait | Données dynamiques | Carte |
 |---|---|---|---|
-| Accueil (public) | Comprend le service, clique « Faire mon bilan » | Chiffres du site, si au moins 10 agents | Non |
+| Accueil (public) | Comprend le service, clique « Faire mon bilan » | Moyennes de tous les répondants du service. Pas de chiffres du site : l'agent arrive par un lien générique, on ne sait pas encore d'où il vient (Baptiste, 18/12) | Non |
 | Connexion | Se connecte par ProConnect ; est rattaché à son administration et à son site | Identité ProConnect | Non |
 | Formulaire, 3 étapes | Trajet et semaine type ; horaires et contraintes ; covoiturage et accords | Adresses (Base adresse nationale) | Non |
 | Mon bilan | Voit coût, temps, CO₂ ; corrige son tracé | Bilan calculé | Son tracé seul |
@@ -164,7 +170,7 @@ Pile décidée : un serveur Python qui affiche les écrans DSFR, hébergé sur S
 
 Exigences communes : composants DSFR officiels, mobile et bureau, RGAA dès l'écriture, textes issus du catalogue de la maquette, aucune donnée personnelle dans une adresse web.
 
-**ProConnect.** Développement sur l'environnement d'intégration ; la mise en production attend l'habilitation DataPass (demande déposée par Baptiste). Deux vérifications restent à faire : comment se connectent les personnels de l'UGE, et si l'organisation fournie par ProConnect suffit à rattacher l'agent à son administration.
+**ProConnect.** Développement sur l'environnement d'intégration. Correction du 18/12 (Baptiste) : **aucune demande DataPass n'a été déposée** ; seul un compte a été créé sur l'espace partenaire de ProConnect. L'étape suivante est de notre côté : réaliser la connexion (étape 4 du parcours « fournisseur de service », https://partenaires.proconnect.gouv.fr/docs/fournisseur-service), puis demander le passage en production. Deux vérifications restent à faire : comment se connectent les personnels de l'UGE, et si l'organisation fournie par ProConnect suffit à rattacher l'agent à son administration. Question ouverte par Baptiste : la connexion vient-elle avant ou après le bilan (partie 11, question O) ?
 
 ---
 
@@ -176,16 +182,16 @@ Cette partie reprend les lots 2 à 6 de la feuille de route. Règle commune : ch
 |---|---|---|---|---|
 | **Trajets** | Le serveur calcule voiture, vélo (dénivelé, types de voies), TC et vélo + TC | Plus de calcul dans le navigateur ni de clé visible. Temps en voiture avec trafic réel (décidé le 18/11) au lieu d'un facteur multiplicateur. Une absence de réponse TC est dite comme telle, pas comme « pas de TC » | F5 | Choix des services d'itinéraires : zone sensible, car ils reçoivent des coordonnées |
 | **Bilan** | Coût, temps et CO₂ par mois et par an, en coût complet au prix actuel du carburant | Défauts corrigés : coût du vélo, intermodalité, mois de 4 semaines. Une seule valeur par constante | B1, B2 | Sources des coefficients (question 12) |
-| **Éligibilité des modes** | Plusieurs modes proposés à la fois : vélo et vélo électrique jusqu'à 12 km, marche en plus sous 2 km, covoiturage jusqu'à 90 km, TC jusqu'à 2 h | Un seul seuil par mode, à un seul endroit (la V1 en avait trois pour le vélo) | A1 | Seuils de dénivelé (question 7) ; « vélo crédible » (question J) |
+| **Éligibilité des modes** | Plusieurs modes proposés à la fois : vélo et vélo électrique jusqu'à 12 km, marche en plus sous 2 km, covoiturage jusqu'à 90 km, TC jusqu'à 2 h | Un seul seuil par mode, à un seul endroit (la V1 en avait trois pour le vélo) | A1 | Seuils de dénivelé (question 7) |
 | **Gains** | Gain de chaque alternative en euros, temps et CO₂ ; curseur « jours autrement par semaine » ; forfait mobilités durables | Nouveau | A2 | Paliers du forfait à vérifier ; règle de partage des frais de covoiturage |
-| **Mise en relation** | Collègues compatibles jour par jour, selon le rôle, les places, le détour accepté et les horaires souples ; recalcul à chaque inscription | Plus de traitement lancé à la main ; identifiants stables | M1, M2 | Algorithme (question 8) ; ce que voit le collègue (question 9) |
+| **Mise en relation** | Collègues compatibles jour par jour, selon le rôle, les places, le détour accepté et les horaires souples ; recalcul à chaque inscription | Plus de traitement lancé à la main ; identifiants stables | M1, M2 | Matching précis dès le lancement (tronçon commun, détour : Baptiste, 18/12). Reste : la méthode (question 8) ; ce que voit le collègue (question 9) |
 | **Premier trajet** | Proposition datée à un collègue, réponse dans le service, rappel la veille, solution de secours au retour ; premier trajet à vélo accompagné | Remplace l'e-mail de groupe, qui ne déclenchait pas de contact | M3, M4, M5 | Question 9 |
 | **Sans collègue compatible** | Renvoi vers la plateforme de covoiturage du territoire ; alerte quand un collègue compatible s'inscrit | Remplace « voiture sans solution » | M6, M7 | Question 5 |
 | **Mesure** | Une question en un clic à J+7 et J+14 après un engagement, puis M+1, M+3, M+6 | Remplace le questionnaire de juin ; on mesure le comportement déclaré, pas les clics | U1 | Qui reçoit la mesure (question N) |
 
 **Apports du backlog aux calculs**, à confirmer avec Baptiste avant le cadrage :
 
-- **Vélo « crédible »** (A1). Un trajet à vélo n'est proposé comme réaliste que si une part suffisante se fait sur piste cyclable (plus de 50 % dans l'étude reçue le 18/11), et jamais sur chemin non revêtu. Effet : un agent à 8 km sans piste n'est plus compté dans le potentiel vélo.
+- **Vélo « crédible »** (A1). Un trajet à vélo n'est proposé comme réaliste que si une part suffisante se fait sur piste cyclable (plus de 50 % dans l'étude reçue le 18/11), et jamais sur chemin non revêtu. Effet : un agent à 8 km sans piste n'est plus compté dans le potentiel vélo. **Tranché le 18/12 (Baptiste)** : seuil bas pour l'instant, **20 % de piste cyclable** ; le vélo est aussi jugé crédible quand l'économie est forte et qu'il fait gagner du temps sur la voiture.
 - **Nombre d'alternatives pertinentes** (A1, RF3a). Pour chaque autosoliste, combien de modes sont réalistes, avec une tolérance de temps par rapport à la voiture. Premiers chiffres de la V1 (506 autosolistes) : 32 % ont une alternative au moins aussi rapide, 58 % en acceptant 10 minutes de plus.
 - **Coordonnées arrondies** (F5). Si un service d'itinéraires commercial est retenu pour le trafic, on lui envoie des coordonnées arrondies, pas des adresses.
 - **Robots de filtrage** (S9). Les clics faits moins de 30 secondes après la livraison d'un e-mail sont ignorés.
@@ -210,6 +216,13 @@ Ce qu'on reprend de la V1 : le rendu des tracés, la coupure du début du trajet
 **Le référent ne voit aucune carte en V2** (décidé le 18/12) : ni carte du site, ni carte des zones. Il a uniquement son tableau de bord dans Grist. Une carte pour le référent sera étudiée en V3 si le besoin se confirme.
 
 **Point d'attention sur « voir les points et les tracés comme en V1 ».** La V1 montrait des points et des tracés de collègues. La V2 ne peut pas montrer un point sur un domicile ni un tracé individuel à quelqu'un d'autre : c'est la règle de confidentialité du projet. Les cartes de la V2 montrent donc **le tracé de l'agent en entier, et les autres en zones**. Si Baptiste attend autre chose (par exemple une carte de travail pour l'équipe), il faut le dire : ce serait un besoin différent, à cadrer à part.
+
+**Réponse de Baptiste (18/12).** Deux usages de la carte, et deux seulement :
+
+- **l'effet d'entraînement** : montrer à l'agent que des collègues qui habitent près de chez lui (à moins de 5 km) viennent autrement qu'en voiture, quel que soit leur chemin. Aucun tracé n'est nécessaire : des zones d'au moins 5 agents et des totaux par mode suffisent ;
+- **la mise en relation** : le tracé d'un collègue n'est utile que là, entre deux agents, pour le covoiturage et le vélo.
+
+Cela confirme le tableau ci-dessus. Le premier usage correspond à l'écran « Autour de moi », aujourd'hui au palier 3 : Baptiste le juge le plus important, sa place dans les paliers est donc à revoir (partie 11).
 
 Chaque carte a un équivalent texte (la liste voisine dit la même chose), et chaque repère est un bouton nommé.
 
@@ -245,7 +258,10 @@ Trois besoins possibles, du plus simple au plus coûteux. Proposition : **1 et 2
 2. **L'équipe écrit à un groupe d'agents** (par site, par profil) : envoi depuis le serveur à partir d'une sélection, avec journal dans `Messages`. Chaque envoi groupé est confirmé par un humain.
 3. **Une messagerie dans le service** (fil de discussion entre l'agent et l'équipe, ou entre agents) : non prévue par la maquette. À écarter sauf besoin exprimé.
 
-Entre agents, la maquette prévoit une **proposition de trajet relayée par le service**, pas une messagerie libre (voir la question 9 de `DECISIONS.md`).
+**Précision de Baptiste (18/12)** : par « échanger », il entend la **mise en relation par e-mail**. Quand l'agent A veut covoiturer avec l'agent B, le service écrit à B à la place de A, avec A en copie, comme le fait une plateforme de covoiturage. Les points 1 et 2 ci-dessus n'ont pas été commentés.
+
+Conséquence à faire valider (zone sensible) : dans un e-mail avec copie, B voit l'adresse de A, **et A voit l'adresse de B avant que B ait dit oui**. C'est l'option « adresse montrée directement » de la question 9 de `DECISIONS.md`, et non ce que montre la maquette V16 (B accepte dans le service). C'est possible si l'accord est demandé à l'inscription (case « un collègue peut m'être proposé ») et écrit dans la politique de confidentialité. Variante qui évite ce point : le service écrit à B seul, en donnant le prénom de A, et les adresses ne sont échangées qu'après l'accord de B.
+
 
 ---
 
@@ -263,10 +279,10 @@ Cette partie reprend le lot 0 de la feuille de route. L'équipe ne compte pas de
 
 **Avant la première mise en production**, quatre conditions ne dépendent pas du développement et doivent être lancées dès maintenant, car leurs délais ne sont pas entre nos mains :
 
-- l'**habilitation ProConnect** (demande déposée, réponse attendue) ;
+- le **passage en production de ProConnect** : à demander une fois la connexion réalisée sur l'environnement d'intégration (aucune demande déposée à ce jour) ;
 - le **cadre RGPD** : responsable de traitement, délégué à la protection des données, durées de conservation, analyse d'impact (question 10) ;
 - l'**audit RGAA**, dont le moment reste à fixer (question 10) ;
-- la désignation du **développeur référent**, sans qui aucune PR en zone sensible ne peut être fusionnée (question 4).
+- le **développeur référent** : un collègue mobilisé au besoin (Baptiste, 18/12). Son nom et son délai de réponse restent à préciser, car aucune PR en zone sensible ne peut être fusionnée sans son avis (question 4).
 
 **L'homologation de sécurité est renvoyée à la V3** (décidé le 18/12, Nicolas) : la V2 ouvre sans elle. Point à confirmer auprès du responsable sécurité du ministère, car une homologation est en principe attendue avant la mise en service d'un service de l'État ; une forme allégée ou provisoire existe peut-être pour une expérimentation. Ce qui reste en V2 et ne change pas : le développeur référent sur les zones sensibles, `/audit-securite` avant chaque mise en production, les contrôles automatiques, le Grist fermé au public.
 
@@ -299,7 +315,7 @@ La feuille de route du 14/12 reste la base. Cette vision y **ajoute 7 tickets** 
 | Lot | Tickets | Remarque |
 |---|---|---|
 | 0 Socle | S1 à S7 | S2 est déjà cadré (ticket n° 2) |
-| 0 Socle | **S8 (nouveau)** Pages de l'équipe dans le Grist V2 : gestion de la base, table `Suivi_equipe` | Répond à « gestion de la BDD, enrichissement » |
+| 0 Socle | **S8 (nouveau)** Table `Suivi_equipe` et page de contrôle (nombre de répondants, cellules vides) | Allégé le 18/12 : pas de pages préparées à l'avance, l'équipe crée ses vues |
 | 0 Socle | **S9 (nouveau)** Socle e-mails : envoi par Brevo depuis le serveur, table `Messages`, désabonnement, retours de Brevo | Zone sensible. Nécessaire avant U1 |
 | 1 Connexion | C1, C2, C3 | Zone sensible |
 | 2 Formulaire | F1 à F6 | |
@@ -311,7 +327,7 @@ La feuille de route du 14/12 reste la base. Cette vision y **ajoute 7 tickets** 
 | 6 Mesure | U1 | |
 | 6 Mesure | **U5 (nouveau)** E-mails « bilan prêt » et « moment » (version simple) | Après S9 |
 | 8 Référent | **RF0 (nouveau)** Essai du widget de la DITP sur un compte non propriétaire | Court ; lève la question 20 avant RF3 |
-| 8 Référent | **RF3a** Document Grist « indicateurs » alimenté par le serveur, seuil de 5 | Découpe RF3. Zone sensible |
+| 8 Référent | **RF3a** Document Grist « indicateurs » alimenté par le serveur, seuil de 5 ; tableau des trajets regroupés pour les autorités organisatrices | Découpe RF3. Zone sensible |
 | 8 Référent | **RF3b** Tableau de bord du référent avec le widget, accès par site | Découpe RF3. Zone sensible |
 | 8 Référent | RF2 Kit d'invitation : affiches avec QR code vers le service, modèles d'e-mails de présentation et de relance | Contenu précisé le 18/12 (Nicolas). Se prépare en parallèle du développement, sans dépendance technique. Pour les sites créés par l'équipe (RF1 est hors V2) |
 
@@ -388,45 +404,56 @@ Lot 7 (R1, R2), RF4, RF5.
 
 ---
 
-## 11. À trancher ou à compléter avec Baptiste
+## 11. Réponses de Baptiste et ce qui reste à trancher
 
-**A. Décidé le 17/12 (Nicolas) : la mise en relation fait partie du lancement.** Le lot 5 entre dans le palier 1. Trois conséquences, à voir avec Baptiste :
+Baptiste a relu la vision le 18/12, en commentaires de la PR n° 3. Ses réponses sont résumées ici, reportées dans le texte des parties concernées, et inscrites dans `DECISIONS.md`.
 
-- les questions 5 (place du covoiturage et du vélo), 8 (algorithme de matching) et 9 (ce que voit le collègue proposé) de `DECISIONS.md` deviennent **bloquantes pour le lancement** : le lot 5 ne peut pas être cadré sans elles ;
-- le matching (M1) est le plus gros ticket du projet. La maquette prévoit une première version simple (départ et horaires), la précision (tronçon commun, détour) venant ensuite : à confirmer ;
-- la date de lancement (question I) est plus tendue encore.
+### Tranché
 
-**B. Le backlog couvre-t-il toutes « les améliorations prévues par Baptiste » pour Grist ?** La partie 3 intègre maintenant l'audit du 03/12 et le backlog (compte de service, structure parente, indicateurs). Reste-t-il des améliorations qui ne sont dans aucun des deux ?
+| Question | Réponse de Baptiste | Conséquence |
+|---|---|---|
+| **A.** Matching simple ou précis au lancement ? | Précis directement (tronçon commun, détour) | M1 reste le plus gros ticket ; pas de version simple intermédiaire |
+| **A, I.** La date de janvier | Pas une date fixe : on adapte selon l'avancement. Il estime que la vitesse de développement est sous-estimée dans cette vision | Le chiffrage de la partie 10 reste indicatif ; le palier 1 n'est pas réduit |
+| **I.** Développeur référent | Un collègue, mobilisé au besoin ; pas bloquant pour l'instant | Nom et délai à préciser (question 4) |
+| **B.** D'autres améliorations Grist que l'audit et le backlog ? | Non | La partie 3 est complète |
+| **C.** Vues de l'équipe à reproduire | Aucune à préparer : l'équipe crée ses vues filtrées. Besoin : nombre de répondants et cellules vides, pour déboguer | S8 allégé |
+| **D.** Accès des référents au tableau de bord | Compte Grist nominatif | À valider par l'essai RF0 |
+| **E.** Indicateurs du lancement | Parts modales, coût moyen par mode, CO₂ total par mode, demandes de forfait et remboursements TC par mode, potentiel de report modal | Partie 3.4 |
+| **F.** Textes des e-mails | Dans le dépôt, pour les modifier facilement avec Claude | Les modèles ne sont pas dans Brevo |
+| **G.** « Échanger avec les usagers » | Le service écrit à l'agent B à la place de l'agent A, avec A en copie | Partie 7.3. Zone sensible : voir « Reste à trancher » |
+| **H.** Carte | Montrer les modes des collègues proches (moins de 5 km), sans tracé ; tracé d'un collègue seulement dans la mise en relation | Partie 6 |
+| **J.** Vélo crédible | 20 % de piste cyclable pour l'instant ; crédible aussi si forte économie et gain de temps | Partie 5 |
+| **K.** Mode mis en avant | Pas de mode mis en avant en V2 : renvoyé à une V3. Piste pour la V3 : selon la distance (au-delà de 12 km, covoiturage, TC ou intermodalité), puis selon l'écart de temps avec la voiture et l'économie | L'écran des alternatives (A3) n'affiche pas le badge « Recommandé » de la maquette V16 |
+| **L.** Arrêt régulier sur le trajet | Non ajouté : les contraintes du matin et du soir le couvrent | — |
+| **L.** Temps de trajet réel estimé par l'agent | En V3 si c'est complexe ; utile pour contrôler nos calculs | À évaluer au cadrage de F2 : en V2 seulement si c'est une question simple |
+| **L.** Longueur du formulaire | Pas un problème : le questionnaire est rapide | — |
+| **M.** Trajets regroupés pour les autorités organisatrices | Oui, un tableau sans carte suffit en V2 | Ajouté à RF3a, avec le seuil de 5 |
+| Accueil | Pas de chiffres du site : moyennes de tous les répondants | Partie 4 |
+| ProConnect | Aucune demande DataPass déposée : compte créé sur l'espace partenaire, connexion à réaliser | Parties 4 et 8 |
+| Décisions du 18/12 | « Carte du site en V3 » et « macOS et Windows » : d'accord. Baptiste peut passer le proxy du ministère en ligne de commande | — |
 
-**C. De quelles vues de la V1 l'équipe se sert-elle tous les jours ?** Pour que S8 reproduise les bonnes pages, et pas toutes.
+Les décisions « mise en relation au lancement » (17/12), « création d'un site en V3 » et « homologation en V3 » (18/12) n'ont pas reçu de commentaire.
 
-**D. Comment les référents accèdent-ils au tableau de bord ?** Compte Grist nominatif (plus sûr, un référent ne voit que son site) ou lien de consultation. Dépend de l'essai RF0.
+### Reste à trancher
 
-**E. Quels indicateurs pour le référent au lancement ?** La partie 3.4 en liste dix, dont huit possibles au lancement. Lesquels retenir pour rester à 4 à 6 ? Et pour les alternatives pertinentes : tolérance de 0 ou de 10 minutes, covoiturage compté ou non ?
+**A. Les questions 5, 8 et 9 bloquent le lot 5.** Baptiste n'a pas compris cette phrase. Dit autrement : avant de pouvoir écrire les tickets de mise en relation, il faut trois réponses qui manquent encore dans `DECISIONS.md` :
+- question 5 : quand aucun collègue n'est compatible, renvoie-t-on vers une plateforme de covoiturage, et laquelle ?
+- question 8 : deux agents sont-ils compatibles parce que leurs trajets se recouvrent (méthode V1) ou parce que le détour du conducteur reste court (en minutes) ? Baptiste a répondu « précis », pas laquelle des deux méthodes ;
+- question 9 : voir G ci-dessous.
 
-**F. Où sont écrits les textes des e-mails ?** Dans le dépôt (testés, relus, versionnés ; une modification passe par une PR) ou dans des modèles Brevo (Baptiste les modifie seul, mais hors tests). Proposition : dans le dépôt.
+**G. Qui voit l'adresse de qui, et quand ?** Avec un e-mail envoyé à B et A en copie, chacun voit l'adresse de l'autre avant que B ait accepté (partie 7.3). À confirmer par Nicolas et Baptiste, puis par le développeur référent et le délégué à la protection des données : c'est une zone sensible.
 
-**G. Que veut dire « échanger avec les usagers » ?** Confirmer la proposition de la partie 7.3.
+**H. « Autour de moi » dans le lancement ?** Baptiste juge l'effet d'entraînement le plus important. L'écran est au palier 3 (ticket R1).
 
-**H. Que doit montrer la carte ?** Confirmer le tableau de la partie 6, en particulier qu'aucun point ni tracé individuel n'est montré à un tiers.
+**L. Jours de télétravail flottants.** Baptiste ne sait pas.
 
-**I. La date de janvier.** 40 tickets, soit 8 à 14 semaines de développement à deux sans compter le matching (partie 10), dont 23 attendent l'avis d'un développeur référent qui n'est pas encore désigné (question 4), plus l'habilitation ProConnect et le cadre RGPD (question 10). Avec la mise en relation dans le lancement, janvier ne paraît pas tenable à deux sans développeur : il faut soit réduire le palier 1, soit décaler le lancement. Réductions possibles : ouvrir un premier site à l'étape 4 du palier 1 (bilan et alternatives), la mise en relation arrivant ensuite ; un matching simple au départ (question A), les TC en « absence de réponse » au départ, « Corriger mon trajet » (B4) et « Modifier mes réponses » (F6) après le lancement.
+**N. Qui reçoit la question de mesure à M+1, M+3 et M+6 ?** « On verra plus tard. » Proposition inchangée : tous les autosolistes inscrits. À trancher avant le cadrage de U1.
 
-**J. Vélo « crédible » : quel seuil de piste cyclable ?** 50 % comme dans l'étude, ou autre. Ce choix réduit le potentiel vélo affiché aux référents et proposé aux agents.
+**O. ProConnect avant ou après le bilan ?** Question posée par Baptiste. La maquette V16 place la connexion avant le formulaire. Arguments pour la garder là : le formulaire recueille l'adresse du domicile, qu'il vaut mieux ne pas traiter pour un visiteur non identifié ; le rattachement au site et l'enregistrement du bilan demandent un compte. Argument inverse : voir son bilan sans se connecter lève un frein à l'entrée. Les pratiques des autres services de beta.gouv n'ont pas été vérifiées.
 
-**K. Quel mode met-on en avant ?** Le backlog recommande le vélo : les profils vélo débouchent sur un changement ou une intention dans 53 à 58 % des cas, contre 22 % pour le covoiturage « parfait ». La maquette V16 recommande au contraire le covoiturage dès qu'un collègue est compatible, parce qu'il tient mieux dans la durée. Les deux arguments sont fondés : à trancher avant de cadrer l'écran des alternatives (A3). Rejoint la question 5 de `DECISIONS.md`.
+**E. Forfait et remboursement TC.** Ces deux indicateurs supposent de poser la question dans le formulaire (partie 3.4).
 
-**L. Trois questions du backlog absentes du formulaire de la maquette. Les ajoute-t-on ?**
-- un **arrêt régulier sur le trajet** (école, crèche, courses), qui rend le vélo et les TC difficiles. La maquette ne demande que des contraintes de matin et de soir ;
-- des **jours de télétravail flottants**, alors que la maquette suppose une semaine habituelle fixe ;
-- le **temps de trajet réel** estimé par l'agent, pour le comparer au temps calculé.
-Chaque question allonge un formulaire que la maquette a déjà fait passer de 2 à 3 étapes.
-
-**M. Itinéraires regroupés pour les autorités organisatrices** (demande du 02/11). Renvoyés en V3 avec les cartes du référent. Un tableau sans carte (communes d'origine, nombre d'agents, mode réaliste) suffirait-il en V2 ?
-
-**N. Qui reçoit la question de mesure à M+1, M+3 et M+6 ?** La décision du 06/11 la déclenche après un engagement. Le backlog demande d'interroger aussi ceux qui n'ont rien prévu, pour savoir ce qui aurait changé sans le service. Proposition : l'envoyer à tous les autosolistes inscrits, puisque l'objectif de 6 % se calcule sur eux tous.
-
-Questions déjà ouvertes dans `DECISIONS.md` qui bloquent le cadrage du palier 1 : 4 (développeur référent), 5, 8 et 9 (mise en relation), 10 (RGPD), 11 (ProConnect), 12 (sources des coefficients), 15 et 17 (langue du code, CI), 20 (tableaux de bord).
+Questions déjà ouvertes dans `DECISIONS.md` qui bloquent le cadrage du palier 1 : 4 (développeur référent : nom et délai), 5, 8 et 9 (mise en relation), 7 (dénivelé), 10 (RGPD), 11 (ProConnect), 12 (sources des coefficients), 15 et 17 (langue du code, CI), 20 (essai du widget).
 
 
 ---
@@ -443,8 +470,8 @@ Le backlog a été écrit pour la V1. Ce tableau dit où chaque sujet se retrouv
 | 1 Fil de l'eau | Matching à chaque inscription, bilan immédiat, espace ProConnect | Parties 4 et 5 | C1, B3, M1, U5 |
 | 2 Solutions | TC et intermodalité, TC de secours au retour, lignes de covoiturage locales | Partie 5 | F5, M4, M6 |
 | 2 Solutions | Trafic dans le temps en voiture, coordonnées arrondies | Partie 5 | F5 |
-| 2 Solutions | Vélo « crédible » : part de piste et revêtement | Partie 5, question J | A1 |
-| 2 Solutions | Arrêt régulier sur le trajet | Question L | F3, si retenu |
+| 2 Solutions | Vélo « crédible » : part de piste et revêtement | Partie 5 (20 % de piste, tranché le 18/12) | A1 |
+| 2 Solutions | Arrêt régulier sur le trajet | Non ajouté : couvert par les contraintes du matin et du soir (18/12) | — |
 | 2 Solutions | Navitia, Géovélo | Choix des services d'itinéraires, au cadrage | F5 |
 | 2 Solutions | Seuils par mode (décisions du 18/11), dénivelé | Partie 5, question 7 de `DECISIONS.md` | A1 |
 | 3 Matching | Détour plutôt que recouvrement, relais par parkings | Question 8 de `DECISIONS.md` | M1 |
@@ -458,14 +485,14 @@ Le backlog a été écrit pour la V1. Ce tableau dit où chaque sujet se retrouv
 | 5 Pilotage | Résultats du changement de mobilité | Partie 3.4, après le lancement | U4 |
 | 5 Pilotage | Suivi des e-mails, robots de filtrage | Parties 5 et 7 (table `Messages`) | S9 |
 | 5 Pilotage | Contrôle de l'adresse e-mail | Sans objet : adresse vérifiée par ProConnect | C1 |
-| 5 Pilotage | Itinéraires regroupés pour les autorités organisatrices | Partie 9, question M | V3 |
+| 5 Pilotage | Itinéraires regroupés pour les autorités organisatrices | Tableau sans carte en V2 (18/12) ; cartes en V3 | RF3a |
 | 5 Pilotage | Densité urbaine | Partie 9 | Après la V2 |
 | 6 Mesure | Interroger aussi ceux qui n'ont rien prévu | Question N | U1 |
 | 6 Mesure | Indicateurs fixés à l'avance, effectifs affichés | Partie 5 | U4 |
 | 6 Mesure | Calendrier des mesures, conservation, pseudonymisation | Partie 3.2 ; durées : question 10 de `DECISIONS.md` | U1, C3 |
 | 6 Mesure | Demandes de forfait par service, avant et après | Hors du service : à demander aux administrations | — |
-| 7 Enseignements | Vélo plus efficace que le covoiturage, plusieurs solutions à la fois | Question K ; plusieurs modes déjà décidés | A3 |
+| 7 Enseignements | Vélo plus efficace que le covoiturage, plusieurs solutions à la fois | Plusieurs modes proposés ; aucun mis en avant en V2 (18/12) | A3 |
 | 8 Plateforme | Serveur, Grist conservé, Scalingo | Déjà décidé le 16/12 | — |
 | 8 Plateforme | Questions à la DNUM, obligations RGPD et sécurité | Partie 8 | — |
-| 9 Questionnaire | Jours flottants, temps de trajet réel | Question L | F2, si retenu |
+| 9 Questionnaire | Jours flottants, temps de trajet réel | Jours flottants : question L ; temps réel : V3 sauf si simple | F2, si retenu |
 | 9 Questionnaire | Freins, appétence | Partie 9 | Après la V2 |
