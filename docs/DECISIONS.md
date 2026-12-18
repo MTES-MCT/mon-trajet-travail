@@ -67,6 +67,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 18/12/2026 | **Aucun mode n'est mis en avant en V2** : la recommandation d'un mode est renvoyée à une V3 (piste : selon la distance, puis l'écart de temps et l'économie). L'écran des alternatives n'affiche pas le badge « Recommandé » de la maquette V16. Répond en partie à la question 5 | — | Baptiste, relecture de la [PR n° 3](https://github.com/MTES-MCT/mon-trajet-travail/pull/3) |
 | 18/12/2026 | Formulaire : pas de question sur un arrêt régulier (les contraintes du matin et du soir le couvrent). Temps de trajet réel estimé par l'agent : en V3, sauf si c'est simple à ajouter | Le questionnaire doit rester rapide | Baptiste, relecture de la [PR n° 3](https://github.com/MTES-MCT/mon-trajet-travail/pull/3) |
 | 18/12/2026 | Accueil : **moyennes de tous les répondants**, pas de chiffres du site | L'agent arrive par un lien générique : on ne sait pas de quel site il vient | Baptiste, relecture de la [PR n° 3](https://github.com/MTES-MCT/mon-trajet-travail/pull/3) |
+| 18/12/2026 | E-mails transactionnels de la V2 envoyés par **Brevo depuis le domaine `montrajettravail.beta.gouv.fr`**, authentifié (DKIM, DMARC). Expéditeurs : `contact@montrajettravail.beta.gouv.fr` (expéditeur unique des e-mails automatiques) et `baptiste@montrajettravail.beta.gouv.fr` (messages personnels). L'expéditeur actuel du compte Brevo, une adresse personnelle `@beta.gouv.fr`, sera remplacé. Zone sensible (envoi d'e-mails). Mise en œuvre en attente : voir question 26 | Ne pas arriver en spam : depuis 2024, Gmail, Yahoo et Microsoft exigent un domaine authentifié ; la règle DMARC de `beta.gouv.fr` rejette les e-mails venant d'un sous-domaine qui n'existe pas | Nicolas |
 | 18/12/2026 | Décisions du 18/12 « carte du site en V3 » et « macOS et Windows » **confirmées par Baptiste**, qui peut passer le proxy du ministère en ligne de commande | — | Baptiste, relecture de la [PR n° 3](https://github.com/MTES-MCT/mon-trajet-travail/pull/3) |
 
 ## À trancher
@@ -107,3 +108,16 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 23. **Qui reçoit la question de mesure à M+1, M+3 et M+6** : tous les autosolistes inscrits, ou seulement ceux qui se sont engagés ? À trancher avant le cadrage de U1.
 24. **« Autour de moi » dans le lancement ?** Baptiste juge l'effet d'entraînement le plus important (18/12) ; l'écran est au palier 3.
 25. **Forfait et remboursement TC** : les indicateurs demandés pour le tableau de bord supposent de poser la question dans le formulaire.
+26. **Domaine d'envoi Brevo : en attente de beta.gouv** (18/12). Le sous-domaine `montrajettravail.beta.gouv.fr` n'existe pas encore (ni enregistrement DNS, ni messagerie). Fait le 18/12 :
+   - domaine ajouté dans le compte Brevo, non authentifié ;
+   - demande de création de la zone DNS `montrajettravail.beta.gouv.fr`, déléguée au compte OVH du produit (celui qui gère déjà `mondiagmob.beta.gouv.fr`), envoyée par le formulaire de demande de ressources de beta.gouv (« Domaine ou zone DNS (OVH) »), avec la question des boîtes `contact@` et `baptiste@`.
+
+   À faire à réception de la zone :
+   1. ajouter dans la zone OVH les 4 enregistrements affichés par Brevo (page « Authentifier le domaine ») : code Brevo (TXT), DKIM 1 et 2 (CNAME), DMARC (TXT, `p=none` au départ) ;
+   2. créer les boîtes ou redirections `contact@` et `baptiste@`, avec les enregistrements MX ;
+   3. vérifier depuis l'extérieur que les enregistrements sont publiés, puis cliquer sur « Authentifier » dans Brevo ;
+   4. ajouter les deux expéditeurs dans Brevo et remplacer l'expéditeur actuel ;
+   5. tester : score mail-tester.com d'au moins 9/10, envois d'essai vers des messageries ministérielles ;
+   6. après 2 à 4 semaines sans anomalie dans les rapports DMARC, passer à `p=quarantine`.
+
+   Aucun e-mail ne doit partir d'une adresse `@montrajettravail.beta.gouv.fr` avant l'étape 3 : il serait rejeté.
