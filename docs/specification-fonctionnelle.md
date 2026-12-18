@@ -9,6 +9,15 @@ Pour chaque écran : à quoi il sert, qui le voit, ce qu'on peut y faire, les r�
 ### 1. Entrée
 *À rédiger.*
 
+**Page provisoire (ticket S2).** En attendant l'écran d'accueil de la maquette, l'adresse racine du service affiche une page DSFR :
+
+- l'en-tête de l'État (bloc Marianne) et le nom du service, « Mon Trajet Travail », qui ramène à l'accueil ;
+- le titre « Mon Trajet Travail » et la phrase « Le service qui aide les agents publics à changer leur façon de venir au travail. » ;
+- le pied de page : rappel du ministère, liens vers les sites publics de référence (info.gouv.fr, service-public.gouv.fr, legifrance.gouv.fr, data.gouv.fr), mention « Accessibilité : non conforme » ;
+- deux liens d'évitement au clavier : « Contenu » et « Pied de page ».
+
+Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, icônes) viennent du serveur du service : aucun site extérieur n'est appelé. Les pages légales (mentions légales, données personnelles, déclaration d'accessibilité) viendront avec leurs propres tickets.
+
 ### 2. Connexion (ProConnect)
 *À rédiger.*
 

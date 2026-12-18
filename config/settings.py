@@ -1,0 +1,96 @@
+"""Réglages de l'application Mon Trajet Travail.
+
+Les secrets et les réglages qui changent d'un poste ou d'un hébergeur à l'autre
+sont lus dans des variables d'environnement. En local, on peut les écrire dans
+un fichier `.env` à la racine du projet (hors git) : voir `.env.example`.
+"""
+
+import os
+from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+
+DOSSIER_PROJET = Path(__file__).resolve().parent.parent
+
+
+def charger_fichier_env(chemin):
+    """Lit les lignes `NOM=valeur` du fichier `.env`, s'il existe.
+
+    Une variable déjà présente dans l'environnement garde sa valeur : en ligne,
+    ce sont les réglages de l'hébergeur qui comptent.
+    """
+    if not chemin.is_file():
+        return
+    for ligne in chemin.read_text(encoding="utf-8").splitlines():
+        ligne = ligne.strip()
+        if not ligne or ligne.startswith("#") or "=" not in ligne:
+            continue
+        nom, valeur = ligne.split("=", 1)
+        valeur = valeur.strip()
+        # Une valeur écrite entre guillemets ("…" ou '…') perd ses guillemets.
+        if len(valeur) >= 2 and valeur[0] == valeur[-1] and valeur[0] in "\"'":
+            valeur = valeur[1:-1]
+        os.environ.setdefault(nom.strip(), valeur)
+
+
+charger_fichier_env(DOSSIER_PROJET / ".env")
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "La variable d'environnement DJANGO_SECRET_KEY n'est pas réglée. "
+        "En local, créez le fichier .env comme indiqué dans le README."
+    )
+
+# Mode développement : seulement si DJANGO_DEBUG vaut 1. Jamais en ligne.
+DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"
+
+# Noms de domaine autorisés, séparés par des virgules (réglés chez l'hébergeur).
+# En mode développement, Django accepte déjà localhost et 127.0.0.1.
+ALLOWED_HOSTS = [
+    nom.strip()
+    for nom in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+    if nom.strip()
+]
+
+INSTALLED_APPS = [
+    "django.contrib.staticfiles",
+    "widget_tweaks",
+    "dsfr",
+    "accueil",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        # Nos gabarits locaux passent avant ceux de django-dsfr (décision ADR 0001).
+        "DIRS": [DOSSIER_PROJET / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = "config.wsgi.application"
+
+# Pas de base de données pour l'instant : les données vivront dans Grist.
+DATABASES = {}
+
+LANGUAGE_CODE = "fr"
+TIME_ZONE = "Europe/Paris"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"

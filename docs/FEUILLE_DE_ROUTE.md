@@ -25,7 +25,7 @@ Règles de découpage : un ticket = au plus quelques jours et 5 critères d'acce
 | Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
 |---|---|---|---|---|---|
 | S1 | Dépôt, protection de `main`, kanban, étiquettes (composant : `interface`, `grist`, `algo`, `socle` ; lot : `lot-0` à `lot-8` ; `zone-sensible`), modèles de ticket et de PR | — | oui | 16, 18 | P |
-| S2 | Squelette de l'application : une page DSFR « Mon Trajet Travail » qui s'affiche en local ; commandes d'installation, de lancement et de test écrites dans `CLAUDE.md` | S1 | non | 1, 15 | M |
+| S2 | Squelette de l'application : une page DSFR « Mon Trajet Travail » qui s'affiche en local ; commandes d'installation, de lancement et de test écrites dans `CLAUDE.md` | S1 | oui (dépendances) | 1, 15 | M |
 | S3 | Version de test mise en ligne automatiquement à chaque fusion (pour la recette), version de production séparée | S2 | oui | 1 | M |
 | S4 | CI : tests, accessibilité, détection de secrets, dépendances | S2 | oui | 17 | M |
 | S5 | Jeu de données fictives : une centaine d'agents fictifs sur deux sites (urbain et rural), pour les tests et les démonstrations | S2 | non | — | P |

@@ -18,3 +18,9 @@ output/
 Thumbs.db
 .vscode/
 .idea/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
