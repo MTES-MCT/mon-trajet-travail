@@ -18,7 +18,7 @@ Un premier prototype (V1) est en service (voir « Existant »). Deux chantiers s
 - `docs/specification-fonctionnelle.md` et `docs/tests-fonctionnels.md` : ce que fait le service et comment on le vérifie.
 - `docs/FAQ_PROBLEMES.md` (créé au premier bug) : à lire avant tout diagnostic.
 
-**Mémoire commune.** Toute décision va dans `docs/DECISIONS.md`. Ce que Claude retient d'une session reste sur le poste de la personne : l'autre membre de l'équipe et son Claude ne le voient pas.
+**Mémoire commune.** Toute décision va dans `docs/DECISIONS.md`. Une décision d'architecture (cadre, bibliothèque, hébergement, stockage, sécurité) donne en plus lieu à un ADR dans `docs/adr/` : contexte, facteurs de décision, options envisagées, décision, conséquences ; la ligne de `DECISIONS.md` renvoie vers lui. Pour revenir sur une décision d'architecture, écrire un nouvel ADR et passer l'ancien au statut « remplacé par ». Ce que Claude retient d'une session reste sur le poste de la personne : l'autre membre de l'équipe et son Claude ne le voient pas.
 
 ## Existant : le premier prototype
 
@@ -95,7 +95,7 @@ Un secret est toute valeur qui donne un accès : clé d'API (Grist, Brevo, servi
 - **Jamais de secret dans le code ni dans le dépôt.** Le code lit ses secrets dans des variables d'environnement (principe https://12factor.net ; pour aller plus loin : https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). En ligne, elles se règlent chez l'hébergeur ; en local, dans un fichier `.env` qui reste hors git (voir `.gitignore`).
 - **Aucun secret dans le code livré au navigateur** : les appels qui demandent une clé partent du serveur.
 - **Jamais de valeur, même fausse, dans un modèle ou un exemple.** Dans `.env.example`, dans les tests et dans la documentation, écrire `MA_CLE=` et non `MA_CLE=fauxsecret`, y compris pour le développement et la version de test. Pourquoi : les outils de détection (secret scanning de GitHub et GitGuardian) tournent à chaque push sur les dépôts de MTES-MCT, et une fausse valeur déclenche une fausse alerte.
-- **Avant chaque commit**, lancer `gitleaks git --staged` (gitleaks doit être installé sur le poste : `brew install gitleaks` sur macOS). S'il signale quelque chose, ne pas committer : corriger d'abord. Pour les commits faits par Claude, un contrôle automatique le fait à sa place et bloque le commit : `.claude/hooks/gitleaks_avant_commit.py`, déclaré dans `.claude/settings.json`. Il ne couvre pas les commits faits à la main. Ne pas le désactiver ni le contourner sans accord explicite.
+- **Avant chaque commit**, lancer `gitleaks git --staged` (gitleaks doit être installé sur le poste : `brew install gitleaks` sur macOS ; sous Windows, `gitleaks.exe` téléchargé depuis https://github.com/gitleaks/gitleaks/releases et placé dans le `PATH`). S'il signale quelque chose, ne pas committer : corriger d'abord. Pour les commits faits par Claude, un contrôle automatique le fait à sa place et bloque le commit : `.claude/hooks/gitleaks_avant_commit.py`, déclaré dans `.claude/settings.json`. Il ne couvre pas les commits faits à la main. Ne pas le désactiver ni le contourner sans accord explicite.
 - **Une clé poussée par erreur reste dans l'historique git** : la révoquer aussitôt chez le service concerné, puis prévenir l'autre membre. La supprimer du fichier ne suffit pas.
 
 Ce que fait Claude :
@@ -200,7 +200,21 @@ Un ticket est terminé quand :
 - en zone sensible, `/audit-securite` ne signale aucun problème critique ou élevé et le développeur référent a donné son avis ;
 - la PR ne contient ni donnée réelle ni secret.
 
-*Commandes de test : à écrire ici une fois la pile choisie (le relecteur les lit ici).*
+## Commandes
+
+Pile : Django 5.2 et django-dsfr, Python 3.13 (ADR 0001). Code : noms métier en français (ceux du glossaire), termes imposés par Django en anglais. Détail de l'installation pour un nouveau poste : `README.md`.
+
+Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.venv/bin/` sur Mac, `.venv\Scripts\` sur Windows (PowerShell). Ci-dessous, la forme Mac.
+
+- Installer ou mettre à jour les bibliothèques : `.venv/bin/python -m pip install -r requirements-dev.txt`
+- Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
+- **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
+
+Derrière le proxy du ministère (RIE), l'installation demande la variable `HTTPS_PROXY` : voir `README.md`.
+
+Les tests vivent dans `tests/`, un fichier par ticket, chaque test portant l'identifiant de sa ligne dans `docs/tests-fonctionnels.md`. Ceux qui ouvrent la page utilisent Playwright (navigateur) et axe (accessibilité).
+
+Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.txt` (application) ou `requirements-dev.txt` (tests), à version figée, avec les bibliothèques qu'elle installe.
 
 ## Contrôles automatiques
 

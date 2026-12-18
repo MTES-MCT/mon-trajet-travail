@@ -1,0 +1,15 @@
+{% extends "dsfr/base.html" %}
+{% comment %}
+  Gabarit commun à toutes les pages : il reprend celui de django-dsfr
+  et règle ce qui, chez lui, viendrait d'une base de données.
+{% endcomment %}
+
+{% block title %}<title>{% if titre_page %}{{ titre_page }} — {% endif %}Mon Trajet Travail</title>{% endblock title %}
+
+{% block header %}{% include "en_tete.html" %}{% endblock header %}
+
+{% block breadcrumb %}{% endblock breadcrumb %}
+
+{% block footer %}{% include "pied_de_page.html" %}{% endblock footer %}
+
+{% block theme_modale %}{% endblock theme_modale %}

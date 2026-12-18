@@ -1,0 +1,16 @@
+{% extends "dsfr/header.html" %}
+{% comment %}En-tête DSFR : bloc marque et nom du service, sans menu pour l'instant.{% endcomment %}
+
+{% block brand %}<p class="fr-logo">république<br />française</p>{% endblock brand %}
+
+{% block burger_menu %}{% endblock burger_menu %}
+
+{% block service_title %}
+  <a href="/" title="Accueil — Mon Trajet Travail">
+    <p class="fr-header__service-title">Mon Trajet Travail</p>
+  </a>
+{% endblock service_title %}
+
+{% block header_tools_wrapper %}{% endblock header_tools_wrapper %}
+
+{% block main_menu %}{% endblock main_menu %}
