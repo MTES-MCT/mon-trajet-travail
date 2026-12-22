@@ -2,6 +2,8 @@
 
 *Proposition du 17/12/2026, rédigée par Nicolas avec Claude, **relue par Baptiste le 18/12** (ses réponses sont dans la partie 11 et reportées dans le texte). Une fois validée, elle intègre le backlog de la V1 partagé par Baptiste (ajout du 18/12, voir la partie 12) et sert de base au cadrage de tous les tickets (`/cadrer`), avant tout développement. Elle ne remplace ni `DECISIONS.md` (qui fait foi sur les décisions) ni `FEUILLE_DE_ROUTE.md` (qui sera mise à jour à partir de la partie 10).*
 
+> **Depuis le 22/12/2026, le cadrage est terminé.** Ce document reste le texte relu par Baptiste le 18/12 : il n'a pas été réécrit depuis. La liste à jour des tickets est dans `FEUILLE_DE_ROUTE.md` et dans le [kanban](https://github.com/orgs/MTES-MCT/projects/71) ; les décisions prises pendant le cadrage sont dans `DECISIONS.md`. En cas d'écart, ces deux fichiers font foi.
+
 **Comment relire ce document.** Les parties 1 à 9 décrivent la cible. La partie 10 propose le découpage en tickets, son ordre et sa charge. La partie 12 montre ce que devient chaque élément du backlog de Baptiste. La partie 11 donne les réponses de Baptiste et ce qui reste à trancher.
 
 ---
@@ -307,6 +309,8 @@ Cette partie reprend le lot 0 de la feuille de route. L'équipe ne compte pas de
 ---
 
 ## 10. Découpage en tickets proposé
+
+> **Découpage d'avant le cadrage, gardé pour mémoire.** Le cadrage (du 18 au 22/12) a découpé, ajouté ou reporté des tickets : le lancement compte 46 tickets et non 40, et plusieurs questions présentées ici comme ouvertes sont tranchées. Voir `FEUILLE_DE_ROUTE.md` pour la liste et l'ordre à jour.
 
 La feuille de route du 14/12 reste la base. Cette vision y **ajoute 7 tickets** (marqués « nouveau ») et **en découpe un** (RF3). Le détail de chaque ticket existant (dépendances, taille, question bloquante) reste dans `FEUILLE_DE_ROUTE.md` ; les écarts sont listés plus bas. Les références et les lots existants sont gardés, pour que les étiquettes du kanban restent valables.
 

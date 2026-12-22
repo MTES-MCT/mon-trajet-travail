@@ -1,118 +1,184 @@
-# Feuille de route : découpage en tickets
+# Feuille de route : les tickets de la V2
 
-*Proposition du 14/12/2026, à discuter en équipe. Dès que le dépôt existe, chaque ligne devient un ticket GitHub « à cadrer » dans le kanban. Ensuite, **les tickets GitHub font foi** : ce fichier ne garde que l'ordre des lots.*
+*Mise à jour du 22/12/2026, à la fin du cadrage. Remplace la proposition du 14/12. **Les tickets GitHub font foi** : ce fichier donne la liste des tickets par lot, leur ordre et leur état à cette date. Le produit visé est décrit dans `VISION_CIBLE_V2.md`, les décisions dans `DECISIONS.md`.*
+
+Kanban : [projet n° 71](https://github.com/orgs/MTES-MCT/projects/71).
 
 ## Comment un ticket avance
 
 | Colonne du kanban | Ce qui s'y passe | Qui |
 |---|---|---|
-| À cadrer | Le besoin tient en une ligne (ce fichier) | — |
-| Prêt | `/cadrer` a écrit le ticket complet (solution, critères d'acceptation, données) et un humain l'a validé | La personne qui cadre |
-| En cours | Une branche à son nom, Claude développe, tests compris | Une personne + son Claude |
-| En recette | Pull Request ouverte, agent `relecteur` passé, l'autre membre essaie sur la version de test | L'autre membre |
-| Terminé | Fusionné dans `main` (définition de terminé du `CLAUDE.md`) | — |
+| Backlog (en attente) | Le besoin tient en quelques lignes. À compléter avec `/cadrer` avant tout développement | — |
+| Ready (prêt) | `/cadrer` a écrit le ticket complet (solution, critères d'acceptation, données) et un humain l'a validé | La personne qui cadre |
+| In progress (en cours) | Une branche à son nom, Claude développe, tests compris | Une personne + son Claude |
+| In review (en recette) | Pull Request ouverte, agent `relecteur` passé, l'autre membre essaie la fonctionnalité | L'autre membre |
+| Done (terminé) | Fusionné dans `main` (définition de terminé du `CLAUDE.md`) | — |
 
 Règles de découpage : un ticket = au plus quelques jours et 5 critères d'acceptation ; il apporte quelque chose de vérifiable seul ; ses dépendances sont terminées avant qu'il démarre.
 
-**Zone sensible** (voir `CLAUDE.md`) : la PR attend en plus l'avis du développeur référent. **Question** : le ticket ne peut pas être cadré tant que la question indiquée de `DECISIONS.md` n'est pas tranchée.
+**Zone sensible** (voir `CLAUDE.md`) : la PR attend en plus l'avis du développeur référent.
 
-**Taille** (indicative) : P = un à deux jours, M = trois à cinq jours, G = à redécouper au cadrage.
+**« Prêt » ne veut pas dire « peut démarrer demain ».** Plusieurs tickets prêts portent une question ouverte, écrite dans le ticket, à lever avant de coder : voir « Ce qui reste à trancher ».
 
 ---
 
-## Lot 0 — Socle (avant toute fonctionnalité)
+## Trois paliers
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| S1 | Dépôt, protection de `main`, kanban, étiquettes (composant : `interface`, `grist`, `algo`, `socle` ; lot : `lot-0` à `lot-8` ; `zone-sensible`), modèles de ticket et de PR | — | oui | 16, 18 | P |
-| S2 | Squelette de l'application : une page DSFR « Mon Trajet Travail » qui s'affiche en local ; commandes d'installation, de lancement et de test écrites dans `CLAUDE.md` | S1 | non | 1, 15 | M |
-| S3 | Version de test mise en ligne automatiquement à chaque fusion (pour la recette), version de production séparée | S2 | oui | 1 | M |
-| S4 | CI : tests, accessibilité, détection de secrets, dépendances | S2 | oui | 17 | M |
-| S5 | Jeu de données fictives : une centaine d'agents fictifs sur deux sites (urbain et rural), pour les tests et les démonstrations | S2 | non | — | P |
-| S6 | Document Grist V2 : tables propres (agents, administrations, sites, trajets par jour, paramètres…), règles d'accès, accès réservé au serveur | S2 | oui | 1 | M |
-| S7 | Test permanent : sans identification, aucune table du Grist V2 n'est lisible et aucune table n'est sans règle | S6 | oui | — | P |
+| Palier | Contenu | Tickets |
+|---|---|---|
+| 1. Lancement | Connexion, formulaire, bilan, alternatives, carte, mise en relation, mesure, tableau de bord du référent | Lots 0 à 5 sauf B1b et M3b ; U1, U5, RF0, RF2, RF3a, RF3b. **46 tickets**, dont 5 en attente |
+| 2. Suivi | Journal « Mon suivi », attestation de forfait, indicateurs de l'équipe, envois groupés ; prix des carburants automatique, mise en relation sans partage d'adresse | U2, U3, U4, U6, B1b, M3b |
+| 3. Autour de moi et outils du référent | « Autour de moi », messages complets, signalement, export | R1, R2, RF4, RF5 |
+
+Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3.
+
+Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien RF1), carte du site, recommandation d'un mode, homologation de sécurité.
+
+---
+
+## Lot 0 — Socle
+
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| S2 | Squelette de l'application : une première page DSFR en local | [2](https://github.com/MTES-MCT/mon-trajet-travail/issues/2) | En cours | oui |
+| — | Contrôle des secrets avant commit : le rendre fiable sous Windows | [5](https://github.com/MTES-MCT/mon-trajet-travail/issues/5) | Prêt | oui |
+| S3 | Mettre l'application en ligne, à jour après chaque fusion | [6](https://github.com/MTES-MCT/mon-trajet-travail/issues/6) | Prêt | oui |
+| S4 | Contrôles automatiques sur chaque Pull Request | [7](https://github.com/MTES-MCT/mon-trajet-travail/issues/7) | Prêt | oui |
+| S5 | Jeu de données fictives | [8](https://github.com/MTES-MCT/mon-trajet-travail/issues/8) | Prêt | non |
+| S6 | Document Grist V2 : tables de base, fermé au public | [9](https://github.com/MTES-MCT/mon-trajet-travail/issues/9) | Prêt | oui |
+| S7 | Contrôle permanent : le Grist V2 est fermé | [10](https://github.com/MTES-MCT/mon-trajet-travail/issues/10) | Prêt | oui |
+| S8 | Notes de l'équipe et page de contrôle dans le Grist V2 | [11](https://github.com/MTES-MCT/mon-trajet-travail/issues/11) | Prêt | oui |
+| S9 | Socle des e-mails : envoi par Brevo, journal, désabonnement | [12](https://github.com/MTES-MCT/mon-trajet-travail/issues/12) | Prêt | oui |
+| S1 | Protection de `main` | [13](https://github.com/MTES-MCT/mon-trajet-travail/issues/13) | En attente | oui |
+| S3b | Version de test séparée de la version réelle | [14](https://github.com/MTES-MCT/mon-trajet-travail/issues/14) | En attente | oui |
+
+Ordre : S2 d'abord, et le ticket n° 5 dès maintenant, avant tout commit fait depuis un poste Windows. Puis S4, S5, S6 et S9 ; S7 après S6 ; S3 dès que l'accès à Scalingo est ouvert. S3b avant le premier agent réel (décision du 16/12).
 
 ## Lot 1 — Connexion
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| C1 | Connexion par ProConnect (environnement d'intégration d'abord, production après l'habilitation DataPass) ; déconnexion | S3 | oui | 11 | M |
-| C2 | Rattacher l'agent à son administration et à son site de travail | C1, S6 | oui | 11 | P |
-| C3 | Politique de confidentialité, consentement, suppression du compte et des données | C1 | oui | 9, 10 | M |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| C1 | Se connecter et se déconnecter avec ProConnect (environnement de test) | [15](https://github.com/MTES-MCT/mon-trajet-travail/issues/15) | Prêt | oui |
+| C2 | Créer le compte de l'agent et le rattacher à son administration et à son site | [16](https://github.com/MTES-MCT/mon-trajet-travail/issues/16) | Prêt | oui |
+| C1b | Passer ProConnect en production | [17](https://github.com/MTES-MCT/mon-trajet-travail/issues/17) | En attente | oui |
+| C3 | Politique de confidentialité, consentement, suppression du compte et des données | [18](https://github.com/MTES-MCT/mon-trajet-travail/issues/18) | En attente | oui |
+
+Ordre : C1, puis C2. C1b (production) et C3 (confidentialité) avant le premier agent réel.
 
 ## Lot 2 — Formulaire
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| F1 | Étape 1 : adresses de départ et d'arrivée (Base Adresse Nationale) | C2 | oui | — | P |
-| F2 | Étape 1 : mode de transport jour par jour, carburant | F1 | non | — | P |
-| F3 | Étape 2 : horaires fixes ou souples, contraintes (matin, soir, midi, aller seulement, santé) | F2 | oui (santé) | — | P |
-| F4 | Étape 3 : covoiturage (rôle, places, détour accepté), accompagnement vélo, accords | F3 | oui | 9 | P |
-| F5 | Calcul des trajets par le serveur : voiture, vélo (avec dénivelé et types de voies), TC, vélo + TC ; clés côté serveur ; absence de réponse signalée comme telle | F1 | oui | — | M |
-| F6 | Modifier ses réponses plus tard (« Mes contraintes ») | F4 | non | — | P |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| F1 | Formulaire, étape 1 : mon adresse de départ et mon lieu de travail | [19](https://github.com/MTES-MCT/mon-trajet-travail/issues/19) | Prêt | oui |
+| F2 | Formulaire, étape 1 : ma semaine habituelle et mon carburant | [20](https://github.com/MTES-MCT/mon-trajet-travail/issues/20) | Prêt | non |
+| F3 | Formulaire, étape 2 : mes horaires et mes contraintes | [21](https://github.com/MTES-MCT/mon-trajet-travail/issues/21) | Prêt | non |
+| F4 | Formulaire, étape 3 : covoiturage, accompagnement vélo et accords | [22](https://github.com/MTES-MCT/mon-trajet-travail/issues/22) | Prêt | oui |
+| F5a | Calculer le trajet en voiture et à vélo | [23](https://github.com/MTES-MCT/mon-trajet-travail/issues/23) | Prêt | oui |
+| F5b | Calculer le trajet en transports en commun, et vélo + transports | [24](https://github.com/MTES-MCT/mon-trajet-travail/issues/24) | Prêt | oui |
+| F6 | Modifier mes réponses plus tard | [25](https://github.com/MTES-MCT/mon-trajet-travail/issues/25) | Prêt | non |
+| F3b | Formulaire : contrainte de santé ou handicap | [26](https://github.com/MTES-MCT/mon-trajet-travail/issues/26) | En attente | oui |
+
+Ordre : F1, F2, F3 après C2. F4 attend la question 27 ; F5a et F5b attendent la question 28. F6 en dernier. F3b (santé ou handicap) au lancement si le délégué à la protection des données l'accepte, avant le premier agent réel.
 
 ## Lot 3 — Bilan
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| B1 | Paramètres de calcul sourcés, à un seul endroit (coût au km, CO₂, forfait mobilités durables, semaines par an) | S6 | non | 12 | P |
-| B2 | Calcul du bilan : coût, temps, CO₂ par mois et par an, sans les défauts de la V1 | B1, F5 | non | — | M |
-| B3 | Écran « Mon bilan » | B2 | non | — | P |
-| B4 | « Corriger mon trajet » : déplacer le point sur la carte, recalcul | B3 | non | — | P |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| B1 | Paramètres de calcul : une seule valeur, avec sa source | [28](https://github.com/MTES-MCT/mon-trajet-travail/issues/28) | Prêt | non |
+| B2 | Calculer le bilan : coût, temps et CO₂ | [29](https://github.com/MTES-MCT/mon-trajet-travail/issues/29) | Prêt | non |
+| B3 | Écran « Mon bilan » | [30](https://github.com/MTES-MCT/mon-trajet-travail/issues/30) | Prêt | non |
+| B4 | Corriger mon trajet sur la carte | [31](https://github.com/MTES-MCT/mon-trajet-travail/issues/31) | Prêt | non |
+| B5 | Composant de carte : mon tracé, mon site, ma zone | [32](https://github.com/MTES-MCT/mon-trajet-travail/issues/32) | Prêt | oui |
+| B1b | Mettre à jour automatiquement le prix des carburants | [33](https://github.com/MTES-MCT/mon-trajet-travail/issues/33) | En attente | non |
+
+Ordre : B1 et B5 en parallèle, puis B2, B3, B4. B1b au palier 2 (décision du 18/12 : l'automatisation est une évolution).
 
 ## Lot 4 — Alternatives
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| A1 | Règles d'éligibilité par mode (seuils du 18/11 : marche, vélo, vélo électrique, TC, covoiturage) | F5, B1 | non | 7 | M |
-| A2 | Gain de chaque alternative (€, temps, CO₂, forfait) et curseur « jours autrement par semaine » | A1, B2 | non | — | M |
-| A3 | Écran des alternatives, classées ; branche « rien de réaliste pour l'instant » | A2 | non | 5 | M |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| A1 | Dire quels modes sont réalistes pour chaque agent | [34](https://github.com/MTES-MCT/mon-trajet-travail/issues/34) | Prêt | non |
+| A2 | Calculer le gain de chaque alternative | [35](https://github.com/MTES-MCT/mon-trajet-travail/issues/35) | Prêt | non |
+| A3 | Écran « Mes alternatives » | [36](https://github.com/MTES-MCT/mon-trajet-travail/issues/36) | Prêt | non |
+| A4 | Carte des alternatives : itinéraire à vélo et ligne de transports en commun | [37](https://github.com/MTES-MCT/mon-trajet-travail/issues/37) | Prêt | non |
+
+Ordre : A1, puis A2, puis A3 et A4.
 
 ## Lot 5 — Collègues et premier trajet
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| M1 | Matching covoiturage jour par jour (rôle, places, détour, horaires souples), recalculé à chaque inscription | A1, F4 | oui | 5, 8 | G |
-| M2 | « Top 3 des opportunités covoiturage » : ce que l'agent voit des collègues (administration, zone de 500 m, horaires à la demi-heure) | M1 | oui | 6, 9 | M |
-| M3 | Proposer un premier trajet daté (rendez-vous, message pré-rempli) ; réponse du collègue | M2 | oui | 9 | M |
-| M4 | Veille du trajet : rappel la veille, confirmation ou annulation, solution de secours au retour | M3 | oui (e-mails) | — | M |
-| M5 | Premier trajet à vélo accompagné : mise en relation avec un volontaire | A1, F4 | oui | 9 | M |
-| M6 | Sans collègue compatible : renvoi vers la plateforme de covoiturage du territoire | A3 | non | 5 | P |
-| M7 | « Prévenez-moi dès qu'un collègue compatible s'inscrit » | M1 | oui (e-mails) | — | P |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| M1a | Dire si deux agents peuvent covoiturer, et quels jours | [38](https://github.com/MTES-MCT/mon-trajet-travail/issues/38) | Prêt | oui |
+| M1b | Tenir à jour les collègues compatibles de chaque agent | [39](https://github.com/MTES-MCT/mon-trajet-travail/issues/39) | Prêt | oui |
+| M2 | « Top 3 des opportunités covoiturage » : ce que je vois de mes collègues | [40](https://github.com/MTES-MCT/mon-trajet-travail/issues/40) | Prêt | oui |
+| M3 | Proposer un premier trajet à un collègue, et y répondre | [41](https://github.com/MTES-MCT/mon-trajet-travail/issues/41) | Prêt | oui |
+| M4 | Veille du trajet : rappel, confirmation, annulation, solution de secours | [42](https://github.com/MTES-MCT/mon-trajet-travail/issues/42) | Prêt | oui |
+| M5 | Premier trajet à vélo accompagné | [43](https://github.com/MTES-MCT/mon-trajet-travail/issues/43) | Prêt | oui |
+| M6 | Sans collègue compatible : opérateurs et aides au covoiturage du territoire | [44](https://github.com/MTES-MCT/mon-trajet-travail/issues/44) | Prêt | oui |
+| M7 | Me prévenir quand un collègue compatible s'inscrit | [45](https://github.com/MTES-MCT/mon-trajet-travail/issues/45) | Prêt | oui |
+| M3b | Mise en relation sans partage d'adresse e-mail | [46](https://github.com/MTES-MCT/mon-trajet-travail/issues/46) | En attente | oui |
 
-## Lot 6 — Suivi et mesure
+Ordre : M1a, M1b, puis M2, M3, M4 ; en parallèle M5, M6, M7. M3b au palier 2 (décision du 19/12 : le cas sans partage d'adresse vient dans un second temps).
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| U1 | Mesure en un clic à J+7 et J+14 après un engagement, puis M+1, M+3, M+6 (indispensable à l'objectif de 6 %) | A3 | oui (e-mails) | — | M |
-| U2 | « Mon suivi » : valider sa semaine en un clic, gains cumulés | U1 | non | — | M |
-| U3 | Jours comptés pour le forfait mobilités durables, attestation à télécharger | U2 | oui | 10 | M |
-| U4 | Indicateurs de l'équipe : taux de changement par segment, sans donnée individuelle | U1 | oui | — | P |
+## Lot 6 — Mesure et suivi
+
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| U1 | Mesurer le changement : une question en un clic | [47](https://github.com/MTES-MCT/mon-trajet-travail/issues/47) | Prêt | oui |
+| U5 | E-mails « Votre bilan est prêt » et « moment » | [48](https://github.com/MTES-MCT/mon-trajet-travail/issues/48) | Prêt | oui |
+| U2 | « Mon suivi » : valider ma semaine en un clic et voir mes gains cumulés | [53](https://github.com/MTES-MCT/mon-trajet-travail/issues/53) | En attente | non |
+| U3 | Jours comptés pour le forfait mobilités durables et attestation à télécharger | [54](https://github.com/MTES-MCT/mon-trajet-travail/issues/54) | En attente | oui |
+| U4 | Indicateurs de l'équipe : taux de changement par segment | [55](https://github.com/MTES-MCT/mon-trajet-travail/issues/55) | En attente | oui |
+| U6 | Envois groupés par l'équipe à une sélection d'agents | [56](https://github.com/MTES-MCT/mon-trajet-travail/issues/56) | En attente | oui |
+
+Ordre : U1 et U5 au lancement, après S9. U2, U3, U4 et U6 au palier 2.
 
 ## Lot 7 — Autour de moi et messages
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| R1 | « Autour de moi » : corridor, inscrits par jour (agrégats d'au moins 5) ; inviter un collègue | M1 | oui | 6 | M |
-| R2 | Messages « moment » (gabarits), fréquence choisie, désabonnement | U2 | oui (e-mails) | — | M |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| R1 | « Autour de moi » : ce que font les collègues proches, par zones d'au moins 5 agents | [57](https://github.com/MTES-MCT/mon-trajet-travail/issues/57) | En attente | oui |
+| R2 | Messages « moment » complets, fréquence choisie par l'agent | [58](https://github.com/MTES-MCT/mon-trajet-travail/issues/58) | En attente | oui |
+
+Ordre : Palier 3.
 
 ## Lot 8 — Référent
 
-| Réf. | Ticket | Dépend de | Zone sensible | Question | Taille |
-|---|---|---|---|---|---|
-| RF1 | Créer un site : administrations du site, correspondants | C1 | oui | — | M |
-| RF2 | Kit d'invitation des agents | RF1 | non | — | P |
-| RF3 | Tableaux de bord : document Grist d'agrégats (au moins 5 agents), alimenté par le serveur, graphiques avec le widget DITP | U4 | oui | 20 | M |
-| RF4 | Signalement anonyme d'un besoin au référent | A3 | oui | — | P |
-| RF5 | Export pour le plan de mobilité employeur (PDME) | RF3 | oui | — | P |
+| Réf. | Ticket | N° | État | Zone sensible |
+|---|---|---|---|---|
+| RF0 | Essayer le widget de graphiques de la DITP avant de s'y engager | [49](https://github.com/MTES-MCT/mon-trajet-travail/issues/49) | Prêt | oui |
+| RF3a | Document « indicateurs » : des totaux d'au moins 5 agents, calculés par le serveur | [50](https://github.com/MTES-MCT/mon-trajet-travail/issues/50) | Prêt | oui |
+| RF3b | Tableau de bord du référent : des graphiques lisibles, pour son site seulement | [51](https://github.com/MTES-MCT/mon-trajet-travail/issues/51) | Prêt | oui |
+| RF2 | Kit d'invitation : affiches et modèles d'e-mails pour le référent | [52](https://github.com/MTES-MCT/mon-trajet-travail/issues/52) | Prêt | non |
+| RF4 | Signalement anonyme d'un besoin au référent | [59](https://github.com/MTES-MCT/mon-trajet-travail/issues/59) | En attente | oui |
+| RF5 | Export pour le plan de mobilité employeur | [60](https://github.com/MTES-MCT/mon-trajet-travail/issues/60) | En attente | oui |
+
+Ordre : RF0 tout de suite ; RF3a, puis RF3b ; RF2 en parallèle du développement. RF4 et RF5 au palier 3.
 
 ---
 
 ## Ordre proposé
 
-1. **Lot 0**, avant toute fonctionnalité : sans lui, ni recette ni tests. Exception décidée le 16/12/2026 : la version de test (S3) peut venir après les premières fonctionnalités, mais avant l'inscription du premier agent réel ; en attendant, la recette se fait sur la version réelle.
-2. **Lots 1 à 4 et U1** : le premier service utile. L'agent se connecte, fait son bilan, voit ses alternatives, et on sait mesurer s'il change.
-3. **Lot 5**, puis **le reste du lot 6** : la mise en relation et le suivi.
-4. **Lots 7 et 8**.
+1. **Lot 0**, avant toute fonctionnalité : sans lui, ni recette ni tests. Le ticket n° 5 (contrôle des secrets sous Windows) passe en premier, avec S2. Exception décidée le 16/12/2026 : la version de test séparée (S3b) peut venir après les premières fonctionnalités, mais avant l'inscription du premier agent réel.
+2. **Lots 1 et 2**, avec RF0 en parallèle : un agent se connecte et remplit son formulaire ; on sait si le widget du tableau de bord convient.
+3. **Lots 3 et 4, U1 et U5** : le premier service utile. L'agent voit son bilan, ses alternatives et sa carte, et on sait mesurer s'il change.
+4. **Lot 5** : la mise en relation et le premier trajet.
+5. **RF3a et RF3b** : le tableau de bord du référent. Le kit d'invitation (RF2) se prépare en parallèle, dès maintenant.
+6. **Avant le premier agent réel** : S3b, C1b, C3, et F3b si le délégué à la protection des données l'accepte.
 
-**Pour janvier** (Aisne, UGE) : les points 1 et 2 représentent 24 tickets, sans compter l'habilitation ProConnect. C'est très court pour une équipe de deux sans développeur. Décidé le 16/12/2026 : ces expérimentations démarrent sur la V2, sans passer par une V1 améliorée. Leur date de démarrage dépend donc de ces 24 tickets et de l'habilitation ProConnect.
+Le lancement n'a pas de date fixe (décision du 18/12) : elle s'adapte à l'avancement, et le périmètre n'est pas réduit.
+
+## Ce qui reste à trancher
+
+Les questions sont dans `DECISIONS.md`, partie « À trancher ». Celles qui bloquent un ticket prêt :
+
+| Question | Ticket bloqué | Qui |
+|---|---|---|
+| 4. Nom et délai du développeur référent | Tous les tickets en zone sensible, à la fusion | Équipe |
+| 8. Méthode de mise en relation (proposition : détour en minutes) | M1a | Baptiste |
+| 9 et 27. Partage de l'adresse e-mail et présentation de l'accord dans le formulaire | F4, M3 | Équipe, délégué à la protection des données |
+| 12. Sources des coefficients de coût et de CO₂ | B1 (avant l'ouverture aux agents), affiches de RF2 | Équipe |
+| 23. Qui reçoit la question de mesure (proposition : tous les autosolistes inscrits) | U1 | Baptiste |
+| 28. Services de calcul d'itinéraires | F5a, F5b | Délégué à la protection des données, développeur référent |
+
+Actions de l'équipe, hors développement : accès à Scalingo ; SIRET, communes et domaines e-mail des administrations de l'Aisne et de l'UGE ; domaine d'envoi Brevo (question 26) ; base des aides au covoiturage de covoiturage.beta.gouv ; adresse définitive du service avant d'imprimer les affiches.
