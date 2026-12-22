@@ -177,7 +177,6 @@ Les questions sont dans `DECISIONS.md`, partie « À trancher ». Celles qui blo
 | 9 et 27. Partage de l'adresse e-mail et présentation de l'accord dans le formulaire | F4, M3 | Équipe, délégué à la protection des données |
 | 12. Sources des coefficients de coût et de CO₂ | B1 (avant l'ouverture aux agents), affiches de RF2 | Équipe |
 | 23. Qui reçoit la question de mesure (proposition : tous les autosolistes inscrits) | U1 | Baptiste |
-| 25. Forfait et remboursement des transports en commun dans le formulaire | F2 | Équipe |
 | 28. Services de calcul d'itinéraires | F5a, F5b | Délégué à la protection des données, développeur référent |
 
 Actions de l'équipe, hors développement : accès à Scalingo ; SIRET, communes et domaines e-mail des administrations de l'Aisne et de l'UGE ; domaine d'envoi Brevo (question 26) ; base des aides au covoiturage de covoiturage.beta.gouv ; adresse définitive du service avant d'imprimer les affiches.
