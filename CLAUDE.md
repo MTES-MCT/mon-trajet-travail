@@ -206,7 +206,9 @@ Pile : Django 5.2 et django-dsfr, Python 3.13 (ADR 0001). Code : noms métier en
 
 Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.venv/bin/` sur Mac, `.venv\Scripts\` sur Windows (PowerShell). Ci-dessous, la forme Mac.
 
+- Première installation : `python3.13 -m venv .venv` (Windows : `py -3.13 -m venv .venv`), puis la commande suivante, puis `.venv/bin/playwright install chromium` (navigateur des tests)
 - Installer ou mettre à jour les bibliothèques : `.venv/bin/python -m pip install -r requirements-dev.txt`
+- Créer le fichier `.env` (une fois par poste, nécessaire pour lancer l'application, pas pour les tests) : commande du `README.md`, étape 2. Ne pas copier `.env.example`
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
 
@@ -214,7 +216,7 @@ Derrière le proxy du ministère (RIE), l'installation demande la variable `HTTP
 
 Les tests vivent dans `tests/`, un fichier par ticket, chaque test portant l'identifiant de sa ligne dans `docs/tests-fonctionnels.md`. Ceux qui ouvrent la page utilisent Playwright (navigateur) et axe (accessibilité).
 
-Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.txt` (application) ou `requirements-dev.txt` (tests), à version figée, avec les bibliothèques qu'elle installe.
+Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.txt` (application) ou `requirements-dev.txt` (tests), à version figée, avec les bibliothèques qu'elle installe, y compris celles propres à Windows (marquées `; sys_platform == "win32"`), que `pip freeze` ne montre pas sur un Mac.
 
 ## Contrôles automatiques
 

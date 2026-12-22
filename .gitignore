@@ -24,3 +24,5 @@ Thumbs.db
 __pycache__/
 *.pyc
 .pytest_cache/
+# Traces et captures des tests dans le navigateur (Playwright)
+test-results/

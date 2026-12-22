@@ -16,12 +16,13 @@ DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 PHRASE = "Le service qui aide les agents publics à changer leur façon de venir au travail."
 
 
-def lancer_commande_django(*arguments, cle_secrete):
+def lancer_commande_django(*arguments, cle_secrete, **reglages):
     """Lance une commande de manage.py dans un processus séparé, avec les réglages normaux."""
     environnement = {
         **os.environ,
         "DJANGO_SETTINGS_MODULE": "config.settings",
         "DJANGO_SECRET_KEY": cle_secrete,
+        **reglages,
     }
     return subprocess.run(
         [sys.executable, "manage.py", *arguments],
@@ -94,3 +95,25 @@ def test_s2_05_sans_cle_secrete_l_application_refuse_de_demarrer():
     resultat = lancer_commande_django("check", cle_secrete="")
     assert resultat.returncode != 0
     assert "DJANGO_SECRET_KEY" in resultat.stderr
+
+
+def test_s2_06_la_page_s_affiche_avec_les_reglages_normaux_sans_base_de_donnees():
+    # Les autres tests ajoutent une base temporaire (config/reglages_tests.py). Celui-ci
+    # s'en passe, comme en vrai : une page qui lirait une base y échouerait.
+    code = (
+        "from django.conf import settings; from django.test import Client; "
+        "moteur = settings.DATABASES['default']['ENGINE']; "
+        "assert moteur == 'django.db.backends.dummy', moteur; "
+        "reponse = Client(SERVER_NAME='localhost').get('/'); "
+        "assert reponse.status_code == 200, reponse.status_code; "
+        "assert 'Mon Trajet Travail' in reponse.content.decode()"
+    )
+    resultat = lancer_commande_django(
+        "shell",
+        "-c",
+        code,
+        cle_secrete=os.environ["DJANGO_SECRET_KEY"],
+        DJANGO_DEBUG="",
+        DJANGO_ALLOWED_HOSTS="localhost",
+    )
+    assert resultat.returncode == 0, resultat.stderr

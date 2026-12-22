@@ -12,6 +12,16 @@
 
 **Comment vérifier.** `.venv/bin/python -c "import socket, time; t = time.time(); socket.getfqdn('localhost'); print(round(time.time() - t, 1), 'secondes')"` : au-delà de quelques secondes, c'est ce problème.
 
+## L'application refuse de démarrer : « DJANGO_SECRET_KEY n'est pas réglée »
+
+**Ce qu'on voit.** `manage.py runserver` s'arrête avec ce message, alors qu'un fichier `.env` existe. La commande du `README.md` qui crée le `.env` refuse, elle aussi : « Le fichier .env existe deja ».
+
+**Cause.** Le `.env` a été copié depuis `.env.example`, où la clé est vide (aucune valeur dans un modèle, voir `CLAUDE.md`).
+
+**Solution.** Ouvrir `.env`. S'il ne contient aucune valeur, le supprimer, puis lancer la commande du `README.md`, étape 2. S'il contient déjà des valeurs à garder, le renommer en `.env.ancien`, lancer la commande, puis y recopier ces valeurs.
+
+**Comment vérifier.** `manage.py runserver` démarre, et la page d'accueil s'affiche.
+
 ## La page affiche « Bad Request (400) » en local
 
 **Ce qu'on voit.** `manage.py runserver` démarre, mais http://127.0.0.1:8000 n'affiche que « Bad Request (400) ».
