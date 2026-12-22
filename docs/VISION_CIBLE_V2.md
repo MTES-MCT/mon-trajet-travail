@@ -310,7 +310,7 @@ Cette partie reprend le lot 0 de la feuille de route. L'équipe ne compte pas de
 
 ## 10. Découpage en tickets proposé
 
-> **Découpage d'avant le cadrage, gardé pour mémoire.** Le cadrage (du 18 au 22/12) a découpé, ajouté ou reporté des tickets : le lancement compte 47 tickets et non 40, et plusieurs questions présentées ici comme ouvertes sont tranchées. Voir `FEUILLE_DE_ROUTE.md` pour la liste et l'ordre à jour.
+> **Découpage d'avant le cadrage, gardé pour mémoire.** Le cadrage (du 18 au 22/12) a découpé, ajouté ou reporté des tickets : le lancement compte 46 tickets et non 40, et plusieurs questions présentées ici comme ouvertes sont tranchées. Voir `FEUILLE_DE_ROUTE.md` pour la liste et l'ordre à jour.
 
 La feuille de route du 14/12 reste la base. Cette vision y **ajoute 7 tickets** (marqués « nouveau ») et **en découpe un** (RF3). Le détail de chaque ticket existant (dépendances, taille, question bloquante) reste dans `FEUILLE_DE_ROUTE.md` ; les écarts sont listés plus bas. Les références et les lots existants sont gardés, pour que les étiquettes du kanban restent valables.
 
