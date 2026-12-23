@@ -1,0 +1,10 @@
+# Bibliothèques de l'application, à versions figées.
+# Choix et raisons : docs/adr/0001-integrer-le-dsfr-avec-django-dsfr.md
+Django==5.2.20
+django-dsfr==3.7.0
+# Installées avec les précédentes :
+asgiref==3.14.0
+django-widget-tweaks==1.6.0
+sqlparse==0.6.1
+# Installée seulement sous Windows :
+tzdata==2026.6; sys_platform == "win32"

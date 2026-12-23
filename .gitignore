@@ -18,3 +18,11 @@ output/
 Thumbs.db
 .vscode/
 .idea/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Traces et captures des tests dans le navigateur (Playwright)
+test-results/
