@@ -21,6 +21,7 @@ Anciennement Mon Diag'Mob. Incubé à la Fabrique numérique du ministère de la
 | `.claude/skills/cadrer/` | Commande `/cadrer` : transformer un besoin en ticket |
 | `.claude/agents/relecteur.md` | Agent qui relit le code avant chaque Pull Request |
 | `.claude/skills/audit-securite/` | Commande `/audit-securite` : audit de sécurité du code en trois contrôles |
+| `.github/workflows/controles.yml` | Contrôles lancés par GitHub sur chaque Pull Request |
 | `.claude/hooks/` et `.claude/settings.json` | Contrôle automatique : pas de secret dans un commit fait par Claude |
 
 ## Installer, lancer, tester

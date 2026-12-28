@@ -78,6 +78,7 @@ def test_s2_03_la_page_est_lisible_sur_mobile_et_sur_ordinateur(live_server, pag
     assert not defilement_horizontal
 
 
+@pytest.mark.accessibilite
 def test_s2_04_aucune_erreur_d_accessibilite_et_lien_d_evitement(live_server, page):
     page.goto(live_server.url + "/")
 
