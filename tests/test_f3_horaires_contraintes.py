@@ -172,6 +172,49 @@ def test_f3_05_les_reponses_sont_retrouvees(ecran, coche):
         assert reponses.lire(AGENT)[cle] is (libelle == coche)
 
 
+def revenir_a_l_etape_1_puis_a_l_etape_2(page):
+    adresse = page.url
+    page.get_by_role("button", name="Étape précédente").click()
+    expect(page.get_by_role("heading", level=1)).to_contain_text("Mon trajet")
+    page.goto(adresse)
+
+
+def test_f3_10_etape_precedente_garde_les_reponses_sans_continuer(ecran):
+    # Cas signalé en recette : des horaires déjà enregistrés, puis des contraintes ajoutées.
+    remplir_horaires(ecran)
+    continuer(ecran)
+    ecran.get_by_role("link", name="Étape précédente").click()
+    for moment, contrainte in [("matin", MATIN), ("soir", SOIR)]:
+        cocher(ecran, contrainte)
+        jours(ecran, moment).get_by_text("Mardi").click()
+
+    revenir_a_l_etape_1_puis_a_l_etape_2(ecran)
+    for moment, contrainte in [("matin", MATIN), ("soir", SOIR)]:
+        expect(ecran.get_by_role("checkbox", name=contrainte)).to_be_checked()
+        mardi = jours(ecran, moment).get_by_role("checkbox", name="Mardi")
+        expect(mardi).to_be_checked()
+        expect(mardi).to_be_visible()
+    expect(ecran.get_by_label("J'arrive au travail à")).to_have_value("08:30")
+
+
+def test_f3_10_etape_precedente_n_exige_pas_un_ecran_complet(ecran):
+    ecran.get_by_label("J'arrive au travail à").fill("09:15")
+    ecran.get_by_role("group", name="Mon heure de départ est").get_by_text("Souple").click()
+    cocher(ecran, "Je rentre parfois chez moi le midi")
+
+    revenir_a_l_etape_1_puis_a_l_etape_2(ecran)
+    expect(ecran.get_by_label("J'arrive au travail à")).to_have_value("09:15")
+    expect(ecran.get_by_label("Je repars du travail à")).to_have_value("")
+    depart = ecran.get_by_role("group", name="Mon heure de départ est")
+    expect(depart.get_by_role("radio", name="Souple")).to_be_checked()
+    arrivee = ecran.get_by_role("group", name="Mon heure d'arrivée est")
+    expect(arrivee.get_by_role("radio", name="Fixe")).not_to_be_checked()
+    expect(ecran.get_by_role("checkbox", name="Je rentre parfois")).to_be_checked()
+    # « Continuer » exige toujours les réponses manquantes.
+    continuer(ecran)
+    expect(ecran.get_by_text("Indiquez votre heure de départ")).to_be_visible()
+
+
 def test_f3_05_le_retour_du_navigateur_montre_les_jours_choisis(ecran):
     remplir_horaires(ecran)
     cocher(ecran, MATIN)

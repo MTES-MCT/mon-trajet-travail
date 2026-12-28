@@ -42,6 +42,7 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F3-07 | #21 | Un écran de 390 px ou de 1 280 px de large | L'étape 2 s'affiche | Aucun défilement horizontal | Oui ; l'aspect visuel se regarde à la main |
 | F3-08 | #21 | Un envoi fabriqué, avec une heure, une souplesse ou un jour impossible | Le serveur le reçoit | Il le refuse, avec une erreur sur ce champ, et n'enregistre rien | Oui |
 | F3-09 | #21 | Un navigateur sans JavaScript | L'agent choisit un jour sans cocher la contrainte, puis continue | Les jours étaient visibles ; le serveur les ignore | Oui |
+| F3-10 | #21 | L'étape 2 modifiée, complète ou non, sans avoir cliqué sur « Continuer » | L'agent clique sur « Étape précédente », puis revient | Il retrouve ses réponses, jours des contraintes compris ; « Continuer » exige toujours celles qui manquent | Oui |
 | S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
 | S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |
 | S4-03 | #7 | Une page avec une erreur d'accessibilité détectable | La CI tourne | « Accessibilité » est rouge | En partie : le test vérifie que l'erreur est détectée ; le rouge est vérifié une fois sur une PR d'essai |

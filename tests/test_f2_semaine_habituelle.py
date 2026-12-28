@@ -108,7 +108,7 @@ def test_f2_04_les_choix_precedents_sont_retrouves(ecran):
     remplir(ecran, SEMAINE_MIXTE, forfait="Je ne sais pas", abonnement="Oui")
     ecran.get_by_label("Mon carburant").select_option("Hybride")
     continuer(ecran)
-    ecran.get_by_role("link", name="Étape précédente").click()
+    ecran.get_by_role("button", name="Étape précédente").click()
 
     for jour, mode in zip(JOURS, SEMAINE_MIXTE):
         expect(ecran.get_by_label(jour.capitalize())).to_have_value(mode)

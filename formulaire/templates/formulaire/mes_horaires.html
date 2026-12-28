@@ -3,8 +3,6 @@
 
 {% block etape %}
   {% dsfr_stepper current_step_id="2" total_steps="3" current_step_title="Mes horaires et mes contraintes" next_step_title="Avec mes collègues" heading_tag="h1" %}
-  <p><a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mon_trajet' %}">Étape précédente</a></p>
-
   <form method="post" novalidate>
     {% csrf_token %}
     <p class="fr-text--sm">Les horaires sont obligatoires, les contraintes sont facultatives.</p>
@@ -27,7 +25,11 @@
       </div>
     </fieldset>
 
-    <button type="submit" class="fr-btn">Continuer</button>
+    {# « Continuer » reste le premier bouton : c'est lui que déclenche la touche Entrée. #}
+    <ul class="fr-btns-group fr-btns-group--inline-md">
+      <li><button type="submit" class="fr-btn">Continuer</button></li>
+      <li><button type="submit" name="precedente" class="fr-btn fr-btn--secondary">Étape précédente</button></li>
+    </ul>
   </form>
 {% endblock etape %}
 

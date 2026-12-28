@@ -58,3 +58,13 @@ Ne pas utiliser `--no-verify`.
 **Solution.** Dans `.env`, écrire `DJANGO_DEBUG=1`, ou créer le `.env` avec la commande du `README.md`, qui le fait. Relancer le serveur.
 
 **Comment vérifier.** La page d'accueil s'affiche avec le titre « Mon Trajet Travail ».
+
+## Les réponses d'une étape disparaissent après « Étape précédente »
+
+**Ce qu'on voit.** À l'étape 2 du formulaire, on coche des contraintes et leurs jours, on clique sur « Étape précédente », puis on revient : les jours ont disparu. Constaté le 28/12/2026, en recette du ticket n° 21.
+
+**Cause.** « Étape précédente » était un simple lien : seul « Continuer » enregistrait. Les heures semblaient gardées parce qu'elles venaient d'un enregistrement précédent.
+
+**Solution.** « Étape précédente » est un bouton du formulaire, qui enregistre les réponses valables avant de revenir. Faire de même à l'étape 3.
+
+**Comment vérifier.** `.venv/bin/pytest tests/test_f3_horaires_contraintes.py -k f3_10` (Windows : `.venv\Scripts\pytest tests\test_f3_horaires_contraintes.py -k f3_10`) passe.

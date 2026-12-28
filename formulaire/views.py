@@ -22,13 +22,16 @@ def ecran_de_demonstration(vue):
     return vue_protegee
 
 
-def afficher_etape(request, agent, classe, gabarit, titre, suivante, **contexte):
+def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=None, **contexte):
     """Affiche une étape avec les réponses déjà données, ou enregistre et passe à la suivante."""
     if request.method == "POST":
         formulaire = classe(request.POST)
-        if formulaire.is_valid():
+        valide = formulaire.is_valid()
+        retour = precedente and "precedente" in request.POST
+        if valide or retour:
+            # Au retour, les réponses valables sont gardées même s'il en manque.
             reponses.enregistrer(agent, formulaire.reponses())
-            return redirect(suivante)
+            return redirect(precedente if retour else suivante)
         # Le clavier et le lecteur d'écran arrivent sur la première erreur.
         premier = formulaire.premier_champ_en_erreur()
         formulaire.fields[premier].widget.attrs["autofocus"] = True
@@ -66,6 +69,7 @@ def mes_horaires(request, agent):
         "formulaire/mes_horaires.html",
         titre="Mes horaires et mes contraintes",
         suivante="mes_collegues",
+        precedente="mon_trajet",
     )
 
 

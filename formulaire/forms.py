@@ -159,30 +159,28 @@ class FormulaireHoraires(DsfrBaseForm):
     def premier_champ_en_erreur(self):
         return next(nom for nom in self.fields if nom in self.errors)
 
-    # Passage entre les champs de l'écran et les réponses enregistrées.
+    # Passage entre les champs de l'écran et les réponses enregistrées. Il peut manquer des
+    # réponses : « Étape précédente » garde celles qui sont valables, sans exiger le reste.
 
     @staticmethod
     def depuis_reponses(reponses):
-        if "heure_arrivee" not in reponses:
-            return {}
-        return {
-            **reponses,
-            "arrivee": choix.SOUPLE if reponses["arrivee_souple"] else choix.FIXE,
-            "depart": choix.SOUPLE if reponses["depart_souple"] else choix.FIXE,
-            "matin": bool(reponses["contrainte_matin"]),
-            "soir": bool(reponses["contrainte_soir"]),
-        }
+        champs = dict(reponses)
+        for moment in ["arrivee", "depart"]:
+            if f"{moment}_souple" in reponses:
+                champs[moment] = choix.SOUPLE if reponses[f"{moment}_souple"] else choix.FIXE
+        for moment in ["matin", "soir"]:
+            champs[moment] = bool(reponses.get(f"contrainte_{moment}"))
+        return champs
 
     def reponses(self):
-        donnees = self.cleaned_data
-        return {
-            "heure_arrivee": donnees["heure_arrivee"].strftime("%H:%M"),
-            "arrivee_souple": donnees["arrivee"] == choix.SOUPLE,
-            "heure_depart": donnees["heure_depart"].strftime("%H:%M"),
-            "depart_souple": donnees["depart"] == choix.SOUPLE,
-            "contrainte_matin": donnees["contrainte_matin"],
-            "contrainte_soir": donnees["contrainte_soir"],
-            "retour_le_midi": donnees["retour_le_midi"],
-            "covoiturage_aller_seulement": donnees["covoiturage_aller_seulement"],
-            "deplacements_professionnels": donnees["deplacements_professionnels"],
-        }
+        reponses = {}
+        for nom, valeur in self.cleaned_data.items():
+            if nom in ["matin", "soir"]:
+                continue  # déduit des jours concernés
+            if nom in ["heure_arrivee", "heure_depart"]:
+                reponses[nom] = valeur.strftime("%H:%M")
+            elif nom in ["arrivee", "depart"]:
+                reponses[f"{nom}_souple"] = valeur == choix.SOUPLE
+            else:
+                reponses[nom] = valeur
+        return reponses
