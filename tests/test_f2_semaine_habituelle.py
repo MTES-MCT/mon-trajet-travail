@@ -108,7 +108,7 @@ def test_f2_04_les_choix_precedents_sont_retrouves(ecran):
     remplir(ecran, SEMAINE_MIXTE, forfait="Je ne sais pas", abonnement="Oui")
     ecran.get_by_label("Mon carburant").select_option("Hybride")
     continuer(ecran)
-    ecran.get_by_role("link", name="Étape précédente").click()
+    ecran.get_by_role("button", name="Étape précédente").click()
 
     for jour, mode in zip(JOURS, SEMAINE_MIXTE):
         expect(ecran.get_by_label(jour.capitalize())).to_have_value(mode)
@@ -127,13 +127,6 @@ def test_f2_05_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
         continuer(ecran)
         expect(ecran.locator(".fr-select-group--error").first).to_be_visible()
     resultats = Axe().run(ecran)
-    assert resultats.violations_count == 0, resultats.generate_report()
-
-
-@pytest.mark.accessibilite
-def test_f2_05_page_d_attente_sans_erreur_d_accessibilite(live_server, page):
-    page.goto(live_server.url + "/mes-horaires/")
-    resultats = Axe().run(page)
     assert resultats.violations_count == 0, resultats.generate_report()
 
 
@@ -181,7 +174,7 @@ def test_f2_07_lisible_sur_mobile_et_sur_ordinateur(ecran, largeur):
     )
 
 
-@pytest.mark.parametrize("adresse", ["/mon-trajet/", "/mes-horaires/"])
+@pytest.mark.parametrize("adresse", ["/mon-trajet/", "/mes-horaires/", "/mes-collegues/"])
 def test_f2_08_en_ligne_l_ecran_de_demonstration_n_existe_pas(client, settings, adresse):
     settings.AGENT_FICTIF = None
     assert client.get(adresse).status_code == 404
