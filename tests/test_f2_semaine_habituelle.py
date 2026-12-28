@@ -44,7 +44,7 @@ def continuer(page):
 
 
 SEMAINE_MIXTE = ["Voiture seule", "Voiture seule", "Télétravail", "Covoiturage", "Marche"]
-SEMAINE_SANS_VOITURE = ["Covoiturage", "Marche", "Télétravail", "Vélo / trottinette", "Marche"]
+SEMAINE_SANS_VOITURE = ["Transports en commun", "Marche", "Télétravail", "Vélo / trottinette", "Marche"]
 
 
 def test_f2_01_les_cinq_jours_sont_enregistres(ecran):
@@ -68,8 +68,8 @@ def test_f2_01_un_jour_oublie_affiche_une_erreur_liee_au_champ(ecran):
     assert reponses.lire(AGENT) == {}
 
 
-@pytest.mark.parametrize("mode", ["Voiture seule", "Moto"])
-def test_f2_02_le_carburant_apparait_avec_la_voiture_ou_la_moto(ecran, mode):
+@pytest.mark.parametrize("mode", ["Voiture seule", "Covoiturage", "Moto"])
+def test_f2_02_le_carburant_apparait_avec_la_voiture_le_covoiturage_ou_la_moto(ecran, mode):
     carburant = ecran.get_by_label("Mon carburant")
     expect(carburant).to_be_hidden()
     remplir(ecran, SEMAINE_SANS_VOITURE)
@@ -81,7 +81,7 @@ def test_f2_02_le_carburant_apparait_avec_la_voiture_ou_la_moto(ecran, mode):
     expect(carburant).to_have_accessible_description(re.compile("Choisissez votre carburant"))
     assert reponses.lire(AGENT) == {}
 
-    # Revenir à une semaine sans voiture ni moto retire la question et sa réponse.
+    # Revenir à une semaine sans voiture, covoiturage ni moto retire la question et sa réponse.
     carburant.select_option("Essence")
     ecran.get_by_label("Vendredi").select_option("Marche")
     expect(carburant).to_be_hidden()

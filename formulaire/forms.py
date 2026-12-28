@@ -15,7 +15,7 @@ class FormulaireSemaine(DsfrBaseForm):
 
     carburant = forms.ChoiceField(
         label="Mon carburant",
-        help_text="À remplir si vous venez en voiture seule ou à moto au moins un jour.",
+        help_text="À remplir si vous venez en voiture, seul ou en covoiturage, ou à moto au moins un jour.",
         choices=options(choix.CARBURANTS, vide="Choisir un carburant"),
         error_messages={"required": "Choisissez votre carburant."},
     )
@@ -55,7 +55,7 @@ class FormulaireSemaine(DsfrBaseForm):
                 "Vous n'avez indiqué aucun jour sur site : aucun trajet ne peut être calculé. "
                 "Choisissez un mode de déplacement pour au moins un jour.",
             )
-        # Sans voiture ni moto, la question n'est pas posée : on ignore son contenu.
+        # Sans voiture, covoiturage ni moto, la question n'est pas posée : on ignore son contenu.
         if not any(mode in choix.MODES_AVEC_CARBURANT for mode in modes):
             donnees["carburant"] = None
             self.errors.pop("carburant", None)

@@ -20,7 +20,7 @@ MODES = [
 LIBELLES = {PAS_DE_DEPLACEMENT: "Pas de déplacement (jour non travaillé)"}
 MODES_SANS_TRAJET = [TELETRAVAIL, PAS_DE_DEPLACEMENT]
 # Modes qui font apparaître la question du carburant.
-MODES_AVEC_CARBURANT = [VOITURE, MOTO]
+MODES_AVEC_CARBURANT = [VOITURE, COVOITURAGE, MOTO]
 
 CARBURANTS = ["Essence", "Diesel", "Éthanol E85", "Électrique", "GPL", "Hybride"]
 

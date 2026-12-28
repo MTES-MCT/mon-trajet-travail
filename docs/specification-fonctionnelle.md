@@ -27,7 +27,7 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 **Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
 - **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
-- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture ni moto, aucun carburant n'est enregistré.
+- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
 - **Je perçois le forfait mobilités durables** : oui, non, je ne sais pas.
 - **Mon abonnement de transports en commun est pris en charge par mon employeur** : oui, non, je n'ai pas d'abonnement.
 
