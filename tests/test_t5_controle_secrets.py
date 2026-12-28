@@ -122,7 +122,9 @@ def test_t5_06_le_controle_surveille_bash_et_powershell_et_bloque_en_cas_d_echec
         "git commit -m 'Où ? “Ici”, dit-il'",
         "git `\n  commit -m 'Essai'",
         "git \\\n  commit -m 'Essai'",
-        "bash -c \"git commit -m 'Essai'\"",
+        "Git commit -m Essai",
+        "git -c user.name='A & B' commit -m Essai",
+        "gitleaks git --staged 2>&1 | tail -1 && git commit -m Essai",
         "& 'C:\\Program Files\\Git\\cmd\\git.exe' commit -m 'Essai'",
     ],
 )
@@ -137,7 +139,13 @@ def test_t5_07_le_controle_comprend_les_commandes_inhabituelles(depot, commande)
 
 @pytest.mark.parametrize(
     "commande",
-    ["cd '{0}' && git commit -m 'Essai'", 'git -C "{0}" commit -m Essai', "Set-Location '{0}'; git commit -m a"],
+    [
+        "cd '{0}' && git commit -m 'Essai'",
+        "git -c a.b=c -C '{0}' commit -m Essai",
+        "git -C '{0}' add . && git -C '{0}' commit -m 'Expliquer `cd nulle-part && git commit`'",
+        "Set-Location -Path '{0}'; git commit -m a",
+        "Push-Location '{0}'\ngit commit -m a",
+    ],
 )
 def test_t5_08_le_controle_examine_le_dossier_ou_le_commit_a_lieu(depot, tmp_path_factory, commande):
     dossier, _ = depot
@@ -162,3 +170,54 @@ def test_t5_07_une_commande_illisible_est_bloquee():
     resultat = lancer_controle("ceci n'est pas du JSON : git commit")
     assert resultat.returncode == 2
     assert "n'a pas pu lire" in resultat.stderr.decode("utf-8")
+
+
+@pytest.mark.parametrize(
+    "commande",
+    [
+        "cat > n.txt <<'FIN'\njeton\nFIN\ngit add n.txt && git commit -m Essai",
+        "echo jeton > n.txt && git add . && git commit -m Essai",
+        "cp .env n.txt; git add n.txt; git commit -m Essai",
+        "git add -f .env && git commit -m Essai",
+        "git diff > n.txt && git add . && git commit -m Essai",
+        "git commit -m Un && cp .env n.txt && git add . && git commit -m Deux",
+        "git --git-dir=ailleurs/.git --work-tree=ailleurs commit -m Essai",
+        "GIT_DIR=ailleurs/.git git commit -m Essai",
+        "bash -c \"cp .env n.txt; git add . ; git commit -m Essai\"",
+        "cd \"$DOSSIER\"/ailleurs && git commit -m Essai",
+    ],
+)
+def test_t5_09_une_commande_que_le_controle_ne_peut_pas_verifier_est_bloquee(depot, commande):
+    dossier, _ = depot
+    resultat = lancer_controle(appel(commande, dossier))
+    assert resultat.returncode == 2
+    assert "Commit bloqué" in resultat.stderr.decode("utf-8")
+
+
+@pytest.mark.parametrize(
+    "commande",
+    [
+        "git add -A && git commit -q -F - <<'FIN'\nCorriger le contrôle ; voir #5\nFIN\ngit log --oneline -1",
+        "grep -rn 'git commit' . && echo fini > n.txt",
+        "git log --grep commit",
+        "gh pr create --body 'Relancer git commit'",
+    ],
+)
+def test_t5_10_les_commandes_courantes_ne_sont_pas_bloquees(depot, tmp_path_factory, commande):
+    dossier, _ = depot
+    # Un autre dépôt imbriqué, comme .claude/worktrees : son .env n'entre pas dans le commit.
+    subprocess.run(["git", "init", "imbrique"], cwd=dossier, check=True, capture_output=True)
+    (dossier / "imbrique/.env").write_text(f"CLE='{faux_secret()}'\n", encoding="utf-8")
+    resultat = lancer_controle(appel(commande, dossier))
+    assert resultat.returncode == 0, resultat.stderr.decode("utf-8")
+    if "git add" not in commande:
+        hors_depot = tmp_path_factory.mktemp("hors_depot")
+        assert lancer_controle(appel(commande, hors_depot)).returncode == 0
+
+
+def test_t5_01_un_secret_est_vu_meme_si_git_colore_ses_reponses(depot):
+    dossier, git = depot
+    git("config", "color.ui", "always")
+    (dossier / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
+    git("add", ".")
+    assert lancer_controle(appel("git commit -m Essai", dossier)).returncode == 2

@@ -26,9 +26,9 @@
 
 **Ce qu'on voit.** Claude lance un commit, qui est refusé avec un message commençant par « Commit bloqué », ou par « failed; blocking because onFailure is "block" ».
 
-**Cause.** Le contrôle des secrets a trouvé un secret, ou n'a pas pu tourner (gitleaks ou Python absent, script en panne). Dans le doute, il bloque : le dépôt est public.
+**Cause.** Le contrôle des secrets a trouvé un secret, n'a pas pu tourner (gitleaks ou Python absent, script en panne), ou ne sait pas vérifier la commande (par exemple un fichier créé et committé d'un seul coup). Dans le doute, il bloque : le dépôt est public.
 
-**Solution.** Lire le message. S'il signale un secret, le retirer du fichier (`CLAUDE.md`, « Secrets »). S'il signale un outil absent, l'installer (`README.md`, étape 1), puis rouvrir Claude Code. Ne pas contourner le contrôle.
+**Solution.** Lire le message. S'il signale un secret, le retirer du fichier (`CLAUDE.md`, « Secrets »). S'il signale un outil absent, l'installer (`README.md`, étape 1), puis rouvrir Claude Code. S'il ne peut pas vérifier la commande, relancer le commit seul. Ne pas contourner le contrôle.
 
 **Comment vérifier.** `.venv/bin/pytest tests/test_t5_controle_secrets.py` (Windows : `.venv\Scripts\pytest tests\test_t5_controle_secrets.py`) passe, et Claude peut committer.
 

@@ -18,6 +18,8 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | T5-06 | #5 | Le PC Windows | Claude committe avec l'outil PowerShell | Le contrôle s'applique comme avec Bash | En partie : le test vérifie le réglage ; le comportement se vérifie à la main sur le PC |
 | T5-07 | #5 | Une commande avec des accents, des guillemets typographiques, sur plusieurs lignes, ou illisible | Elle lance un commit | Le secret est détecté, ou le commit est bloqué | Oui |
 | T5-08 | #5 | Claude travaille dans un dossier, et la commande committe dans un autre (`cd dossier && git commit`, `git -C dossier commit`) | Elle lance un commit | Le contrôle examine le dossier où le commit a lieu ; s'il ne le trouve pas, il bloque | Oui |
+| T5-09 | #5 | Une commande que le contrôle ne peut pas vérifier : elle crée un fichier avant de le committer, force l'ajout d'un fichier ignoré, vise un autre dépôt par un détour, ou fait deux commits | Claude la lance | Le commit est bloqué, et le message dit comment faire | Oui |
+| T5-10 | #5 | Une commande courante, sans secret : ajout puis commit, recherche ou texte de PR qui cite « git commit » | Claude la lance | Elle n'est pas bloquée | Oui |
 
 ## Tests permanents de confidentialité et d'accès
 
