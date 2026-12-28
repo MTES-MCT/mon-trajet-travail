@@ -18,6 +18,11 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | T5-06 | #5 | Le PC Windows | Claude committe avec l'outil PowerShell | Les contrôles s'appliquent comme avec Bash | En partie : le test vérifie le réglage ; le comportement se vérifie à la main sur le PC |
 | T5-07 | #5 | Une commande de Claude qui saute le contrôle (`--no-verify`, `-n`, autre `core.hooksPath`) | Claude la lance | Elle est bloquée | Oui |
 | T5-08 | #5 | Une commande courante de Claude, sans secret, y compris un texte qui cite « git commit » | Claude la lance | Elle n'est pas bloquée | Oui |
+| S5-01 | #8 | La commande des agents fictifs | On la lance deux fois avec la même graine | Les deux fichiers sont identiques, égaux à celui du dépôt, avec 100 agents sur 2 sites | Oui |
+| S5-02 | #8 | Le fichier des agents fictifs | On contrôle les coordonnées | Tous les e-mails sont en `@exemple.invalid`, tous les téléphones dans la plage 06 39 98 réservée à la fiction, aucune adresse postale réelle | Oui |
+| S5-03 | #8 | Le fichier des agents fictifs | On compte les modes | Environ un tiers des agents viennent surtout seuls en voiture ; chaque mode du formulaire apparaît | Oui |
+| S5-04 | #8 | Le fichier des agents fictifs | On cherche les cas limites | On trouve une administration de moins de 5 agents, un agent sans collègue du même site à moins de 5 km, un trajet estimé à 12 km exactement, un agent sans transports en commun | Oui |
+| S5-05 | #8 | Le fichier des agents fictifs | On relit chaque fiche | Les réponses se tiennent : au moins un jour sur site, départ après l'arrivée, carburant seulement si l'agent roule ; aucune donnée de santé ou de handicap | Oui |
 
 ## Tests permanents de confidentialité et d'accès
 
