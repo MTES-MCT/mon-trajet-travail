@@ -23,6 +23,12 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | S5-03 | #8 | Le fichier des agents fictifs | On compte les modes | Environ un tiers des agents viennent surtout seuls en voiture ; chaque mode du formulaire apparaît | Oui |
 | S5-04 | #8 | Le fichier des agents fictifs | On cherche les cas limites | On trouve une administration de moins de 5 agents, un agent sans collègue du même site à moins de 5 km, un trajet estimé à 12 km exactement, un agent sans transports en commun | Oui |
 | S5-05 | #8 | Le fichier des agents fictifs | On relit chaque fiche | Les réponses se tiennent : au moins un jour sur site, départ après l'arrivée, carburant seulement si l'agent roule ; aucune donnée de santé ou de handicap | Oui |
+| S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
+| S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |
+| S4-03 | #7 | Une page avec une erreur d'accessibilité détectable | La CI tourne | « Accessibilité » est rouge | En partie : le test vérifie que l'erreur est détectée ; le rouge est vérifié une fois sur une PR d'essai |
+| S4-04 | #7 | Une bibliothèque avec une vulnérabilité connue | La CI tourne | « Dépendances » est rouge et nomme la bibliothèque | Non : vérifié une fois sur une PR d'essai |
+| S4-05 | #7 | Le `CLAUDE.md` et le fichier de la CI | On compare leurs commandes | Ce sont les mêmes | Oui |
+| S4-06 | #7 | Le fichier de la CI | On contrôle ses droits | Lecture seule, aucun secret, actions épinglées par empreinte | Oui |
 
 ## Tests permanents de confidentialité et d'accès
 
