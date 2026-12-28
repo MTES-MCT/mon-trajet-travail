@@ -22,7 +22,7 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 *À rédiger.*
 
 ### 3. Formulaire : votre trajet, vos horaires, avec les autres
-*Étapes 2 et 3 à rédiger.*
+*Étape 3 à rédiger.*
 
 **Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
@@ -38,7 +38,22 @@ Règles :
 - « Continuer » enregistre les réponses et mène à l'étape 2 ; un retour sur l'étape 1 retrouve les choix précédents ;
 - sans JavaScript, la question du carburant reste affichée ; le serveur applique les mêmes règles.
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, l'écran fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, la page est introuvable. L'étape 2 (`/mes-horaires/`) est une page d'attente. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Étape 2, « Mes horaires et mes contraintes » (ticket F3).** L'agent indique ses horaires et ce qui l'empêche parfois de changer de mode. Adresse de l'écran : `/mes-horaires/`.
+
+- **J'arrive au travail à**, **Je repars du travail à** : une heure chacune, puis « fixe » ou « souple (± 15 min) ». Les quatre réponses sont obligatoires.
+- **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, retour chez soi le midi, covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
+- Les jours concernés, du lundi au vendredi, apparaissent quand la contrainte du matin ou du soir est cochée.
+
+Règles :
+
+- l'heure de départ doit être après l'heure d'arrivée, sinon un message s'affiche sous l'heure de départ ;
+- une contrainte du matin ou du soir cochée demande au moins un jour ; décochée, ses jours sont ignorés ;
+- « Continuer » enregistre les réponses et mène à l'étape 3 ; un retour sur l'étape 2 retrouve les choix précédents ;
+- sans JavaScript, les jours restent affichés ; le serveur applique les mêmes règles.
+
+Absents de cet écran : la contrainte de santé ou de handicap (ticket F3b, en attente de l'avis du délégué à la protection des données) et le rappel « Déjà calculé » de la maquette (ticket B3).
+
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. L'étape 3 (`/mes-collegues/`) est une page d'attente. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
 
 ### 4. Bilan et alternatives
 *À rédiger.*

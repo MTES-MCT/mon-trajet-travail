@@ -1,0 +1,256 @@
+"""Tests du ticket F3 (n° 21) : mes horaires et mes contraintes."""
+
+import re
+
+import pytest
+from axe_playwright_python.sync_playwright import Axe
+from playwright.sync_api import expect
+
+from formulaire import reponses
+from formulaire.choix import JOURS
+
+AGENT = "A001"
+MATIN = "J'ai parfois une contrainte le matin"
+SOIR = "J'ai parfois une contrainte le soir"
+
+
+@pytest.fixture(autouse=True)
+def memoire_vide():
+    reponses._en_memoire.clear()
+    yield
+    reponses._en_memoire.clear()
+
+
+@pytest.fixture
+def ecran(live_server, page):
+    page.goto(live_server.url + "/mes-horaires/")
+    return page
+
+
+def remplir_horaires(page, arrivee="08:30", depart="17:00"):
+    page.get_by_label("J'arrive au travail à").fill(arrivee)
+    page.get_by_role("group", name="Mon heure d'arrivée est").get_by_text("Fixe").click()
+    page.get_by_label("Je repars du travail à").fill(depart)
+    page.get_by_role("group", name="Mon heure de départ est").get_by_text("Souple").click()
+
+
+def cocher(page, libelle):
+    # Le DSFR dessine la case dans son libellé : on clique dessus, comme un agent.
+    page.get_by_text(libelle).click()
+
+
+def jours(page, moment):
+    return page.get_by_role("group", name=f"Jours concernés le {moment}")
+
+
+def continuer(page):
+    page.get_by_role("button", name="Continuer").click()
+
+
+def verifier_etape_3(page):
+    expect(page.get_by_role("heading", level=1)).to_contain_text("Avec mes collègues")
+
+
+def test_f3_01_les_heures_et_leur_souplesse_sont_enregistrees(ecran):
+    reponses.enregistrer(AGENT, {"carburant": "Diesel"})
+    remplir_horaires(ecran)
+    continuer(ecran)
+
+    verifier_etape_3(ecran)
+    enregistre = reponses.lire(AGENT)
+    assert enregistre["heure_arrivee"] == "08:30"
+    assert enregistre["arrivee_souple"] is False
+    assert enregistre["heure_depart"] == "17:00"
+    assert enregistre["depart_souple"] is True
+    assert enregistre["carburant"] == "Diesel", "les réponses de l'étape 1 sont gardées"
+
+
+def test_f3_01_les_horaires_sont_obligatoires(ecran):
+    continuer(ecran)
+
+    arrivee = ecran.get_by_label("J'arrive au travail à")
+    expect(arrivee).to_be_focused()
+    expect(arrivee).to_have_accessible_description(re.compile("Indiquez votre heure d'arrivée"))
+    expect(ecran.get_by_text("Dites si votre heure d'arrivée est fixe ou souple")).to_be_visible()
+    expect(ecran.get_by_text("Indiquez votre heure de départ")).to_be_visible()
+    expect(ecran.get_by_text("Dites si votre heure de départ est fixe ou souple")).to_be_visible()
+    assert ecran.title().startswith("Erreur")
+    assert reponses.lire(AGENT) == {}
+
+
+@pytest.mark.parametrize("depart", ["07:15", "08:30"])
+def test_f3_02_le_depart_doit_suivre_l_arrivee(ecran, depart):
+    remplir_horaires(ecran, arrivee="08:30", depart=depart)
+    continuer(ecran)
+
+    champ = ecran.get_by_label("Je repars du travail à")
+    expect(champ).to_have_accessible_description(re.compile("après l'heure d'arrivée"))
+    expect(champ).to_be_focused()
+    expect(champ).to_have_value(depart)
+    assert reponses.lire(AGENT) == {}
+
+
+@pytest.mark.parametrize(
+    "moment, contrainte, autre", [("matin", MATIN, "soir"), ("soir", SOIR, "matin")]
+)
+def test_f3_03_les_jours_d_une_contrainte(ecran, moment, contrainte, autre):
+    remplir_horaires(ecran)
+    expect(jours(ecran, moment)).to_be_hidden()
+    cocher(ecran, contrainte)
+    expect(jours(ecran, moment)).to_be_visible()
+    expect(jours(ecran, autre)).to_be_hidden()
+
+    # Contrainte cochée sans jour : on le demande.
+    continuer(ecran)
+    expect(jours(ecran, moment).get_by_text("Choisissez au moins un jour")).to_be_visible()
+    lundi = jours(ecran, moment).get_by_role("checkbox", name="Lundi")
+    expect(lundi).to_be_focused()
+    assert reponses.lire(AGENT) == {}
+
+    jours(ecran, moment).get_by_text("Mardi").click()
+    jours(ecran, moment).get_by_text("Jeudi").click()
+    continuer(ecran)
+    verifier_etape_3(ecran)
+    assert reponses.lire(AGENT)[f"contrainte_{moment}"] == ["mardi", "jeudi"]
+    assert reponses.lire(AGENT)[f"contrainte_{autre}"] == []
+
+
+def test_f3_03_decocher_la_contrainte_retire_ses_jours(ecran):
+    remplir_horaires(ecran)
+    cocher(ecran, MATIN)
+    jours(ecran, "matin").get_by_text("Mardi").click()
+    cocher(ecran, MATIN)
+    expect(jours(ecran, "matin")).to_be_hidden()
+    continuer(ecran)
+    verifier_etape_3(ecran)
+    assert reponses.lire(AGENT)["contrainte_matin"] == []
+
+
+def test_f3_04_sans_contrainte_on_passe_a_l_etape_3(ecran):
+    remplir_horaires(ecran)
+    continuer(ecran)
+    verifier_etape_3(ecran)
+    enregistre = reponses.lire(AGENT)
+    assert enregistre["contrainte_matin"] == enregistre["contrainte_soir"] == []
+    for cle in ["retour_le_midi", "covoiturage_aller_seulement", "deplacements_professionnels"]:
+        assert enregistre[cle] is False
+
+
+AUTRES_CONTRAINTES = {
+    "Je rentre parfois chez moi le midi": "retour_le_midi",
+    "Covoiturer à l'aller seulement": "covoiturage_aller_seulement",
+    "J'ai des déplacements professionnels": "deplacements_professionnels",
+}
+
+
+@pytest.mark.parametrize("coche", AUTRES_CONTRAINTES)
+def test_f3_05_les_reponses_sont_retrouvees(ecran, coche):
+    remplir_horaires(ecran)
+    cocher(ecran, SOIR)
+    jours(ecran, "soir").get_by_text("Mercredi").click()
+    cocher(ecran, coche)
+    continuer(ecran)
+    ecran.get_by_role("link", name="Étape précédente").click()
+
+    expect(ecran.get_by_label("J'arrive au travail à")).to_have_value("08:30")
+    expect(ecran.get_by_label("Je repars du travail à")).to_have_value("17:00")
+    arrivee = ecran.get_by_role("group", name="Mon heure d'arrivée est")
+    expect(arrivee.get_by_role("radio", name="Fixe")).to_be_checked()
+    depart = ecran.get_by_role("group", name="Mon heure de départ est")
+    expect(depart.get_by_role("radio", name="Souple")).to_be_checked()
+    expect(ecran.get_by_role("checkbox", name=MATIN)).not_to_be_checked()
+    expect(ecran.get_by_role("checkbox", name=SOIR)).to_be_checked()
+    for jour in JOURS:
+        case = jours(ecran, "soir").get_by_role("checkbox", name=jour.capitalize())
+        expect(case).to_be_checked(checked=jour == "mercredi")
+    for libelle, cle in AUTRES_CONTRAINTES.items():
+        expect(ecran.get_by_role("checkbox", name=libelle)).to_be_checked(checked=libelle == coche)
+        assert reponses.lire(AGENT)[cle] is (libelle == coche)
+
+
+@pytest.mark.accessibilite
+@pytest.mark.parametrize("avec_erreurs", [False, True])
+def test_f3_06_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
+    cocher(ecran, MATIN)
+    cocher(ecran, SOIR)
+    if avec_erreurs:
+        continuer(ecran)
+        expect(ecran.get_by_text("Choisissez au moins un jour").first).to_be_visible()
+    resultats = Axe().run(ecran)
+    assert resultats.violations_count == 0, resultats.generate_report()
+
+
+@pytest.mark.accessibilite
+def test_f3_06_page_d_attente_sans_erreur_d_accessibilite(live_server, page):
+    page.goto(live_server.url + "/mes-collegues/")
+    resultats = Axe().run(page)
+    assert resultats.violations_count == 0, resultats.generate_report()
+
+
+@pytest.mark.accessibilite
+def test_f3_06_les_choix_se_font_au_clavier(ecran):
+    remplir_horaires(ecran)
+    ecran.get_by_role("group", name="Mon heure de départ est").get_by_role(
+        "radio", name="Souple"
+    ).focus()
+    ecran.keyboard.press("ArrowUp")  # départ fixe
+    ecran.keyboard.press("Tab")
+    expect(ecran.get_by_role("checkbox", name=MATIN)).to_be_focused()
+    ecran.keyboard.press("Space")
+    ecran.keyboard.press("Tab")
+    expect(jours(ecran, "matin").get_by_role("checkbox", name="Lundi")).to_be_focused()
+    ecran.keyboard.press("Space")
+    ecran.keyboard.press("Enter")
+    verifier_etape_3(ecran)
+    assert reponses.lire(AGENT)["depart_souple"] is False
+    assert reponses.lire(AGENT)["contrainte_matin"] == ["lundi"]
+
+
+@pytest.mark.parametrize("largeur", [390, 1280])
+def test_f3_07_lisible_sur_mobile_et_sur_ordinateur(ecran, largeur):
+    ecran.set_viewport_size({"width": largeur, "height": 800})
+    cocher(ecran, MATIN)
+    assert ecran.evaluate(
+        "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+    )
+
+
+ENVOI_VALIDE = {
+    "heure_arrivee": "08:30",
+    "arrivee": "Fixe",
+    "heure_depart": "17:00",
+    "depart": "Souple",
+    "matin": "on",
+    "contrainte_matin": ["lundi"],
+    "soir": "on",
+    "contrainte_soir": ["lundi"],
+}
+
+
+def test_f3_08_l_envoi_de_reference_est_accepte(client):
+    assert client.post("/mes-horaires/", ENVOI_VALIDE).status_code == 302
+
+
+@pytest.mark.parametrize(
+    "champ", ["heure_arrivee", "arrivee", "heure_depart", "depart", "contrainte_matin", "contrainte_soir"]
+)
+def test_f3_08_une_valeur_impossible_est_refusee(client, champ):
+    page = client.post("/mes-horaires/", ENVOI_VALIDE | {champ: "25:99"})
+    assert page.status_code == 200
+    assert list(page.context["formulaire"].errors) == [champ]
+    assert reponses.lire(AGENT) == {}
+
+
+def test_f3_09_sans_javascript_les_jours_restent_visibles_et_le_serveur_verifie(
+    live_server, browser
+):
+    contexte = browser.new_context(java_script_enabled=False)
+    page = contexte.new_page()
+    page.goto(live_server.url + "/mes-horaires/")
+    remplir_horaires(page)
+    expect(jours(page, "matin")).to_be_visible()
+    jours(page, "matin").get_by_text("Mardi").click()  # sans cocher la contrainte
+    continuer(page)
+    verifier_etape_3(page)
+    assert reponses.lire(AGENT)["contrainte_matin"] == []
+    contexte.close()

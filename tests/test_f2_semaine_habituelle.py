@@ -131,13 +131,6 @@ def test_f2_05_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
 
 
 @pytest.mark.accessibilite
-def test_f2_05_page_d_attente_sans_erreur_d_accessibilite(live_server, page):
-    page.goto(live_server.url + "/mes-horaires/")
-    resultats = Axe().run(page)
-    assert resultats.violations_count == 0, resultats.generate_report()
-
-
-@pytest.mark.accessibilite
 def test_f2_05_tout_se_remplit_au_clavier(ecran):
     ecran.get_by_label("Lundi").focus()
     for jour in JOURS:
@@ -181,7 +174,7 @@ def test_f2_07_lisible_sur_mobile_et_sur_ordinateur(ecran, largeur):
     )
 
 
-@pytest.mark.parametrize("adresse", ["/mon-trajet/", "/mes-horaires/"])
+@pytest.mark.parametrize("adresse", ["/mon-trajet/", "/mes-horaires/", "/mes-collegues/"])
 def test_f2_08_en_ligne_l_ecran_de_demonstration_n_existe_pas(client, settings, adresse):
     settings.AGENT_FICTIF = None
     assert client.get(adresse).status_code == 404

@@ -1,8 +1,34 @@
 {% extends "formulaire/etape.html" %}
-{% load dsfr_tags %}
+{% load static dsfr_tags %}
 
 {% block etape %}
   {% dsfr_stepper current_step_id="2" total_steps="3" current_step_title="Mes horaires et mes contraintes" next_step_title="Avec mes collègues" heading_tag="h1" %}
-  <p>Vos réponses de l'étape 1 sont enregistrées. Cette étape n'est pas encore disponible.</p>
-  <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mon_trajet' %}">Étape précédente</a>
+  <p><a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mon_trajet' %}">Étape précédente</a></p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <p class="fr-text--sm">Les horaires sont obligatoires, les contraintes sont facultatives.</p>
+
+    {{ formulaire.heure_arrivee.as_field_group }}
+    {{ formulaire.arrivee.as_field_group }}
+    {{ formulaire.heure_depart.as_field_group }}
+    {{ formulaire.depart.as_field_group }}
+
+    <fieldset class="fr-fieldset" aria-labelledby="contraintes-legende">
+      <legend class="fr-fieldset__legend" id="contraintes-legende">Mes contraintes (facultatif)</legend>
+      <div class="fr-fieldset__element">
+        {{ formulaire.matin.as_field_group }}
+        <div data-si-coche="{{ formulaire.matin.id_for_label }}">{{ formulaire.contrainte_matin.as_field_group }}</div>
+        {{ formulaire.soir.as_field_group }}
+        <div data-si-coche="{{ formulaire.soir.id_for_label }}">{{ formulaire.contrainte_soir.as_field_group }}</div>
+        {{ formulaire.retour_le_midi.as_field_group }}
+        {{ formulaire.covoiturage_aller_seulement.as_field_group }}
+        {{ formulaire.deplacements_professionnels.as_field_group }}
+      </div>
+    </fieldset>
+
+    <button type="submit" class="fr-btn">Continuer</button>
+  </form>
 {% endblock etape %}
+
+{% block extra_js %}<script src="{% static 'formulaire/contraintes.js' %}"></script>{% endblock extra_js %}

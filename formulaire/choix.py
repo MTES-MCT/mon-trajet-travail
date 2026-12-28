@@ -16,8 +16,14 @@ MODES = [
     TELETRAVAIL,
     PAS_DE_DEPLACEMENT,
 ]
+
+FIXE, SOUPLE = "Fixe", "Souple"
+
 # Texte affiché, quand il est plus long que la valeur enregistrée.
-LIBELLES = {PAS_DE_DEPLACEMENT: "Pas de déplacement (jour non travaillé)"}
+LIBELLES = {
+    PAS_DE_DEPLACEMENT: "Pas de déplacement (jour non travaillé)",
+    SOUPLE: "Souple (± 15 min)",
+}
 MODES_SANS_TRAJET = [TELETRAVAIL, PAS_DE_DEPLACEMENT]
 # Modes qui font apparaître la question du carburant.
 MODES_AVEC_CARBURANT = [VOITURE, COVOITURAGE, MOTO]
