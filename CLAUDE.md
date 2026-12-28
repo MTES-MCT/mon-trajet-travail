@@ -210,6 +210,7 @@ Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.ven
 - Installer ou mettre à jour les bibliothèques : `.venv/bin/python -m pip install -r requirements-dev.txt`
 - Créer le fichier `.env` (une fois par poste, nécessaire pour lancer l'application, pas pour les tests) : commande du `README.md`, étape 2. Ne pas copier `.env.example`
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
+- Refaire les agents fictifs (`donnees_fictives/agents.json`, jamais modifié à la main) : `.venv/bin/python manage.py fabriquer_agents_fictifs`
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
 
 Derrière le proxy du ministère (RIE), l'installation demande la variable `HTTPS_PROXY` : voir `README.md`.
