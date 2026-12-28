@@ -2,11 +2,13 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gitleaks_avant_commit.py\""
+            "shell": "bash",
+            "command": "appel=$(cat); case \"$appel\" in *git*commit*) ;; *) exit 0 ;; esac; for python in python3 python \"py -3\"; do if $python -c \"import sys; sys.exit(sys.version_info < (3, 8))\" >/dev/null 2>&1; then printf \"%s\" \"$appel\" | $python \"$CLAUDE_PROJECT_DIR/.claude/hooks/gitleaks_avant_commit.py\"; exit $?; fi; done; echo \"Commit bloqué : Python est introuvable, le contrôle des secrets ne peut pas tourner. Demander à la personne de l'installer (voir README.md).\" >&2; exit 2",
+            "onFailure": "block"
           }
         ]
       }

@@ -40,13 +40,17 @@ python3.13 -m venv .venv
 .venv/bin/playwright install chromium
 ```
 
-Sur Windows : installer Python 3.13 (`winget install Python.Python.3.13`, ou l'installateur de https://www.python.org), et gitleaks (fichier `gitleaks.exe` de https://github.com/gitleaks/gitleaks/releases, à placer dans un dossier du `PATH`). Puis :
+Sur Windows : installer Python 3.13 (`winget install Python.Python.3.13`, ou l'installateur de https://www.python.org), Git for Windows (`winget install Git.Git`, ou https://git-scm.com/downloads/win) et gitleaks (fichier `gitleaks.exe` de https://github.com/gitleaks/gitleaks/releases, à placer dans un dossier du `PATH`). Puis :
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\playwright install chromium
 ```
+
+Sur les deux systèmes, pour travailler avec Claude : Claude Code 2.1.295 ou plus (`claude --version` ; l'application de bureau se met à jour seule). Avec une version plus ancienne, le contrôle des secrets peut laisser passer un commit sans l'avoir vérifié.
+
+Après chaque fusion, mettre à jour le dossier principal du projet (`git pull` sur `main`) : c'est là que l'application de bureau lit ce contrôle, même quand Claude travaille dans un dossier séparé.
 
 ### 2. Créer le fichier `.env` (une seule fois)
 

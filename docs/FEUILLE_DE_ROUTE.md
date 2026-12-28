@@ -40,8 +40,8 @@ Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien 
 
 | Réf. | Ticket | N° | État | Zone sensible |
 |---|---|---|---|---|
-| S2 | Squelette de l'application : une première page DSFR en local | [2](https://github.com/MTES-MCT/mon-trajet-travail/issues/2) | En cours | oui |
-| — | Contrôle des secrets avant commit : le rendre fiable sous Windows | [5](https://github.com/MTES-MCT/mon-trajet-travail/issues/5) | Prêt | oui |
+| S2 | Squelette de l'application : une première page DSFR en local | [2](https://github.com/MTES-MCT/mon-trajet-travail/issues/2) | Terminé | oui |
+| — | Contrôle des secrets avant commit : le rendre fiable sous Windows | [5](https://github.com/MTES-MCT/mon-trajet-travail/issues/5) | En cours | oui |
 | S3 | Mettre l'application en ligne, à jour après chaque fusion | [6](https://github.com/MTES-MCT/mon-trajet-travail/issues/6) | Prêt | oui |
 | S4 | Contrôles automatiques sur chaque Pull Request | [7](https://github.com/MTES-MCT/mon-trajet-travail/issues/7) | Prêt | oui |
 | S5 | Jeu de données fictives | [8](https://github.com/MTES-MCT/mon-trajet-travail/issues/8) | Prêt | non |

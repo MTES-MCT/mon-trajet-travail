@@ -92,13 +92,15 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 22/12/2026 | Le journal **« Mon suivi »** (validation hebdomadaire, attestation de forfait) reste **après le lancement** (#53, #54). Au lancement, seule la question de mesure est posée | La mesure suffit pour l'objectif de 6 % et coûte moins à développer | Nicolas, cadrage des tickets — **à confirmer par Baptiste** |
 | 22/12/2026 | Cadrage terminé : **toute la vision cible est dans le kanban** (56 tickets : #2 et #5 à #60, sauf #27). Le lancement compte 46 tickets, dont 5 en attente ; 10 tickets pour les paliers suivants, dont B1b (#33) et M3b (#46), reportés par les décisions des 18 et 19/12. `FEUILLE_DE_ROUTE.md` en donne la liste | — | Nicolas, cadrage des tickets |
 | 22/12/2026 | **Forfait mobilités durables et prise en charge de l'abonnement de transports en commun demandés dans le formulaire dès le lancement** (étape 1, ticket F2 #20), comme en V1, et affichés dans le tableau de bord du référent (RF3a #50), en totaux d'au moins 5 agents. Ancienne question 25. La décision de Baptiste du 18/12 sur les indicateurs du lancement s'applique donc en entier | Ces indicateurs sont attendus par les référents dès le début, et servent l'objectif de 40 % de bénéficiaires du forfait au mode identifié | Nicolas |
+| 28/12/2026 | **Le contrôle des secrets bloque le commit quand il ne peut pas tourner**, au lieu de le laisser passer. Il surveille les outils Bash et PowerShell de Claude, sur Mac et sur Windows | Sous Windows, il pouvait ne pas se lancer sans que personne le voie, et le dépôt est public. Écarté : bloquer toutes les commandes en cas de panne. Zone sensible : à soumettre au développeur référent | Nicolas, ticket #5 |
+| 28/12/2026 | Développeur référent : **le CTO, qui répond sous 48 heures**. Répond à la question 4 et précise la décision du 18/12 | Prévoir ce délai pour chaque PR en zone sensible : la lui envoyer dès qu'elle est prête, pendant la recette | Nicolas |
 
 ## À trancher
 
 ### Bloquant pour démarrer
 
 3. **Archivage de la V1 : quand et comment.** L'archivage est décidé (16/12). Restent à préciser : la date, sachant que l'expérimentation en cours tourne sur la V1 jusqu'en mars 2027 et que le maintien à 6 mois des adoptants de juin se mesure avec elle ; l'arrêt du formulaire, des e-mails (n8n, Brevo) et de l'accès anonyme au Grist ; la durée de conservation des données V1 ; le sort des dépôts `bapteis/*`.
-4. **Développeur référent** pour les zones sensibles : qui, sous quel délai ? À demander au CTO. Nicolas mène cet échange (16/12), qui porte aussi sur l'accès à Scalingo et sur les droits d'administration du dépôt (question 18). Réponse de Baptiste (18/12) : un collègue, mobilisé au besoin. Restent son nom et son délai de réponse.
+4. **Développeur référent** pour les zones sensibles : qui, sous quel délai ? À demander au CTO. Nicolas mène cet échange (16/12), qui porte aussi sur l'accès à Scalingo et sur les droits d'administration du dépôt (question 18). Réponse de Baptiste (18/12) : un collègue, mobilisé au besoin. **Répondu le 28/12** : le CTO, sous 48 heures.
 
 ### Produit
 

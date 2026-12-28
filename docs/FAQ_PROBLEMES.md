@@ -22,6 +22,26 @@
 
 **Comment vérifier.** `manage.py runserver` démarre, et la page d'accueil s'affiche.
 
+## Claude ne peut plus committer : « Commit bloqué »
+
+**Ce qu'on voit.** Claude lance un commit, qui est refusé avec un message commençant par « Commit bloqué », ou par « failed; blocking because onFailure is "block" ».
+
+**Cause.** Le contrôle des secrets a trouvé un secret, ou n'a pas pu tourner (gitleaks ou Python absent, script en panne). Dans le doute, il bloque : le dépôt est public.
+
+**Solution.** Lire le message. S'il signale un secret, le retirer du fichier (`CLAUDE.md`, « Secrets »). S'il signale un outil absent, l'installer (`README.md`, étape 1), puis rouvrir Claude Code. Ne pas contourner le contrôle.
+
+**Comment vérifier.** `.venv/bin/pytest tests/test_t5_controle_secrets.py` (Windows : `.venv\Scripts\pytest tests\test_t5_controle_secrets.py`) passe, et Claude peut committer.
+
+## Le contrôle des secrets ne se lance pas du tout
+
+**Ce qu'on voit.** Rien, et c'est le problème : Claude committe sans qu'aucun contrôle ne tourne. Constaté le 28/12/2026 sur le Mac.
+
+**Cause.** Dans l'application de bureau, une session ouverte dans un dossier de travail séparé (worktree) lit les contrôles dans le dossier principal du projet ([documentation](https://code.claude.com/docs/en/worktrees#worktree-sessions-from-the-desktop-app)). Ce dossier était resté au premier commit, avant l'ajout du contrôle.
+
+**Solution.** Dans le dossier principal du projet, sur `main` : `git pull`. À refaire après chaque fusion.
+
+**Comment vérifier.** Dans le dossier principal, renommer provisoirement `.claude/hooks/gitleaks_avant_commit.py`, puis demander à Claude de lancer `git commit --dry-run` : la commande doit être bloquée. Remettre ensuite le nom d'origine.
+
 ## La page affiche « Bad Request (400) » en local
 
 **Ce qu'on voit.** `manage.py runserver` démarre, mais http://127.0.0.1:8000 n'affiche que « Bad Request (400) ».
