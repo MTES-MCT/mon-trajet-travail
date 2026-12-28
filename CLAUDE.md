@@ -183,6 +183,8 @@ Elle est écrite pour un lecteur non technique et contient :
 
 Prévenir l'équipe dès qu'une demande ou un changement semble toucher une de ces zones, sans attendre la PR : au cadrage, en cours de développement ou à la relecture. Dire en langage simple quelle zone est concernée, ce qui pourrait mal tourner, et quelle question poser à un développeur. Cette alerte peut donner lieu à un échange avec le développeur référent : l'équipe décide de l'organiser, et le travail sur ce point attend sa réponse.
 
+Pendant le démarrage (aucun agent inscrit), une question au développeur référent qui ne bloque ni le ticket ni la fusion ne lui est pas envoyée : l'ajouter à la question 32 de `docs/DECISIONS.md`. Toutes sont posées avant le premier agent réel. Son avis sur chaque PR en zone sensible n'est pas concerné. En cas de doute, considérer que la question bloque.
+
 Ne jamais proposer la fusion d'une PR en zone sensible sans l'avis du développeur référent. En cas de doute sur le classement, répondre « oui » et prévenir.
 
 `CLAUDE.local.md` et `.claude/settings.local.json` sont personnels et restent hors git (voir `.gitignore`). Les préférences de chacun vont là, pas dans ce fichier.

@@ -1,7 +1,7 @@
 # 0002. Lancer les contrôles automatiques avec GitHub Actions
 
 Date : 2026-12-28
-Statut : proposé (avis du développeur référent attendu sur la Pull Request du ticket n° 7)
+Statut : accepté (accord du CTO le 28/12/2026)
 
 ## Contexte et problème
 
@@ -43,4 +43,4 @@ Protections :
 * Mauvais : une Pull Request peut modifier ses propres contrôles. Toute PR qui touche `.github/` se relit de près
 * Mauvais : les deux bibliothèques propres à Windows (`tzdata`, `colorama`) ne passent pas dans pip-audit ; les alertes Dependabot du dépôt les couvrent
 * Neutre : les contrôles tournent sous Linux. Windows et Mac se vérifient toujours sur nos postes
-* Reste à faire : rendre ces contrôles obligatoires pour fusionner (question 18) et décider des empreintes des bibliothèques (`--require-hashes`)
+* Reste à faire : rendre ces contrôles obligatoires pour fusionner (question 18) et décider des empreintes des bibliothèques (`--require-hashes`, question 32)
