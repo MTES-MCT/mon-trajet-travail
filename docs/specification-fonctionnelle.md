@@ -22,7 +22,23 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 *À rédiger.*
 
 ### 3. Formulaire : votre trajet, vos horaires, avec les autres
-*À rédiger.*
+*Étapes 2 et 3 à rédiger.*
+
+**Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
+
+- **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
+- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
+- **Je perçois le forfait mobilités durables** : oui, non, je ne sais pas.
+- **Mon abonnement de transports en commun est pris en charge par mon employeur** : oui, non, je n'ai pas d'abonnement.
+
+Règles :
+
+- toutes les questions affichées sont obligatoires ; une réponse manquante affiche un message sous la question, et le curseur se place sur la première erreur ;
+- une semaine sans aucun jour sur site (télétravail ou pas de déplacement les cinq jours) est refusée, avec un message : aucun trajet ne peut être calculé ;
+- « Continuer » enregistre les réponses et mène à l'étape 2 ; un retour sur l'étape 1 retrouve les choix précédents ;
+- sans JavaScript, la question du carburant reste affichée ; le serveur applique les mêmes règles.
+
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, l'écran fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, la page est introuvable. L'étape 2 (`/mes-horaires/`) est une page d'attente. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
 
 ### 4. Bilan et alternatives
 *À rédiger.*

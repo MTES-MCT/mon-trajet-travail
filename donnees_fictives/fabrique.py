@@ -7,13 +7,20 @@ et tout le reste est inventé. Même graine, mêmes agents.
 import math
 import random
 
-JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi"]
-
-# Listes du formulaire (maquette V16).
-VOITURE, COVOITURAGE, VELO = "Voiture seule", "Covoiturage", "Vélo / trottinette"
-TRANSPORTS, MARCHE, MOTO = "Transports en commun", "Marche", "Moto"
-TELETRAVAIL, PAS_DE_DEPLACEMENT = "Télétravail", "Pas de déplacement"
-CARBURANTS = ["Essence", "Diesel", "Éthanol E85", "Électrique", "GPL", "Hybride"]
+from formulaire.choix import (
+    ABONNEMENT_PRIS_EN_CHARGE,
+    CARBURANTS,
+    COVOITURAGE,
+    FORFAIT_MOBILITES_DURABLES,
+    JOURS,
+    MARCHE,
+    MOTO,
+    PAS_DE_DEPLACEMENT,
+    TELETRAVAIL,
+    TRANSPORTS,
+    VELO,
+    VOITURE,
+)
 
 # Distance du domicile au travail, à vol d'oiseau, en km (au moins, au plus).
 DISTANCES = {
@@ -134,9 +141,11 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
         "transports_en_commun_possibles": a_des_transports,
         "semaine": jours,
         "carburant": carburant,
-        "forfait_mobilites_durables": hasard.choice(["Oui", "Non", "Je ne sais pas"]),
+        "forfait_mobilites_durables": hasard.choice(FORFAIT_MOBILITES_DURABLES),
         "abonnement_pris_en_charge": (
-            hasard.choice(["Oui", "Non"]) if TRANSPORTS in modes else "Je n'ai pas d'abonnement"
+            hasard.choice(ABONNEMENT_PRIS_EN_CHARGE[:2])
+            if TRANSPORTS in modes
+            else ABONNEMENT_PRIS_EN_CHARGE[2]
         ),
         "heure_arrivee": heure(arrivee),
         "arrivee_souple": hasard.random() < 0.6,

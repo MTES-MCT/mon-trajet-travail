@@ -45,6 +45,10 @@ if not SECRET_KEY:
 # Mode développement : seulement si DJANGO_DEBUG vaut 1. Jamais en ligne.
 DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"
 
+# Les écrans qui n'ont pas encore de connexion ni de base (formulaire) ne fonctionnent
+# qu'en développement, avec un agent fictif. En ligne, ils répondent « page introuvable ».
+AGENT_FICTIF = "A001" if DEBUG else None
+
 # Noms de domaine autorisés, séparés par des virgules (réglés chez l'hébergeur).
 # En mode développement, Django accepte déjà localhost et 127.0.0.1.
 ALLOWED_HOSTS = [
@@ -58,6 +62,7 @@ INSTALLED_APPS = [
     "widget_tweaks",
     "dsfr",
     "accueil",
+    "formulaire",
     "donnees_fictives",
 ]
 
