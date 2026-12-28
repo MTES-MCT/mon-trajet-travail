@@ -23,7 +23,7 @@ def test_s4_03_une_erreur_d_accessibilite_est_detectee(page):
         "pytest",
         "pytest -m accessibilite",
         "gitleaks git --redact --log-opts=HEAD",
-        "pip-audit --no-deps --disable-pip -r requirements-dev.txt",
+        "pip-audit --no-deps --disable-pip -r requirements.txt -r requirements-dev.txt",
         "ruff check .",
     ],
 )
