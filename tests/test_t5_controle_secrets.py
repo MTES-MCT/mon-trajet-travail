@@ -123,6 +123,9 @@ def test_t5_06_le_controle_surveille_bash_et_powershell_et_bloque_en_cas_d_echec
         "git `\n  commit -m 'Essai'",
         "git \\\n  commit -m 'Essai'",
         "Git commit -m Essai",
+        "GIT_EDITOR=true git rebase --continue",
+        "git merge --continue",
+        "# L'ajout\ngit switch -c essai && echo '---' && git add . && git commit -m Essai",
         "git -c user.name='A & B' commit -m Essai",
         "gitleaks git --staged 2>&1 | tail -1 && git commit -m Essai",
         "& 'C:\\Program Files\\Git\\cmd\\git.exe' commit -m 'Essai'",
@@ -179,11 +182,22 @@ def test_t5_07_une_commande_illisible_est_bloquee():
         "echo jeton > n.txt && git add . && git commit -m Essai",
         "cp .env n.txt; git add n.txt; git commit -m Essai",
         "git add -f .env && git commit -m Essai",
+        "git add '-f' .env && git commit -m Essai",
+        "git add --forc .env && git commit -m Essai",
         "git diff > n.txt && git add . && git commit -m Essai",
         "git commit -m Un && cp .env n.txt && git add . && git commit -m Deux",
         "git --git-dir=ailleurs/.git --work-tree=ailleurs commit -m Essai",
         "GIT_DIR=ailleurs/.git git commit -m Essai",
         "bash -c \"cp .env n.txt; git add . ; git commit -m Essai\"",
+        "cp .env n.txt && git add . && if git commit -m Essai; then echo oui; fi",
+        "cp .env n.txt && git add . && ! git commit -m Essai",
+        "cp .env n.txt && git add . && timeout 60 git commit -m Essai",
+        "cp .env n.txt && git add . && env -u A git commit -m Essai",
+        "cp .env n.txt && git add . && eval 'git commit -m Essai'",
+        "cp .env n.txt && git add . && git 'commit' -m Essai",
+        "cp .env n.txt && git add . && bash <<'FIN'\ngit commit -m Essai\nFIN",
+        "git diff --output=n.txt && git add n.txt && git commit -m Essai",
+        "git commit -m \"$(cp .env n.txt; git add n.txt; echo x)\"",
         "cd \"$DOSSIER\"/ailleurs && git commit -m Essai",
     ],
 )
@@ -200,6 +214,10 @@ def test_t5_09_une_commande_que_le_controle_ne_peut_pas_verifier_est_bloquee(dep
         "git add -A && git commit -q -F - <<'FIN'\nCorriger le contrôle ; voir #5\nFIN\ngit log --oneline -1",
         "grep -rn 'git commit' . && echo fini > n.txt",
         "git log --grep commit",
+        "grep -rnE 'git add|git commit' docs",
+        "cat > n.txt <<'FIN'\nL'étape :\ngit commit -m Essai\nFIN",
+        "gh pr create --body \"$(cat <<'FIN'\nUn commit (git commit)\ngit commit\nFIN\n)\"",
+        "git add -A && git commit -m \"$(cat <<'FIN'\nL'étape (git commit)\nFIN\n)\"",
         "gh pr create --body 'Relancer git commit'",
     ],
 )
@@ -221,3 +239,14 @@ def test_t5_01_un_secret_est_vu_meme_si_git_colore_ses_reponses(depot):
     (dossier / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
     git("add", ".")
     assert lancer_controle(appel("git commit -m Essai", dossier)).returncode == 2
+
+
+@pytest.mark.parametrize("etat", ["modifié", "indexé"])
+def test_t5_01_un_fichier_utf_16_illisible_pour_gitleaks_bloque_le_commit(depot, etat):
+    dossier, git = depot
+    (dossier / "suivi.txt").write_text("bonjour", encoding="utf-16")
+    if etat == "indexé":
+        git("add", ".")
+    resultat = lancer_controle(appel("git commit -am Essai", dossier))
+    assert resultat.returncode == 2
+    assert "UTF-16" in resultat.stderr.decode("utf-8")
