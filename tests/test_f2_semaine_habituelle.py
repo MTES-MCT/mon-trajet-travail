@@ -10,7 +10,7 @@ from axe_playwright_python.sync_playwright import Axe
 from playwright.sync_api import expect
 
 from formulaire import reponses
-from formulaire.choix import JOURS, MODES
+from formulaire.choix import JOURS
 from tests.test_s2_squelette import DOSSIER_PROJET
 
 AGENT = "A001"
@@ -142,15 +142,19 @@ def test_f2_05_tout_se_remplit_au_clavier(ecran):
     ecran.get_by_label("Lundi").focus()
     for jour in JOURS:
         expect(ecran.get_by_label(jour.capitalize())).to_be_focused()
-        ecran.keyboard.type("Marche")
+        ecran.keyboard.type("Moto")
         ecran.keyboard.press("Tab")
+    expect(ecran.get_by_label("Mon carburant")).to_be_focused()
+    ecran.keyboard.type("Diesel")
+    ecran.keyboard.press("Tab")
     ecran.keyboard.press("Space")  # forfait : premier choix
     ecran.keyboard.press("Tab")
     ecran.keyboard.press("Space")  # abonnement : premier choix
     ecran.keyboard.press("Tab")
     ecran.keyboard.press("Enter")
     expect(ecran.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
-    assert reponses.lire(AGENT)["semaine"] == dict.fromkeys(JOURS, "Marche")
+    assert reponses.lire(AGENT)["semaine"] == dict.fromkeys(JOURS, "Moto")
+    assert reponses.lire(AGENT)["carburant"] == "Diesel"
 
 
 def test_f2_06_les_deux_questions_sont_enregistrees_et_obligatoires(ecran):
@@ -203,8 +207,35 @@ def test_f2_08_l_agent_fictif_n_existe_qu_en_developpement(debug, attendu):
     assert resultat.stdout.strip() == attendu, resultat.stderr
 
 
-def test_f2_09_un_choix_hors_liste_est_refuse(client):
-    donnees = dict.fromkeys(JOURS, MODES[0]) | {"lundi": "Trottinette volante"}
-    page = client.post("/mon-trajet/", donnees)
+ENVOI_VALIDE = dict.fromkeys(JOURS, "Voiture seule") | {
+    "carburant": "Diesel",
+    "forfait_mobilites_durables": "Non",
+    "abonnement_pris_en_charge": "Non",
+}
+
+
+def test_f2_09_l_envoi_de_reference_est_accepte(client):
+    assert client.post("/mon-trajet/", ENVOI_VALIDE).status_code == 302
+
+
+@pytest.mark.parametrize("champ", ENVOI_VALIDE)
+def test_f2_09_un_choix_hors_liste_est_refuse(client, champ):
+    page = client.post("/mon-trajet/", ENVOI_VALIDE | {champ: "Trottinette volante"})
     assert page.status_code == 200
+    assert list(page.context["formulaire"].errors) == [champ]
     assert reponses.lire(AGENT) == {}
+
+
+def test_f2_10_sans_javascript_le_carburant_reste_visible_et_le_serveur_verifie(
+    live_server, browser
+):
+    contexte = browser.new_context(java_script_enabled=False)
+    page = contexte.new_page()
+    page.goto(live_server.url + "/mon-trajet/")
+    expect(page.get_by_label("Mon carburant")).to_be_visible()
+    remplir(page, SEMAINE_SANS_VOITURE)
+    page.get_by_label("Mon carburant").select_option("Diesel")
+    continuer(page)
+    expect(page.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
+    assert reponses.lire(AGENT)["carburant"] is None
+    contexte.close()

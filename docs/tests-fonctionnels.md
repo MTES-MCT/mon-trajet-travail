@@ -23,7 +23,8 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F2-06 | #20 | Les questions sur le forfait et l'abonnement | L'agent y répond et continue ; ou il les laisse vides | Ses deux réponses sont enregistrées ; ou un message lié à chaque question s'affiche | Oui |
 | F2-07 | #20 | Un écran de 390 px ou de 1 280 px de large | L'étape 1 s'affiche | Aucun défilement horizontal | Oui ; l'aspect visuel se regarde à la main |
 | F2-08 | #20 | L'application en ligne, hors mode développement | On ouvre l'étape 1 ou l'étape 2 | La page est introuvable : aucun écran sans connexion | Oui |
-| F2-09 | #20 | Un envoi fabriqué, avec un mode hors liste | Le serveur le reçoit | Il le refuse et n'enregistre rien | Oui |
+| F2-09 | #20 | Un envoi fabriqué, avec une réponse hors liste | Le serveur le reçoit | Il le refuse, avec une erreur sur ce champ, et n'enregistre rien | Oui |
+| F2-10 | #20 | Un navigateur sans JavaScript et une semaine sans voiture ni moto | L'agent remplit quand même le carburant et continue | La question était visible ; le serveur ignore le carburant | Oui |
 
 ## Tests permanents de confidentialité et d'accès
 
