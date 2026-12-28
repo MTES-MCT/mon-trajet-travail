@@ -159,28 +159,31 @@ class FormulaireHoraires(DsfrBaseForm):
     def premier_champ_en_erreur(self):
         return next(nom for nom in self.fields if nom in self.errors)
 
-    # Passage entre les champs de l'écran et les réponses enregistrées. Il peut manquer des
-    # réponses : « Étape précédente » garde celles qui sont valables, sans exiger le reste.
+    # Passage entre les champs de l'écran et les réponses enregistrées. « Étape précédente »
+    # n'exige pas un écran complet : None veut dire « réponse manquante ou non valable », et
+    # remplace l'ancienne. Une contrainte vaut [] si elle est décochée, None s'il manque ses jours.
 
     @staticmethod
     def depuis_reponses(reponses):
         champs = dict(reponses)
         for moment in ["arrivee", "depart"]:
-            if f"{moment}_souple" in reponses:
-                champs[moment] = choix.SOUPLE if reponses[f"{moment}_souple"] else choix.FIXE
+            souple = reponses.get(f"{moment}_souple")
+            if souple is not None:
+                champs[moment] = choix.SOUPLE if souple else choix.FIXE
         for moment in ["matin", "soir"]:
-            champs[moment] = bool(reponses.get(f"contrainte_{moment}"))
+            champs[moment] = reponses.get(f"contrainte_{moment}", []) != []
         return champs
 
     def reponses(self):
         reponses = {}
-        for nom, valeur in self.cleaned_data.items():
+        for nom in self.fields:
+            valeur = self.cleaned_data.get(nom)
             if nom in ["matin", "soir"]:
                 continue  # déduit des jours concernés
             if nom in ["heure_arrivee", "heure_depart"]:
-                reponses[nom] = valeur.strftime("%H:%M")
+                reponses[nom] = valeur.strftime("%H:%M") if valeur else None
             elif nom in ["arrivee", "depart"]:
-                reponses[f"{nom}_souple"] = valeur == choix.SOUPLE
+                reponses[f"{nom}_souple"] = valeur == choix.SOUPLE if valeur else None
             else:
                 reponses[nom] = valeur
         return reponses

@@ -49,7 +49,7 @@ Règles :
 - l'heure de départ doit être après l'heure d'arrivée, sinon un message s'affiche sous l'heure de départ ;
 - une contrainte du matin ou du soir cochée demande au moins un jour ; décochée, ses jours sont ignorés ;
 - « Continuer » enregistre les réponses et mène à l'étape 3 ; un retour sur l'étape 2 retrouve les choix précédents ;
-- « Étape précédente » garde les réponses valables, même s'il en manque, et ramène à l'étape 1. Une étape 2 enregistrée peut donc être incomplète : le bilan devra vérifier que tout est rempli ;
+- « Étape précédente », en bas de l'écran, garde les réponses même s'il en manque, et ramène à l'étape 1. Une réponse effacée ou non valable est enregistrée comme manquante : l'ancienne ne revient pas. Si le départ n'est pas après l'arrivée, c'est l'heure de départ qui est à redonner. Une étape 2 enregistrée peut donc être incomplète : le bilan devra le vérifier ;
 - sans JavaScript, les jours restent affichés ; le serveur applique les mêmes règles.
 
 Absents de cet écran : la contrainte de santé ou de handicap (ticket F3b, en attente de l'avis du délégué à la protection des données) et le rappel « Déjà calculé » de la maquette (ticket B3).

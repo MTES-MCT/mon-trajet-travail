@@ -306,6 +306,46 @@ def test_f3_08_les_jours_d_une_contrainte_decochee_sont_ignores(client):
     assert reponses.lire(AGENT)["contrainte_matin"] == []
 
 
+@pytest.mark.parametrize(
+    "champ, valeur, cle",
+    [
+        ("heure_arrivee", "", "heure_arrivee"),
+        ("heure_arrivee", "25:99", "heure_arrivee"),
+        ("heure_arrivee", "18:00", "heure_depart"),  # le départ n'est plus après l'arrivée
+        ("arrivee", "", "arrivee_souple"),
+        ("contrainte_matin", [], "contrainte_matin"),
+        ("contrainte_matin", ["dimanche"], "contrainte_matin"),
+    ],
+)
+def test_f3_10_une_reponse_retiree_ne_revient_pas(client, champ, valeur, cle):
+    client.post("/mes-horaires/", ENVOI_VALIDE)
+    avant = reponses.lire(AGENT)
+    assert avant[cle] is not None
+
+    retour = client.post("/mes-horaires/", ENVOI_VALIDE | {champ: valeur, "precedente": ""})
+    assert retour.url == "/mon-trajet/"
+    apres = reponses.lire(AGENT)
+    assert apres[cle] is None
+    if valeur == "18:00":
+        avant["heure_arrivee"] = "18:00"
+    assert apres == avant | {cle: None}, "les autres réponses sont gardées"
+
+    # À l'écran : le champ est vide, mais la contrainte reste cochée.
+    initial = client.get("/mes-horaires/").context["formulaire"].initial
+    assert not initial.get(cle)
+    assert initial["matin"] and initial["soir"]
+    if cle == "arrivee_souple":
+        assert "arrivee" not in initial
+
+
+def test_f3_10_une_contrainte_cochee_sans_jour_reste_cochee(ecran):
+    cocher(ecran, MATIN)
+    revenir_a_l_etape_1_puis_a_l_etape_2(ecran)
+    expect(ecran.get_by_role("checkbox", name=MATIN)).to_be_checked()
+    expect(jours(ecran, "matin")).to_be_visible()
+    expect(ecran.get_by_role("checkbox", name=SOIR)).not_to_be_checked()
+
+
 def test_f3_09_sans_javascript_les_jours_restent_visibles_et_le_serveur_verifie(
     live_server, browser
 ):
