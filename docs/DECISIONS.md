@@ -98,6 +98,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 28/12/2026 | Agents fictifs : **Laon** (site urbain) et **Vervins** (site rural), 100 agents. Leur distance est une estimation (ligne droite × 1,3), pas un trajet calculé | Deux villes de l'Aisne aux profils opposés ; les vrais trajets viennent avec F5 | Nicolas (villes), ticket #8 |
 | 28/12/2026 | **Contrôles automatiques avec GitHub Actions** sur chaque Pull Request : tests, accessibilité, secrets (gitleaks), dépendances (pip-audit), analyse du code (ruff, en plus de CodeQL). Droits en lecture seule, actions épinglées par empreinte. Répond à la question 17 | Un contrôle lancé à la main peut être oublié | Ticket #7, [ADR 0002](adr/0002-lancer-les-controles-avec-github-actions.md) ; accord du CTO le 28/12 |
 | 28/12/2026 | **Pendant le démarrage, les questions au CTO qui ne bloquent pas sont reportées** et posées en une fois, avant l'inscription du premier agent réel (question 32). Son accord reste demandé avant de fusionner chaque PR en zone sensible | Avancer plus vite tant qu'il n'y a aucune donnée réelle | Nicolas |
+| 28/12/2026 | Formulaire : le **carburant reste obligatoire pour un passager** qui covoiture, sans choix « Je ne sais pas » (#20). Complète la décision de Baptiste du 28/12 et clôt la question 33 | Avoir une réponse pour chaque agent. Limite connue : un passager qui ne connaît pas le carburant de la voiture peut répondre au hasard | Nicolas — **à confirmer par Baptiste** |
 
 ## À trancher
 
@@ -116,7 +117,6 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
    Les tests V1 prévus le 05/11 (« deux versions testées ») restent possibles pour choisir.
    Orientation de Baptiste (18/12) : un e-mail du service à B, avec A en copie, ce qui revient à la première option. À confirmer à deux, puis par le développeur référent et le délégué à la protection des données.
    Précisé le 19/12 (Nicolas, #41) : e-mail avec copie, entre agents qui ont tous deux accepté le partage de leur adresse dans le formulaire. **Restent** la confirmation de Baptiste, puis celles du développeur référent et du délégué à la protection des données.
-33. **Carburant du passager** (#20) : le carburant est aussi demandé à un agent qui covoiture (décision de Baptiste du 28/12, PR n° 69). Que répond un passager qui ne connaît pas celui de la voiture ? Aujourd'hui, l'écran exige un choix dans la liste. Proposition : ajouter « Je ne sais pas ».
 
 ### Données et conformité
 
