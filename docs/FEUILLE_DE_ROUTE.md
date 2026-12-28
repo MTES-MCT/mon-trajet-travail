@@ -1,6 +1,6 @@
 # Feuille de route : les tickets de la V2
 
-*Mise à jour du 22/12/2026, à la fin du cadrage. Remplace la proposition du 14/12. **Les tickets GitHub font foi** : ce fichier donne la liste des tickets par lot, leur ordre et leur état à cette date. Le produit visé est décrit dans `VISION_CIBLE_V2.md`, les décisions dans `DECISIONS.md`.*
+*Mise à jour du 22/12/2026, à la fin du cadrage ; questions à trancher revues le 23/12. Remplace la proposition du 14/12. **Les tickets GitHub font foi** : ce fichier donne la liste des tickets par lot, leur ordre et leur état à cette date. Le produit visé est décrit dans `VISION_CIBLE_V2.md`, les décisions dans `DECISIONS.md`.*
 
 Kanban : [projet n° 71](https://github.com/orgs/MTES-MCT/projects/71).
 
@@ -78,7 +78,7 @@ Ordre : C1, puis C2. C1b (production) et C3 (confidentialité) avant le premier 
 | F6 | Modifier mes réponses plus tard | [25](https://github.com/MTES-MCT/mon-trajet-travail/issues/25) | Prêt | non |
 | F3b | Formulaire : contrainte de santé ou handicap | [26](https://github.com/MTES-MCT/mon-trajet-travail/issues/26) | En attente | oui |
 
-Ordre : F1, F2, F3 après C2. F4 attend la question 27 ; F5a et F5b attendent la question 28. F6 en dernier. F3b (santé ou handicap) au lancement si le délégué à la protection des données l'accepte, avant le premier agent réel.
+Ordre : F1, F2, F3 après C2. F4 peut démarrer (accord provisoire du 23/12, question 27) ; F5a et F5b attendent la question 28. F6 en dernier. F3b (santé ou handicap) au lancement si le délégué à la protection des données l'accepte, avant le premier agent réel.
 
 ## Lot 3 — Bilan
 
@@ -175,10 +175,8 @@ Les questions sont dans `DECISIONS.md`, partie « À trancher ». Celles qui blo
 | Question | Ticket bloqué | Qui |
 |---|---|---|
 | 4. Nom et délai du développeur référent | Tous les tickets en zone sensible, à la fusion | Équipe |
-| 8. Méthode de mise en relation (proposition : détour en minutes) | M1a | Baptiste |
-| 9 et 27. Partage de l'adresse e-mail et présentation de l'accord dans le formulaire | F4, M3 | Équipe, délégué à la protection des données |
+| 9 et 27. Participation par défaut à la mise en relation : avis définitif (accord provisoire du délégué le 23/12) | Aucun développement ; F4 et M3 avant le premier agent réel | Délégué à la protection des données, développeur référent |
 | 12. Sources des coefficients de coût et de CO₂ | B1 (avant l'ouverture aux agents), affiches de RF2 | Équipe |
-| 23. Qui reçoit la question de mesure (proposition : tous les autosolistes inscrits) | U1 | Baptiste |
 | 28. Services de calcul d'itinéraires | F5a, F5b | Délégué à la protection des données, développeur référent |
 
 Actions de l'équipe, hors développement : accès à Scalingo ; SIRET, communes et domaines e-mail des administrations de l'Aisne et de l'UGE ; domaine d'envoi Brevo (question 26) ; base des aides au covoiturage de covoiturage.beta.gouv ; adresse définitive du service avant d'imprimer les affiches.
