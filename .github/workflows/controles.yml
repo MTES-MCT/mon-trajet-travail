@@ -52,7 +52,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # tout l'historique, pas seulement le dernier commit
       - run: sh .github/installer_gitleaks.sh
-      - run: gitleaks git --redact --log-opts=HEAD
+      # « -m » : lire aussi le contenu des fusions, que git n'affiche pas par défaut.
+      - run: gitleaks git --redact --verbose --log-opts="-m HEAD"
 
   dependances:
     name: Dépendances
