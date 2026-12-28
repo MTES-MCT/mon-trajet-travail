@@ -145,9 +145,12 @@ AUTRES_CONTRAINTES = {
 
 @pytest.mark.parametrize("coche", AUTRES_CONTRAINTES)
 def test_f3_05_les_reponses_sont_retrouvees(ecran, coche):
+    choisis = {"matin": "lundi", "soir": "mercredi"}
     remplir_horaires(ecran)
+    cocher(ecran, MATIN)
     cocher(ecran, SOIR)
-    jours(ecran, "soir").get_by_text("Mercredi").click()
+    for moment, jour in choisis.items():
+        jours(ecran, moment).get_by_text(jour.capitalize()).click()
     cocher(ecran, coche)
     continuer(ecran)
     ecran.get_by_role("link", name="Étape précédente").click()
@@ -158,14 +161,26 @@ def test_f3_05_les_reponses_sont_retrouvees(ecran, coche):
     expect(arrivee.get_by_role("radio", name="Fixe")).to_be_checked()
     depart = ecran.get_by_role("group", name="Mon heure de départ est")
     expect(depart.get_by_role("radio", name="Souple")).to_be_checked()
-    expect(ecran.get_by_role("checkbox", name=MATIN)).not_to_be_checked()
+    expect(ecran.get_by_role("checkbox", name=MATIN)).to_be_checked()
     expect(ecran.get_by_role("checkbox", name=SOIR)).to_be_checked()
-    for jour in JOURS:
-        case = jours(ecran, "soir").get_by_role("checkbox", name=jour.capitalize())
-        expect(case).to_be_checked(checked=jour == "mercredi")
+    for moment, choisi in choisis.items():
+        for jour in JOURS:
+            case = jours(ecran, moment).get_by_role("checkbox", name=jour.capitalize())
+            expect(case).to_be_checked(checked=jour == choisi)
     for libelle, cle in AUTRES_CONTRAINTES.items():
         expect(ecran.get_by_role("checkbox", name=libelle)).to_be_checked(checked=libelle == coche)
         assert reponses.lire(AGENT)[cle] is (libelle == coche)
+
+
+def test_f3_05_le_retour_du_navigateur_montre_les_jours_choisis(ecran):
+    remplir_horaires(ecran)
+    cocher(ecran, MATIN)
+    jours(ecran, "matin").get_by_text("Mardi").click()
+    continuer(ecran)
+    verifier_etape_3(ecran)
+    ecran.go_back()
+    expect(jours(ecran, "matin").get_by_role("checkbox", name="Mardi")).to_be_checked()
+    expect(jours(ecran, "matin")).to_be_visible()
 
 
 @pytest.mark.accessibilite
@@ -239,6 +254,13 @@ def test_f3_08_une_valeur_impossible_est_refusee(client, champ):
     assert page.status_code == 200
     assert list(page.context["formulaire"].errors) == [champ]
     assert reponses.lire(AGENT) == {}
+
+
+def test_f3_08_les_jours_d_une_contrainte_decochee_sont_ignores(client):
+    envoi = ENVOI_VALIDE | {"contrainte_matin": ["dimanche"]}
+    del envoi["matin"]
+    assert client.post("/mes-horaires/", envoi).status_code == 302
+    assert reponses.lire(AGENT)["contrainte_matin"] == []
 
 
 def test_f3_09_sans_javascript_les_jours_restent_visibles_et_le_serveur_verifie(
