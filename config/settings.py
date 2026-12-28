@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "widget_tweaks",
     "dsfr",
     "accueil",
+    "donnees_fictives",
 ]
 
 MIDDLEWARE = [

@@ -80,6 +80,17 @@ Ils ouvrent la page dans un navigateur invisible.
 
 **Après un `git pull`** qui modifie `requirements.txt` ou `requirements-dev.txt`, relancer la commande `pip install` de l'étape 1.
 
+### 5. Refaire les agents fictifs (rarement utile)
+
+Le dépôt contient déjà 100 agents fictifs, dans `donnees_fictives/agents.json`, pour les tests et les démonstrations : 60 autour de Laon (site urbain), 40 autour de Vervins (site rural). Tout est inventé : aucune adresse réelle, e-mails en `@exemple.invalid`, téléphones dans une plage réservée à la fiction.
+
+Ne pas modifier ce fichier à la main. Pour le changer, modifier `donnees_fictives/fabrique.py`, puis relancer :
+
+- Mac : `.venv/bin/python manage.py fabriquer_agents_fictifs`
+- Windows : `.venv\Scripts\python manage.py fabriquer_agents_fictifs`
+
+La commande redonne toujours les mêmes agents. Pour en obtenir d'autres sans toucher au fichier du dépôt : ajouter `--graine 7 --sortie autres-agents.json`.
+
 ### Proxy du ministère (RIE)
 
 Derrière le proxy, l'installation (étape 1) doit passer par lui pour télécharger Python, les bibliothèques et le navigateur de test. Déclarer son adresse, à demander au support informatique, dans le terminal où l'on installe, avant les commandes :
