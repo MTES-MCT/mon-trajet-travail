@@ -22,7 +22,8 @@ Anciennement Mon Diag'Mob. Incubé à la Fabrique numérique du ministère de la
 | `.claude/agents/relecteur.md` | Agent qui relit le code avant chaque Pull Request |
 | `.claude/skills/audit-securite/` | Commande `/audit-securite` : audit de sécurité du code en trois contrôles |
 | `.github/workflows/controles.yml` | Contrôles lancés par GitHub sur chaque Pull Request |
-| `.claude/hooks/` et `.claude/settings.json` | Contrôle automatique : pas de secret dans un commit fait par Claude |
+| `.githooks/pre-commit` | Contrôle automatique : pas de secret dans un commit |
+| `.claude/hooks/` et `.claude/settings.json` | Bloque les commits de Claude si ce contrôle n'est pas activé |
 
 ## Installer, lancer, tester
 
@@ -41,13 +42,23 @@ python3.13 -m venv .venv
 .venv/bin/playwright install chromium
 ```
 
-Sur Windows : installer Python 3.13 (`winget install Python.Python.3.13`, ou l'installateur de https://www.python.org), et gitleaks (fichier `gitleaks.exe` de https://github.com/gitleaks/gitleaks/releases, à placer dans un dossier du `PATH`). Puis :
+Sur Windows : installer Python 3.13 (`winget install Python.Python.3.13`, ou l'installateur de https://www.python.org), Git for Windows (`winget install Git.Git`, ou https://git-scm.com/downloads/win) et gitleaks (fichier `gitleaks.exe` de https://github.com/gitleaks/gitleaks/releases, à placer dans un dossier du `PATH`). Puis :
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\playwright install chromium
 ```
+
+Sur les deux systèmes, activer le contrôle des secrets, qui vérifie chaque commit. **Sans cette commande, il ne tourne pas, et rien ne le signale** :
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Il ne tourne pas non plus sur une branche créée avant son ajout : y intégrer `main`.
+
+Pour travailler avec Claude : Claude Code 2.1.295 ou plus (`claude --version` ; l'application de bureau se met à jour seule). Après chaque fusion, mettre à jour le dossier principal du projet (`git pull` sur `main`) : c'est là que l'application de bureau lit les contrôles de Claude.
 
 ### 2. Créer le fichier `.env` (une seule fois)
 

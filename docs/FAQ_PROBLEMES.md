@@ -22,6 +22,33 @@
 
 **Comment vérifier.** `manage.py runserver` démarre, et la page d'accueil s'affiche.
 
+## Un commit est refusé : « Commit bloqué »
+
+**Ce qu'on voit.** Un commit, fait à la main ou par Claude, est refusé avec un message commençant par « Commit bloqué ».
+
+**Cause.** Le contrôle des secrets a trouvé un secret, ou ne peut pas tourner. Dans le doute, il bloque : le dépôt est public.
+
+**Solution.** Lire le message, qui dit quoi faire :
+- un secret est signalé : le retirer du fichier (`CLAUDE.md`, « Secrets ») ;
+- gitleaks n'est pas installé : l'installer (`README.md`, étape 1), puis rouvrir l'application ;
+- le contrôle n'est pas activé : lancer `git config core.hooksPath .githooks` dans le dossier du projet ;
+- le contrôle est absent de la branche : y intégrer `main` ;
+- le fichier est en UTF-16 : l'enregistrer en UTF-8.
+
+Ne pas utiliser `--no-verify`.
+
+**Comment vérifier.** `.venv/bin/pytest tests/test_t5_controle_secrets.py` (Windows : `.venv\Scripts\pytest tests\test_t5_controle_secrets.py`) passe, et le commit aussi.
+
+## Le contrôle des secrets ne se lance pas du tout
+
+**Ce qu'on voit.** Rien, et c'est le problème : les commits passent sans contrôle. Constaté le 28/12/2026 sur le Mac, pour les commits de Claude.
+
+**Cause.** Le contrôle n'est pas activé sur le poste, ou la branche date d'avant son ajout. Pour Claude, autre cause possible : dans l'application de bureau, une session ouverte dans un dossier de travail séparé (worktree) lit ses contrôles dans le dossier principal du projet ([documentation](https://code.claude.com/docs/en/worktrees#worktree-sessions-from-the-desktop-app)). Le 28/12, ce dossier était resté au premier commit.
+
+**Solution.** Dans le dossier principal du projet : `git config core.hooksPath .githooks` (une fois), et `git pull` sur `main` (après chaque fusion). Intégrer `main` dans les branches plus anciennes.
+
+**Comment vérifier.** `git config core.hooksPath` répond `.githooks`.
+
 ## La page affiche « Bad Request (400) » en local
 
 **Ce qu'on voit.** `manage.py runserver` démarre, mais http://127.0.0.1:8000 n'affiche que « Bad Request (400) ».
