@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load dsfr_tags %}
+{% comment %}Gabarit commun aux trois étapes du formulaire.{% endcomment %}
+
+{% block content %}
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-8 fr-col-lg-6">
+      {% dsfr_highlight content="Démonstration : données fictives, effacées à l'arrêt de l'application." size_class="fr-text--sm" %}
+      {% block etape %}{% endblock etape %}
+    </div>
+  </div>
+{% endblock content %}

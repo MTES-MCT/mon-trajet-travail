@@ -71,6 +71,8 @@ Puis ouvrir http://127.0.0.1:8000 dans le navigateur (arrêt : Ctrl+C).
 - Mac : `.venv/bin/python manage.py runserver`
 - Windows : `.venv\Scripts\python manage.py runserver`
 
+Première étape du formulaire, avec un agent fictif : http://127.0.0.1:8000/mon-trajet/. Les réponses s'effacent à l'arrêt de l'application.
+
 ### 4. Lancer les tests
 
 Ils ouvrent la page dans un navigateur invisible.
