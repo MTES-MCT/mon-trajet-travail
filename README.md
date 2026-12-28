@@ -55,6 +55,8 @@ Sur les deux systèmes, activer le contrôle des secrets, qui vérifie chaque co
 git config core.hooksPath .githooks
 ```
 
+Il ne tourne pas non plus sur une branche créée avant son ajout : y intégrer `main`.
+
 Pour travailler avec Claude : Claude Code 2.1.295 ou plus (`claude --version` ; l'application de bureau se met à jour seule). Après chaque fusion, mettre à jour le dossier principal du projet (`git pull` sur `main`) : c'est là que l'application de bureau lit les contrôles de Claude.
 
 ### 2. Créer le fichier `.env` (une seule fois)

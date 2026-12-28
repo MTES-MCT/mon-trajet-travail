@@ -150,6 +150,10 @@ def test_t5_02_le_controle_est_executable_et_garde_ses_fins_de_ligne():
 # --- La vérification faite par Claude Code avant la commande ---
 
 
+# Le texte que Claude joint à sa commande : il ne doit pas compter.
+DESCRIPTION = 'Vérifier le "pre-commit" git avant un git commit'
+
+
 def interpreteur():
     if sys.platform != "win32":
         return "/bin/sh"
@@ -158,9 +162,10 @@ def interpreteur():
     return str(Path(dossier_git.stdout.strip()).parents[2] / "bin" / "bash.exe")
 
 
-def lancer_verification(commande, dossier, dossier_projet=DOSSIER_PROJET):
+def lancer_verification(commande, dossier, dossier_projet=DOSSIER_PROJET, description=DESCRIPTION):
     """Lance la commande de .claude/settings.json comme le fait Claude Code."""
-    appel = {"cwd": str(dossier), "tool_name": "Bash", "tool_input": {"command": commande}}
+    entree = {"command": commande, "description": description}
+    appel = {"cwd": str(dossier), "tool_name": "Bash", "tool_input": entree}
     return subprocess.run(
         [interpreteur(), "-c", CONTROLE_CLAUDE["command"]],
         input=json.dumps(appel, ensure_ascii=False).encode("utf-8"),
@@ -189,7 +194,7 @@ def test_t5_03_script_de_verification_absent_seuls_les_commits_sont_bloques(depo
     vide = tmp_path_factory.mktemp("vide")
     # Tout code différent de 0 bloque, grâce à `onFailure` (test T5-06).
     assert lancer_verification("git commit -m Essai", depot, dossier_projet=vide).returncode != 0
-    assert lancer_verification("ls", depot, dossier_projet=vide).returncode == 0
+    assert lancer_verification("ls", depot, dossier_projet=vide, description="Lister").returncode == 0
 
 
 @pytest.mark.parametrize(
@@ -199,6 +204,9 @@ def test_t5_03_script_de_verification_absent_seuls_les_commits_sont_bloques(depo
         "git add . && git commit -m Essai --no-verify",
         "git commit -n -m Essai",
         "git commit -q -anm Essai",
+        'git commit -m "Essai" -n',
+        'git commit -m "a & b ; c" --no-verify',
+        'git -C "mon dossier" commit --no-verify -m Essai',
         "git -c core.hooksPath=/dev/null commit -m Essai",
         "git config core.hooksPath ailleurs && git commit -m Essai",
     ],
@@ -212,6 +220,9 @@ def test_t5_07_claude_ne_peut_pas_sauter_le_controle(depot, commande):
     [
         "git add -A && git commit -q -F - <<'FIN'\nCorriger ; voir #5\nFIN\ngit log --oneline -n 1",
         "git commit --amend --no-edit",
+        "git commit -mCorrection",
+        "git log --grep=commit -n 5",
+        "git log --oneline .githooks/pre-commit -n 5",
         "grep -rn 'git commit' .",
         "gh pr create --body 'Relancer git commit'",
     ],
@@ -219,6 +230,22 @@ def test_t5_07_claude_ne_peut_pas_sauter_le_controle(depot, commande):
 def test_t5_08_les_commandes_courantes_de_claude_ne_sont_pas_bloquees(depot, commande):
     resultat = lancer_verification(commande, depot)
     assert resultat.returncode == 0, resultat.stderr.decode("utf-8")
+
+
+@pytest.mark.parametrize(
+    "commande",
+    ["git status", "git log --oneline -5", "cat .githooks/pre-commit", "git config core.hooksPath .githooks"],
+)
+def test_t5_08_controle_non_active_les_autres_commandes_passent(depot, commande):
+    lancer_git(depot, "config", "--unset", "core.hooksPath")
+    assert lancer_verification(commande, depot).returncode == 0
+
+
+def test_t5_07_les_scripts_n_executent_rien_dans_leurs_messages():
+    # Entre guillemets, sh exécute ce qui est entre accents graves.
+    for script in (".githooks/pre-commit", ".claude/hooks/verifier_pre_commit.sh"):
+        lignes = (DOSSIER_PROJET / script).read_text(encoding="utf-8").splitlines()
+        assert not [ligne for ligne in lignes if "`" in ligne and not ligne.startswith("#")]
 
 
 def test_t5_06_la_verification_couvre_bash_et_powershell_et_bloque_en_cas_d_echec():

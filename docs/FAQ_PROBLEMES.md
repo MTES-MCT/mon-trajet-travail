@@ -43,9 +43,9 @@ Ne pas utiliser `--no-verify`.
 
 **Ce qu'on voit.** Rien, et c'est le problème : les commits passent sans contrôle. Constaté le 28/12/2026 sur le Mac, pour les commits de Claude.
 
-**Cause.** Le contrôle n'est pas activé sur le poste. Pour Claude, autre cause possible : dans l'application de bureau, une session ouverte dans un dossier de travail séparé (worktree) lit ses contrôles dans le dossier principal du projet ([documentation](https://code.claude.com/docs/en/worktrees#worktree-sessions-from-the-desktop-app)). Le 28/12, ce dossier était resté au premier commit.
+**Cause.** Le contrôle n'est pas activé sur le poste, ou la branche date d'avant son ajout. Pour Claude, autre cause possible : dans l'application de bureau, une session ouverte dans un dossier de travail séparé (worktree) lit ses contrôles dans le dossier principal du projet ([documentation](https://code.claude.com/docs/en/worktrees#worktree-sessions-from-the-desktop-app)). Le 28/12, ce dossier était resté au premier commit.
 
-**Solution.** Dans le dossier principal du projet : `git config core.hooksPath .githooks` (une fois), et `git pull` sur `main` (après chaque fusion).
+**Solution.** Dans le dossier principal du projet : `git config core.hooksPath .githooks` (une fois), et `git pull` sur `main` (après chaque fusion). Intégrer `main` dans les branches plus anciennes.
 
 **Comment vérifier.** `git config core.hooksPath` répond `.githooks`.
 

@@ -11,8 +11,18 @@ bloquer() {
     exit 2
 }
 
-if printf '%s' "$appel" | grep -Eiq 'git[^;&|]*commit[^;&|]*--no-v|git[^;&|]*commit +(-[^ ]+ +)*-[a-z]*n|core\.hooksPath *[= ]'; then
-    bloquer "cette commande sauterait le contrôle des secrets (--no-verify, -n ou core.hooksPath). Committer sans cette option. Si elle ne fait que la citer dans un texte, écrire ce texte dans un fichier avec l'outil Write."
+# La commande seule, sans la description que Claude y joint. Dans le doute, tout l'appel.
+commande=$(printf '%s' "$appel" | sed -En 's/.*"command" *: *"(([^"\\]|\\.)*)".*/\1/p')
+[ -n "$commande" ] || commande=$appel
+
+contient() { printf '%s' "$commande" | grep -Eq -- "$1"; }
+
+# `git commit`, avec d'éventuelles options entre les deux (`git -C dossier commit`).
+commit='[gG][iI][tT](\.[eE][xX][eE])?(\\"|'"'"')?( +-[^;&|]*)? +commit'
+contient "$commit([^[:alnum:]_-]|\$)" || exit 0
+
+if contient "$commit .*--no-v" || contient "$commit([^;&|\\\\]|\\\\\")* -[aeqsv]*n[a-z]*([ \\\\]|\$)" || contient 'core\.hooks[pP]ath *[= ]'; then
+    bloquer "cette commande sauterait le contrôle des secrets (--no-verify, -n ou core.hooksPath). Committer sans cette option. Si elle est seulement citée dans un texte ou un message, écrire ce texte dans un fichier avec l'outil Write, puis utiliser git commit -F."
 fi
 
 # Le dossier où Claude travaille ; sous Windows, C:\\Users\\… devient C:/Users/…
