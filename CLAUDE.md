@@ -215,7 +215,7 @@ Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.ven
 - Lancer seulement les tests d'accessibilité : `.venv/bin/pytest -m accessibilite`
 - Chercher les erreurs dans le code : `.venv/bin/ruff check .`
 - Chercher un secret dans l'historique de la branche : `gitleaks git --redact --log-opts=HEAD`
-- Chercher les vulnérabilités connues des bibliothèques (lancé par la CI ; `pip-audit` n'est pas installé sur nos postes) : `pip-audit --no-deps --disable-pip -r requirements-dev.txt`
+- Chercher les vulnérabilités connues des bibliothèques (lancé par la CI ; `pip-audit` n'est pas installé sur nos postes) : `pip-audit --no-deps --disable-pip -r requirements.txt -r requirements-dev.txt`
 
 La CI (`.github/workflows/controles.yml`) lance ces cinq dernières commandes. En changer une ici, c'est la changer là-bas : un test le vérifie.
 

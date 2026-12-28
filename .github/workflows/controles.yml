@@ -66,7 +66,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install pip-audit==2.10.1
-      - run: pip-audit --no-deps --disable-pip -r requirements-dev.txt
+      # Les deux fichiers : pip-audit ne suit pas la ligne « -r requirements.txt » du second.
+      - run: pip-audit --no-deps --disable-pip -r requirements.txt -r requirements-dev.txt
 
   analyse:
     name: Analyse du code
