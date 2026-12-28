@@ -1,0 +1,30 @@
+#!/bin/sh
+# Lancé par git avant chaque commit : le bloque si gitleaks trouve un secret dans ce qui va
+# être committé, ou s'il ne peut pas tourner. À activer une fois par poste (README.md, étape 1).
+
+# Les applications (GitHub Desktop, VS Code) ne connaissent pas toujours le dossier de Homebrew.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+# Si git est réglé pour toujours colorer ses réponses, gitleaks ne sait plus les lire.
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=color.ui GIT_CONFIG_VALUE_0=false
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "Commit bloqué : gitleaks n'est pas installé, les secrets ne peuvent pas être détectés. Voir README.md, étape 1." >&2
+    exit 1
+fi
+
+# L'ancien PowerShell de Windows écrit en UTF-16, que gitleaks ne sait pas lire.
+utf16=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=d | while IFS= read -r fichier; do
+    case "$(git show ":$fichier" 2>/dev/null | head -c 2 | od -An -tx1 | tr -d ' \n')" in
+        (fffe | feff) echo "$fichier" ;;
+    esac
+done)
+if [ -n "$utf16" ]; then
+    echo "Commit bloqué : fichier en UTF-16, que gitleaks ne sait pas lire. L'enregistrer en UTF-8 : $utf16" >&2
+    exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --verbose --no-banner >&2; then
+    echo "Commit bloqué : gitleaks signale un problème (ci-dessus). Retirer le secret et le lire dans une variable d'environnement (CLAUDE.md, « Secrets »). S'il a déjà été poussé, le révoquer aussitôt." >&2
+    exit 1
+fi

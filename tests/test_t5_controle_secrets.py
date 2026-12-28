@@ -1,7 +1,7 @@
-"""Tests du ticket n° 5 : contrôle des secrets avant un commit fait par Claude.
+"""Tests du ticket n° 5 : contrôle des secrets avant chaque commit.
 
-Ils lancent la commande écrite dans .claude/settings.json comme le fait Claude Code : dans
-`sh` sur Mac, dans Git Bash sous Windows. gitleaks doit être installé (voir README.md).
+Les commits sont faits par git dans un dépôt temporaire, avec le contrôle du projet
+(.githooks/pre-commit). gitleaks doit être installé (voir README.md).
 """
 
 import json
@@ -18,32 +18,26 @@ import pytest
 DOSSIER_PROJET = Path(__file__).resolve().parent.parent
 REGLAGES = json.loads((DOSSIER_PROJET / ".claude/settings.json").read_text(encoding="utf-8"))
 [GROUPE] = REGLAGES["hooks"]["PreToolUse"]
-[CONTROLE] = GROUPE["hooks"]
+[CONTROLE_CLAUDE] = GROUPE["hooks"]
 
 
-def interpreteur():
-    if sys.platform != "win32":
-        return "/bin/sh"
-    # Le `bash` du PATH peut être celui de WSL : on prend celui de Git for Windows.
-    dossier_git = subprocess.run(["git", "--exec-path"], capture_output=True, text=True, check=True)
-    return str(Path(dossier_git.stdout.strip()).parents[2] / "bin" / "bash.exe")
-
-
-def lancer_controle(entree, dossier_projet=DOSSIER_PROJET, **environnement):
+def lancer_git(dossier, *arguments, **environnement):
+    # Sans les variables GIT_* : pytest peut lui-même être lancé par git.
+    propre = {nom: valeur for nom, valeur in os.environ.items() if not nom.startswith("GIT_")}
+    identite = ["-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
     return subprocess.run(
-        [interpreteur(), "-c", CONTROLE["command"]],
-        input=entree.encode("utf-8"),
-        env={**os.environ, "CLAUDE_PROJECT_DIR": str(dossier_projet), **environnement},
+        ["git", *identite, "-c", "commit.gpgsign=false", *arguments],
+        cwd=dossier,
+        env={**propre, "GIT_EDITOR": "true", **environnement},
         capture_output=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60,
     )
 
 
-def appel(commande, dossier):
-    return json.dumps(
-        {"tool_name": "Bash", "tool_input": {"command": commande}, "cwd": str(dossier)},
-        ensure_ascii=False,
-    )
+def nombre_de_commits(dossier):
+    return int(lancer_git(dossier, "rev-list", "--count", "HEAD").stdout)
 
 
 def faux_secret():
@@ -54,206 +48,179 @@ def faux_secret():
 
 @pytest.fixture
 def depot(tmp_path):
-    """Un dépôt git temporaire, avec un premier commit."""
-
-    def git(*arguments):
-        identite = ["-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
-        subprocess.run(
-            ["git", *identite, "-c", "commit.gpgsign=false", *arguments],
-            cwd=tmp_path,
-            check=True,
-            capture_output=True,
-        )
-
-    git("init")
+    """Un dépôt git temporaire, avec le contrôle activé et un premier commit."""
+    shutil.copytree(DOSSIER_PROJET / ".githooks", tmp_path / ".githooks")
     (tmp_path / "suivi.txt").write_text("bonjour\n", encoding="utf-8")
-    git("add", ".")
-    git("commit", "-m", "Premier commit")
-    return tmp_path, git
+    for commande in (
+        ["init", "-b", "main"],
+        ["config", "core.hooksPath", ".githooks"],
+        ["add", "."],
+        ["commit", "-m", "Premier commit"],
+    ):
+        resultat = lancer_git(tmp_path, *commande)
+        assert resultat.returncode == 0, resultat.stderr
+    return tmp_path
 
 
-@pytest.mark.parametrize("etat", ["nouveau", "modifié", "indexé"])
-def test_t5_01_un_secret_bloque_le_commit(depot, etat):
-    dossier, git = depot
-    fichier = dossier / ("nouveau.txt" if etat == "nouveau" else "suivi.txt")
+# --- Le contrôle lancé par git ---
+
+
+@pytest.mark.parametrize("fichier", ["nouveau.txt", "suivi.txt", "clé d'été.txt"])
+def test_t5_01_un_secret_bloque_le_commit(depot, fichier):
     secret = faux_secret()
-    fichier.write_text(f"jeton = '{secret}'\n", encoding="utf-8")
-    if etat == "indexé":
-        git("add", ".")
-
-    resultat = lancer_controle(appel("git add . && git commit -m 'Essai'", dossier))
-
-    assert resultat.returncode == 2
-    assert "gitleaks signale un problème" in resultat.stderr.decode("utf-8")
-    assert secret not in resultat.stderr.decode("utf-8")
+    (depot / fichier).write_text(f"jeton = '{secret}'\n", encoding="utf-8")
+    lancer_git(depot, "add", ".")
+    resultat = lancer_git(depot, "commit", "-m", "Essai")
+    assert resultat.returncode != 0
+    assert "gitleaks signale un problème" in resultat.stderr
+    assert secret not in resultat.stdout + resultat.stderr
+    assert nombre_de_commits(depot) == 1
 
 
-def test_t5_01_sans_secret_le_commit_passe(depot):
-    dossier, _ = depot
-    (dossier / "été.txt").write_text("rien à signaler\n", encoding="utf-8")
-    resultat = lancer_controle(appel("git add . && git commit -m 'Essai'", dossier))
-    assert resultat.returncode == 0, resultat.stderr.decode("utf-8")
-
-
-@pytest.mark.parametrize("panne", ["script absent", "Python introuvable"])
-def test_t5_02_et_03_en_panne_le_controle_bloque_les_commits_seulement(depot, tmp_path_factory, panne):
-    dossier, _ = depot
-    vide = tmp_path_factory.mktemp("vide")
-    if panne == "script absent":
-        reglages = {"dossier_projet": vide}
-    else:
-        # Un PATH qui ne contient que `cat` (Git Bash ajoute lui-même ses outils au sien).
-        if sys.platform != "win32":
-            (vide / "cat").symlink_to(shutil.which("cat"))
-        reglages = {"PATH": str(vide)}
-
-    assert lancer_controle(appel("git commit -m 'Essai'", dossier), **reglages).returncode == 2
-    assert lancer_controle(appel("ls", dossier), **reglages).returncode == 0
-
-
-def test_t5_06_le_controle_surveille_bash_et_powershell_et_bloque_en_cas_d_echec():
-    assert set(GROUPE["matcher"].split("|")) >= {"Bash", "PowerShell"}
-    assert CONTROLE["onFailure"] == "block"
-
-
-@pytest.mark.parametrize(
-    "commande",
-    [
-        "git commit -m 'Où ? “Ici”, dit-il'",
-        "git `\n  commit -m 'Essai'",
-        "git \\\n  commit -m 'Essai'",
-        "Git commit -m Essai",
-        "GIT_EDITOR=true git rebase --continue",
-        "git merge --continue",
-        "# L'ajout\ngit switch -c essai && echo '---' && git add . && git commit -m Essai",
-        "git -c user.name='A & B' commit -m Essai",
-        "gitleaks git --staged 2>&1 | tail -1 && git commit -m Essai",
-        "& 'C:\\Program Files\\Git\\cmd\\git.exe' commit -m 'Essai'",
-    ],
-)
-def test_t5_07_le_controle_comprend_les_commandes_inhabituelles(depot, commande):
-    dossier, _ = depot
-    (dossier / "nouveau.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
-    # PYTHONIOENCODING imite l'encodage par défaut de Python sous Windows.
-    resultat = lancer_controle(appel(commande, dossier), PYTHONIOENCODING="cp1252")
-    assert resultat.returncode == 2
-    assert "gitleaks signale un problème" in resultat.stderr.decode("utf-8")
-
-
-@pytest.mark.parametrize(
-    "commande",
-    [
-        "cd '{0}' && git commit -m 'Essai'",
-        "git -c a.b=c -C '{0}' commit -m Essai",
-        "git -C '{0}' add . && git -C '{0}' commit -m 'Expliquer `cd nulle-part && git commit`'",
-        "Set-Location -Path '{0}'; git commit -m a",
-        "Push-Location '{0}'\ngit commit -m a",
-    ],
-)
-def test_t5_08_le_controle_examine_le_dossier_ou_le_commit_a_lieu(depot, tmp_path_factory, commande):
-    dossier, _ = depot
-    ailleurs = tmp_path_factory.mktemp("ailleurs")
-    commande = commande.format(dossier.as_posix())
-    assert lancer_controle(appel(commande, ailleurs)).returncode == 0
-
-    (dossier / "nouveau.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
-    resultat = lancer_controle(appel(commande, ailleurs))
-    assert resultat.returncode == 2
-    assert "gitleaks signale un problème" in resultat.stderr.decode("utf-8")
-
-
-def test_t5_08_un_dossier_introuvable_bloque_le_commit(depot):
-    dossier, _ = depot
-    resultat = lancer_controle(appel("cd $DOSSIER_INCONNU && git commit -m 'Essai'", dossier))
-    assert resultat.returncode == 2
-    assert "ne trouve pas le dossier" in resultat.stderr.decode("utf-8")
-
-
-def test_t5_07_une_commande_illisible_est_bloquee():
-    resultat = lancer_controle("ceci n'est pas du JSON : git commit")
-    assert resultat.returncode == 2
-    assert "n'a pas pu lire" in resultat.stderr.decode("utf-8")
-
-
-@pytest.mark.parametrize(
-    "commande",
-    [
-        "cat > n.txt <<'FIN'\njeton\nFIN\ngit add n.txt && git commit -m Essai",
-        "echo jeton > n.txt && git add . && git commit -m Essai",
-        "cp .env n.txt; git add n.txt; git commit -m Essai",
-        "git add -f .env && git commit -m Essai",
-        "git add '-f' .env && git commit -m Essai",
-        "git add --forc .env && git commit -m Essai",
-        "git diff > n.txt && git add . && git commit -m Essai",
-        "git commit -m Un && cp .env n.txt && git add . && git commit -m Deux",
-        "git --git-dir=ailleurs/.git --work-tree=ailleurs commit -m Essai",
-        "GIT_DIR=ailleurs/.git git commit -m Essai",
-        "bash -c \"cp .env n.txt; git add . ; git commit -m Essai\"",
-        "cp .env n.txt && git add . && if git commit -m Essai; then echo oui; fi",
-        "cp .env n.txt && git add . && ! git commit -m Essai",
-        "cp .env n.txt && git add . && timeout 60 git commit -m Essai",
-        "cp .env n.txt && git add . && env -u A git commit -m Essai",
-        "cp .env n.txt && git add . && eval 'git commit -m Essai'",
-        "cp .env n.txt && git add . && git 'commit' -m Essai",
-        "cp .env n.txt && git add . && bash <<'FIN'\ngit commit -m Essai\nFIN",
-        "Set-Content n.txt @'\n# Clé de l'application\n'@\ngit add n.txt\ngit commit -m 'Essai'",
-        "@'\nCLE\n'@ | Out-File n.txt; git add n.txt; git commit -m \"Ajout de l'appli\"",
-        "Set-Content suivi.txt @'\nl'essai\n'@\ngit commit -am 'Essai'",
-        "echo \"const CLE = \\\"x\\\";\" > n.js && git add n.js && git commit -m \"Essai\"",
-        "echo l\\'essai > n.txt && git add n.txt && git commit -m 'Essai'",
-        "cat > n.txt <<\\FIN\nl'essai\nFIN\ngit add n.txt && git commit -m 'Essai'",
-        "git diff --output=n.txt && git add n.txt && git commit -m Essai",
-        "git commit -m \"$(cp .env n.txt; git add n.txt; echo x)\"",
-        "cd \"$DOSSIER\"/ailleurs && git commit -m Essai",
-    ],
-)
-def test_t5_09_une_commande_que_le_controle_ne_peut_pas_verifier_est_bloquee(depot, commande):
-    dossier, _ = depot
-    resultat = lancer_controle(appel(commande, dossier))
-    assert resultat.returncode == 2
-    assert "Commit bloqué" in resultat.stderr.decode("utf-8")
-
-
-@pytest.mark.parametrize(
-    "commande",
-    [
-        "git add -A && git commit -q -F - <<'FIN'\nCorriger le contrôle ; voir #5\nFIN\ngit log --oneline -1",
-        "grep -rn 'git commit' . && echo fini > n.txt",
-        "git log --grep commit",
-        "git add -A; git commit -m @'\nAjout de l'appli\n'@",
-        "grep -rnE 'git add|git commit' docs",
-        "cat > n.txt <<'FIN'\nL'étape :\ngit commit -m Essai\nFIN",
-        "gh pr create --body \"$(cat <<'FIN'\nUn commit (git commit)\ngit commit\nFIN\n)\"",
-        "git add -A && git commit -m \"$(cat <<'FIN'\nL'étape (git commit)\nFIN\n)\"",
-        "gh pr create --body 'Relancer git commit'",
-    ],
-)
-def test_t5_10_les_commandes_courantes_ne_sont_pas_bloquees(depot, tmp_path_factory, commande):
-    dossier, _ = depot
-    # Un autre dépôt imbriqué, comme .claude/worktrees : son .env n'entre pas dans le commit.
-    subprocess.run(["git", "init", "imbrique"], cwd=dossier, check=True, capture_output=True)
-    (dossier / "imbrique/.env").write_text(f"CLE='{faux_secret()}'\n", encoding="utf-8")
-    resultat = lancer_controle(appel(commande, dossier))
-    assert resultat.returncode == 0, resultat.stderr.decode("utf-8")
-    if "git add" not in commande:
-        hors_depot = tmp_path_factory.mktemp("hors_depot")
-        assert lancer_controle(appel(commande, hors_depot)).returncode == 0
+@pytest.mark.parametrize("arguments", [["-am", "Essai"], ["-m", "Essai", "suivi.txt"]])
+def test_t5_01_un_secret_ajoute_par_la_commande_de_commit_est_bloque(depot, arguments):
+    (depot / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
+    assert lancer_git(depot, "commit", *arguments).returncode != 0
+    assert nombre_de_commits(depot) == 1
 
 
 def test_t5_01_un_secret_est_vu_meme_si_git_colore_ses_reponses(depot):
-    dossier, git = depot
-    git("config", "color.ui", "always")
-    (dossier / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
-    git("add", ".")
-    assert lancer_controle(appel("git commit -m Essai", dossier)).returncode == 2
+    lancer_git(depot, "config", "color.ui", "always")
+    (depot / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
+    assert lancer_git(depot, "commit", "-am", "Essai").returncode != 0
 
 
-@pytest.mark.parametrize("etat", ["modifié", "indexé"])
-def test_t5_01_un_fichier_utf_16_illisible_pour_gitleaks_bloque_le_commit(depot, etat):
-    dossier, git = depot
-    (dossier / "suivi.txt").write_text("bonjour", encoding="utf-16")
-    if etat == "indexé":
-        git("add", ".")
-    resultat = lancer_controle(appel("git commit -am Essai", dossier))
+def test_t5_01_un_fichier_utf_16_illisible_pour_gitleaks_bloque_le_commit(depot):
+    (depot / "été.txt").write_text("bonjour", encoding="utf-16")
+    lancer_git(depot, "add", ".")
+    resultat = lancer_git(depot, "commit", "-m", "Essai")
+    assert resultat.returncode != 0
+    assert "UTF-16" in resultat.stderr
+
+
+@pytest.mark.parametrize("operation", ["merge", "cherry-pick"])
+def test_t5_01_un_secret_ajoute_en_resolvant_un_conflit_est_bloque(depot, operation):
+    lancer_git(depot, "switch", "-c", "autre")
+    (depot / "suivi.txt").write_text("version A\n", encoding="utf-8")
+    lancer_git(depot, "commit", "-am", "A")
+    lancer_git(depot, "switch", "main")
+    (depot / "suivi.txt").write_text("version B\n", encoding="utf-8")
+    lancer_git(depot, "commit", "-am", "B")
+    assert lancer_git(depot, operation, "autre").returncode != 0  # conflit
+    avant = nombre_de_commits(depot)
+
+    (depot / "suivi.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
+    lancer_git(depot, "add", ".")
+    assert lancer_git(depot, operation, "--continue").returncode != 0
+    assert nombre_de_commits(depot) == avant
+
+
+def test_t5_01_sans_secret_le_commit_passe(depot):
+    (depot / "été.txt").write_text("rien à signaler\n", encoding="utf-8")
+    # Un secret laissé hors du commit ne le bloque pas.
+    (depot / "brouillon.txt").write_text(f"jeton = '{faux_secret()}'\n", encoding="utf-8")
+    lancer_git(depot, "add", "été.txt")
+    resultat = lancer_git(depot, "commit", "-m", "Essai")
+    assert resultat.returncode == 0, resultat.stderr
+    assert nombre_de_commits(depot) == 2
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Git Bash ajoute ses propres dossiers au PATH")
+@pytest.mark.skipif(
+    any(Path(d, "gitleaks").exists() for d in ("/usr/bin", "/bin")), reason="gitleaks toujours visible"
+)
+def test_t5_02_sans_gitleaks_le_commit_est_bloque(depot):
+    # Le contrôle complète le PATH : on retire cette ligne, pour cacher aussi celui de Homebrew.
+    controle = depot / ".githooks/pre-commit"
+    lignes = controle.read_text(encoding="utf-8").splitlines(keepends=True)
+    controle.write_text("".join(l for l in lignes if not l.startswith("PATH=")), encoding="utf-8")
+    resultat = lancer_git(depot, "commit", "--allow-empty", "-m", "Essai", PATH="/usr/bin:/bin")
+    assert resultat.returncode != 0
+    assert "gitleaks n'est pas installé" in resultat.stderr
+
+
+def test_t5_02_le_controle_est_executable_et_garde_ses_fins_de_ligne():
+    # Sans le droit d'exécution, git l'ignore sur Mac ; avec des fins de ligne Windows, il échoue.
+    fiche = lancer_git(DOSSIER_PROJET, "ls-files", "--stage", ".githooks/pre-commit").stdout
+    assert fiche.startswith("100755")
+    for script in (".githooks/pre-commit", ".claude/hooks/verifier_pre_commit.sh"):
+        assert "eol: lf" in lancer_git(DOSSIER_PROJET, "check-attr", "eol", "--", script).stdout
+
+
+# --- La vérification faite par Claude Code avant la commande ---
+
+
+def interpreteur():
+    if sys.platform != "win32":
+        return "/bin/sh"
+    # Le `bash` du PATH peut être celui de WSL : on prend celui de Git for Windows.
+    dossier_git = subprocess.run(["git", "--exec-path"], capture_output=True, text=True, check=True)
+    return str(Path(dossier_git.stdout.strip()).parents[2] / "bin" / "bash.exe")
+
+
+def lancer_verification(commande, dossier, dossier_projet=DOSSIER_PROJET):
+    """Lance la commande de .claude/settings.json comme le fait Claude Code."""
+    appel = {"cwd": str(dossier), "tool_name": "Bash", "tool_input": {"command": commande}}
+    return subprocess.run(
+        [interpreteur(), "-c", CONTROLE_CLAUDE["command"]],
+        input=json.dumps(appel, ensure_ascii=False).encode("utf-8"),
+        env={**os.environ, "CLAUDE_PROJECT_DIR": str(dossier_projet)},
+        capture_output=True,
+        timeout=60,
+    )
+
+
+def test_t5_03_controle_non_active_les_commits_de_claude_sont_bloques(depot):
+    assert lancer_verification("git commit -m 'Où ? “Ici”'", depot).returncode == 0
+    lancer_git(depot, "config", "--unset", "core.hooksPath")
+    resultat = lancer_verification("git commit -m Essai", depot)
     assert resultat.returncode == 2
-    assert "UTF-16" in resultat.stderr.decode("utf-8")
+    assert "git config core.hooksPath .githooks" in resultat.stderr.decode("utf-8")
+    assert lancer_verification("ls", depot).returncode == 0
+
+
+def test_t5_03_controle_absent_de_la_branche_les_commits_de_claude_sont_bloques(depot):
+    shutil.rmtree(depot / ".githooks")
+    assert lancer_verification("git commit -m Essai", depot).returncode == 2
+    assert lancer_verification("ls", depot).returncode == 0
+
+
+def test_t5_03_script_de_verification_absent_seuls_les_commits_sont_bloques(depot, tmp_path_factory):
+    vide = tmp_path_factory.mktemp("vide")
+    # Tout code différent de 0 bloque, grâce à `onFailure` (test T5-06).
+    assert lancer_verification("git commit -m Essai", depot, dossier_projet=vide).returncode != 0
+    assert lancer_verification("ls", depot, dossier_projet=vide).returncode == 0
+
+
+@pytest.mark.parametrize(
+    "commande",
+    [
+        "git commit --no-verify -m Essai",
+        "git add . && git commit -m Essai --no-verify",
+        "git commit -n -m Essai",
+        "git commit -q -anm Essai",
+        "git -c core.hooksPath=/dev/null commit -m Essai",
+        "git config core.hooksPath ailleurs && git commit -m Essai",
+    ],
+)
+def test_t5_07_claude_ne_peut_pas_sauter_le_controle(depot, commande):
+    assert lancer_verification(commande, depot).returncode == 2
+
+
+@pytest.mark.parametrize(
+    "commande",
+    [
+        "git add -A && git commit -q -F - <<'FIN'\nCorriger ; voir #5\nFIN\ngit log --oneline -n 1",
+        "git commit --amend --no-edit",
+        "grep -rn 'git commit' .",
+        "gh pr create --body 'Relancer git commit'",
+    ],
+)
+def test_t5_08_les_commandes_courantes_de_claude_ne_sont_pas_bloquees(depot, commande):
+    resultat = lancer_verification(commande, depot)
+    assert resultat.returncode == 0, resultat.stderr.decode("utf-8")
+
+
+def test_t5_06_la_verification_couvre_bash_et_powershell_et_bloque_en_cas_d_echec():
+    assert set(GROUPE["matcher"].split("|")) >= {"Bash", "PowerShell"}
+    assert CONTROLE_CLAUDE["onFailure"] == "block"

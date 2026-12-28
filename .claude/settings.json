@@ -7,7 +7,7 @@
           {
             "type": "command",
             "shell": "bash",
-            "command": "appel=$(cat); case \"$appel\" in *[gG][iI][tT]*commit*|*[gG][iI][tT]*--continue*) ;; *) exit 0 ;; esac; for python in python3 python \"py -3\"; do if $python -c \"import sys; sys.exit(sys.version_info < (3, 8))\" >/dev/null 2>&1; then printf \"%s\" \"$appel\" | $python \"$CLAUDE_PROJECT_DIR/.claude/hooks/gitleaks_avant_commit.py\"; exit $?; fi; done; echo \"Commit bloqué : Python est introuvable, le contrôle des secrets ne peut pas tourner. Demander à la personne de l'installer (voir README.md).\" >&2; exit 2",
+            "command": "appel=$(cat); case \"$appel\" in *[gG][iI][tT]*commit*) printf \"%s\" \"$appel\" | sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/verifier_pre_commit.sh\" ;; esac",
             "onFailure": "block"
           }
         ]

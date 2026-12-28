@@ -21,7 +21,8 @@ Anciennement Mon Diag'Mob. Incubé à la Fabrique numérique du ministère de la
 | `.claude/skills/cadrer/` | Commande `/cadrer` : transformer un besoin en ticket |
 | `.claude/agents/relecteur.md` | Agent qui relit le code avant chaque Pull Request |
 | `.claude/skills/audit-securite/` | Commande `/audit-securite` : audit de sécurité du code en trois contrôles |
-| `.claude/hooks/` et `.claude/settings.json` | Contrôle automatique : pas de secret dans un commit fait par Claude |
+| `.githooks/pre-commit` | Contrôle automatique : pas de secret dans un commit |
+| `.claude/hooks/` et `.claude/settings.json` | Bloque les commits de Claude si ce contrôle n'est pas activé |
 
 ## Installer, lancer, tester
 
@@ -48,9 +49,13 @@ py -3.13 -m venv .venv
 .venv\Scripts\playwright install chromium
 ```
 
-Sur les deux systèmes, pour travailler avec Claude : Claude Code 2.1.295 ou plus (`claude --version` ; l'application de bureau se met à jour seule). Avec une version plus ancienne, le contrôle des secrets peut laisser passer un commit sans l'avoir vérifié.
+Sur les deux systèmes, activer le contrôle des secrets, qui vérifie chaque commit. **Sans cette commande, il ne tourne pas, et rien ne le signale** :
 
-Après chaque fusion, mettre à jour le dossier principal du projet (`git pull` sur `main`) : c'est là que l'application de bureau lit ce contrôle, même quand Claude travaille dans un dossier séparé.
+```bash
+git config core.hooksPath .githooks
+```
+
+Pour travailler avec Claude : Claude Code 2.1.295 ou plus (`claude --version` ; l'application de bureau se met à jour seule). Après chaque fusion, mettre à jour le dossier principal du projet (`git pull` sur `main`) : c'est là que l'application de bureau lit les contrôles de Claude.
 
 ### 2. Créer le fichier `.env` (une seule fois)
 
