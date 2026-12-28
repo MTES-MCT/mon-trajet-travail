@@ -10,6 +10,14 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | S2-04 | #2 | La page d'accueil | Le contrôle d'accessibilité passe, puis on appuie sur Tab puis Entrée | Aucune erreur d'accessibilité ; le premier élément atteint est le lien « Contenu », qui mène au contenu | Oui ; la navigation complète au clavier se vérifie à la main |
 | S2-05 | #2 | La clé secrète `DJANGO_SECRET_KEY` n'est pas réglée | On lance l'application | Elle refuse de démarrer, avec un message qui nomme la variable manquante | Oui |
 | S2-06 | #2 | L'application avec ses réglages normaux, donc sans base de données | On ouvre la page d'accueil | Elle s'affiche sans erreur | Oui |
+| T5-01 | #5 | Une clé d'apparence réelle, tirée au hasard par le test, dans ce qui va être committé | On committe, ou on termine une fusion après un conflit | Le commit est bloqué, et le message n'affiche pas la clé. Un fichier en UTF-16, que gitleaks ne sait pas lire, bloque aussi. Sans clé, le commit passe | Oui |
+| T5-02 | #5 | gitleaks n'est pas installé | On committe | Le commit est bloqué, et le message dit quoi installer | Oui, sauf sous Windows |
+| T5-03 | #5 | Le `pre-commit` n'est pas activé, ou est absent de la branche | Claude lance un `git commit`, puis `ls` | Le commit est bloqué, avec la commande d'activation ; `ls` s'exécute | Oui ; à vérifier aussi à la main dans Claude Code, sur le Mac et sur le PC |
+| T5-04 | #5 | Le PC Windows, avec Git for Windows et gitleaks | On committe un fichier sans secret, puis avec, à la main et par Claude | Le premier passe, le second est bloqué | Non : à la main sur le PC (T5-01 lancé sur ce PC en couvre une partie) |
+| T5-05 | #5 | Un nouveau poste | On lit `CLAUDE.md` et le `README.md` | On y trouve Git for Windows, gitleaks, la commande d'activation et la version minimale de Claude Code | Non : relecture |
+| T5-06 | #5 | Le PC Windows | Claude committe avec l'outil PowerShell | Les contrôles s'appliquent comme avec Bash | En partie : le test vérifie le réglage ; le comportement se vérifie à la main sur le PC |
+| T5-07 | #5 | Une commande de Claude qui saute le contrôle (`--no-verify`, `-n`, autre `core.hooksPath`) | Claude la lance | Elle est bloquée | Oui |
+| T5-08 | #5 | Une commande courante de Claude, sans secret, y compris un texte qui cite « git commit » | Claude la lance | Elle n'est pas bloquée | Oui |
 | S5-01 | #8 | La commande des agents fictifs | On la lance deux fois avec la même graine | Les deux fichiers sont identiques, égaux à celui du dépôt, avec 100 agents sur 2 sites | Oui |
 | S5-02 | #8 | Le fichier des agents fictifs | On contrôle les coordonnées | Tous les e-mails sont en `@exemple.invalid`, tous les téléphones dans la plage 06 39 98 réservée à la fiction, aucune adresse postale réelle | Oui |
 | S5-03 | #8 | Le fichier des agents fictifs | On compte les modes | Environ un tiers des agents viennent surtout seuls en voiture ; chaque mode du formulaire apparaît | Oui |
