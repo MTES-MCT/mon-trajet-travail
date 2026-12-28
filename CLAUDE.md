@@ -183,6 +183,8 @@ Elle est écrite pour un lecteur non technique et contient :
 
 Prévenir l'équipe dès qu'une demande ou un changement semble toucher une de ces zones, sans attendre la PR : au cadrage, en cours de développement ou à la relecture. Dire en langage simple quelle zone est concernée, ce qui pourrait mal tourner, et quelle question poser à un développeur. Cette alerte peut donner lieu à un échange avec le développeur référent : l'équipe décide de l'organiser, et le travail sur ce point attend sa réponse.
 
+Pendant le démarrage (aucun agent inscrit), une question au développeur référent qui ne bloque ni le ticket ni la fusion ne lui est pas envoyée : l'ajouter à la question 32 de `docs/DECISIONS.md`. Toutes sont posées avant le premier agent réel. Son avis sur chaque PR en zone sensible n'est pas concerné. En cas de doute, considérer que la question bloque.
+
 Ne jamais proposer la fusion d'une PR en zone sensible sans l'avis du développeur référent. En cas de doute sur le classement, répondre « oui » et prévenir.
 
 `CLAUDE.local.md` et `.claude/settings.local.json` sont personnels et restent hors git (voir `.gitignore`). Les préférences de chacun vont là, pas dans ce fichier.
@@ -212,6 +214,12 @@ Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.ven
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
 - Refaire les agents fictifs (`donnees_fictives/agents.json`, jamais modifié à la main) : `.venv/bin/python manage.py fabriquer_agents_fictifs`
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
+- Lancer seulement les tests d'accessibilité : `.venv/bin/pytest -m accessibilite`
+- Chercher les erreurs dans le code : `.venv/bin/ruff check .`
+- Chercher un secret dans l'historique de la branche : `gitleaks git --redact --verbose --log-opts="-m HEAD"`
+- Chercher les vulnérabilités connues des bibliothèques (lancé par la CI ; `pip-audit` n'est pas installé sur nos postes) : `pip-audit --no-deps --disable-pip -r requirements.txt -r requirements-dev.txt`
+
+La CI (`.github/workflows/controles.yml`) lance ces cinq dernières commandes. En changer une ici, c'est la changer là-bas : un test le vérifie.
 
 Derrière le proxy du ministère (RIE), l'installation demande la variable `HTTPS_PROXY` : voir `README.md`.
 
@@ -221,10 +229,10 @@ Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.tx
 
 ## Contrôles automatiques
 
-La CI lance ces contrôles sur chaque Pull Request. La fusion dans `main` est bloquée tant qu'ils ne passent pas tous.
+La CI (GitHub Actions, ADR 0002) lance les cinq premiers contrôles sur chaque Pull Request ; leur résultat s'affiche en bas de la PR. Ne pas fusionner tant qu'ils ne sont pas tous verts : GitHub ne le bloque pas encore (`docs/DECISIONS.md`, question 18). Les deux derniers arrivent avec leurs tickets.
 
 - **Tests fonctionnels** : ils rejouent les parcours dans un navigateur. Chaque critère d'acceptation d'un ticket y a son test.
-- **Accessibilité** : contrôle automatique de chaque écran.
+- **Accessibilité** : contrôle automatique de chaque écran. Tout nouvel écran a son test, marqué `@pytest.mark.accessibilite`.
 - **Secrets** : détection dans le code et dans l'historique git.
 - **Dépendances** : alertes de vulnérabilité.
 - **Analyse statique** du code.
