@@ -39,3 +39,7 @@ def test_s4_06_les_actions_sont_epinglees_et_sans_droit_d_ecriture():
     assert all(re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", action) for action in actions)
     assert re.findall(r"permissions:\n(?: +.*\n)+", CONTROLES) == ["permissions:\n  contents: read\n"]
     assert "secrets." not in CONTROLES
+
+
+def test_essai_volontairement_en_echec():
+    assert False
