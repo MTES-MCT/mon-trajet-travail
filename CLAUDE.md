@@ -95,14 +95,14 @@ Un secret est toute valeur qui donne un accès : clé d'API (Grist, Brevo, servi
 - **Jamais de secret dans le code ni dans le dépôt.** Le code lit ses secrets dans des variables d'environnement (principe https://12factor.net ; pour aller plus loin : https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). En ligne, elles se règlent chez l'hébergeur ; en local, dans un fichier `.env` qui reste hors git (voir `.gitignore`).
 - **Aucun secret dans le code livré au navigateur** : les appels qui demandent une clé partent du serveur.
 - **Jamais de valeur, même fausse, dans un modèle ou un exemple.** Dans `.env.example`, dans les tests et dans la documentation, écrire `MA_CLE=` et non `MA_CLE=fauxsecret`, y compris pour le développement et la version de test. Pourquoi : les outils de détection (secret scanning de GitHub et GitGuardian) tournent à chaque push sur les dépôts de MTES-MCT, et une fausse valeur déclenche une fausse alerte.
-- **Avant chaque commit**, lancer `gitleaks git --staged` (gitleaks doit être installé sur le poste : `brew install gitleaks` sur macOS ; sous Windows, `gitleaks.exe` téléchargé depuis https://github.com/gitleaks/gitleaks/releases et placé dans le `PATH`). S'il signale quelque chose, ne pas committer : corriger d'abord. Pour les commits faits par Claude, un contrôle automatique le fait à sa place et bloque le commit : `.claude/hooks/gitleaks_avant_commit.py`, déclaré dans `.claude/settings.json`. Il ne couvre pas les commits faits à la main. Ne pas le désactiver ni le contourner sans accord explicite.
+- **Chaque commit est contrôlé par git** (`.githooks/pre-commit`), qu'il soit fait par Claude ou à la main : gitleaks cherche un secret dans ce qui va être committé, et le commit est bloqué s'il en trouve un, ou si gitleaks manque. S'il signale quelque chose, corriger d'abord. **Ce contrôle s'active une fois par poste** : `git config core.hooksPath .githooks` (`README.md`, étape 1). Sans cette commande, il ne tourne pas, et rien ne le signale. Pour les commits de Claude, un second contrôle (`.claude/hooks/verifier_pre_commit.sh`, déclaré dans `.claude/settings.json`, outils Bash et PowerShell) bloque si le premier n'est pas activé ou si la commande le saute. Dans l'application de bureau, il est lu dans le dossier principal du projet, même quand la session travaille dans un dossier séparé (worktree) : tenir ce dossier à jour (`git pull` sur `main` après chaque fusion). Ne pas utiliser `--no-verify`, ne pas désactiver ni contourner ces contrôles sans accord explicite. Limites : il ne tourne pas sur une branche qui ne contient pas encore `.githooks` (y intégrer `main`), à la fin d'un `git rebase` (préférer une fusion), ni pour un `git cherry-pick` sans conflit ; il ne lit pas les fichiers binaires.
 - **Une clé poussée par erreur reste dans l'historique git** : la révoquer aussitôt chez le service concerné, puis prévenir l'autre membre. La supprimer du fichier ne suffit pas.
 
 Ce que fait Claude :
 
 - quand le code a besoin d'un secret, il ajoute le nom de la variable (sans valeur) à `.env.example` et demande à la personne de régler la valeur elle-même. Il n'écrit jamais la valeur dans un fichier suivi par git, un commit, une PR ou un ticket ;
 - si quelqu'un colle un secret dans la conversation, il le signale et ne le recopie nulle part ;
-- il lance `gitleaks git --staged` avant chaque commit et en rapporte le résultat ;
+- il lance `gitleaks git --staged` avant chaque commit et en rapporte le résultat, en plus du contrôle automatique ;
 - s'il voit un secret déjà présent dans le dépôt ou son historique, il s'arrête et le dit tout de suite.
 
 ### Audit de sécurité
@@ -183,6 +183,8 @@ Elle est écrite pour un lecteur non technique et contient :
 
 Prévenir l'équipe dès qu'une demande ou un changement semble toucher une de ces zones, sans attendre la PR : au cadrage, en cours de développement ou à la relecture. Dire en langage simple quelle zone est concernée, ce qui pourrait mal tourner, et quelle question poser à un développeur. Cette alerte peut donner lieu à un échange avec le développeur référent : l'équipe décide de l'organiser, et le travail sur ce point attend sa réponse.
 
+Pendant le démarrage (aucun agent inscrit), une question au développeur référent qui ne bloque ni le ticket ni la fusion ne lui est pas envoyée : l'ajouter à la question 32 de `docs/DECISIONS.md`. Toutes sont posées avant le premier agent réel. Son avis sur chaque PR en zone sensible n'est pas concerné. En cas de doute, considérer que la question bloque.
+
 Ne jamais proposer la fusion d'une PR en zone sensible sans l'avis du développeur référent. En cas de doute sur le classement, répondre « oui » et prévenir.
 
 `CLAUDE.local.md` et `.claude/settings.local.json` sont personnels et restent hors git (voir `.gitignore`). Les préférences de chacun vont là, pas dans ce fichier.
@@ -206,12 +208,18 @@ Pile : Django 5.2 et django-dsfr, Python 3.13 (ADR 0001). Code : noms métier en
 
 Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.venv/bin/` sur Mac, `.venv\Scripts\` sur Windows (PowerShell). Ci-dessous, la forme Mac.
 
-- Première installation : `python3.13 -m venv .venv` (Windows : `py -3.13 -m venv .venv`), puis la commande suivante, puis `.venv/bin/playwright install chromium` (navigateur des tests)
+- Première installation : `python3.13 -m venv .venv` (Windows : `py -3.13 -m venv .venv`), puis la commande suivante, puis `.venv/bin/playwright install chromium` (navigateur des tests), puis `git config core.hooksPath .githooks` (contrôle des secrets avant chaque commit)
 - Installer ou mettre à jour les bibliothèques : `.venv/bin/python -m pip install -r requirements-dev.txt`
 - Créer le fichier `.env` (une fois par poste, nécessaire pour lancer l'application, pas pour les tests) : commande du `README.md`, étape 2. Ne pas copier `.env.example`
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
 - Refaire les agents fictifs (`donnees_fictives/agents.json`, jamais modifié à la main) : `.venv/bin/python manage.py fabriquer_agents_fictifs`
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
+- Lancer seulement les tests d'accessibilité : `.venv/bin/pytest -m accessibilite`
+- Chercher les erreurs dans le code : `.venv/bin/ruff check .`
+- Chercher un secret dans l'historique de la branche : `gitleaks git --redact --verbose --log-opts="-m HEAD"`
+- Chercher les vulnérabilités connues des bibliothèques (lancé par la CI ; `pip-audit` n'est pas installé sur nos postes) : `pip-audit --no-deps --disable-pip -r requirements.txt -r requirements-dev.txt`
+
+La CI (`.github/workflows/controles.yml`) lance ces cinq dernières commandes. En changer une ici, c'est la changer là-bas : un test le vérifie.
 
 Derrière le proxy du ministère (RIE), l'installation demande la variable `HTTPS_PROXY` : voir `README.md`.
 
@@ -221,10 +229,10 @@ Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.tx
 
 ## Contrôles automatiques
 
-La CI lance ces contrôles sur chaque Pull Request. La fusion dans `main` est bloquée tant qu'ils ne passent pas tous.
+La CI (GitHub Actions, ADR 0002) lance les cinq premiers contrôles sur chaque Pull Request ; leur résultat s'affiche en bas de la PR. Ne pas fusionner tant qu'ils ne sont pas tous verts : GitHub ne le bloque pas encore (`docs/DECISIONS.md`, question 18). Les deux derniers arrivent avec leurs tickets.
 
 - **Tests fonctionnels** : ils rejouent les parcours dans un navigateur. Chaque critère d'acceptation d'un ticket y a son test.
-- **Accessibilité** : contrôle automatique de chaque écran.
+- **Accessibilité** : contrôle automatique de chaque écran. Tout nouvel écran a son test, marqué `@pytest.mark.accessibilite`.
 - **Secrets** : détection dans le code et dans l'historique git.
 - **Dépendances** : alertes de vulnérabilité.
 - **Analyse statique** du code.

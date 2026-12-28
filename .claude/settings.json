@@ -2,11 +2,13 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gitleaks_avant_commit.py\""
+            "shell": "bash",
+            "command": "appel=$(cat); case \"$appel\" in *[gG][iI][tT]*commit*) printf \"%s\" \"$appel\" | sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/verifier_pre_commit.sh\" ;; esac",
+            "onFailure": "block"
           }
         ]
       }

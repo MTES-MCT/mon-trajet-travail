@@ -40,11 +40,11 @@ Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien 
 
 | Réf. | Ticket | N° | État | Zone sensible |
 |---|---|---|---|---|
-| S2 | Squelette de l'application : une première page DSFR en local | [2](https://github.com/MTES-MCT/mon-trajet-travail/issues/2) | En cours | oui |
-| — | Contrôle des secrets avant commit : le rendre fiable sous Windows | [5](https://github.com/MTES-MCT/mon-trajet-travail/issues/5) | Prêt | oui |
+| S2 | Squelette de l'application : une première page DSFR en local | [2](https://github.com/MTES-MCT/mon-trajet-travail/issues/2) | Terminé | oui |
+| — | Contrôle des secrets avant commit : le rendre fiable sous Windows | [5](https://github.com/MTES-MCT/mon-trajet-travail/issues/5) | Terminé | oui |
 | S3 | Mettre l'application en ligne, à jour après chaque fusion | [6](https://github.com/MTES-MCT/mon-trajet-travail/issues/6) | Prêt | oui |
-| S4 | Contrôles automatiques sur chaque Pull Request | [7](https://github.com/MTES-MCT/mon-trajet-travail/issues/7) | Prêt | oui |
-| S5 | Jeu de données fictives | [8](https://github.com/MTES-MCT/mon-trajet-travail/issues/8) | En cours | non |
+| S4 | Contrôles automatiques sur chaque Pull Request | [7](https://github.com/MTES-MCT/mon-trajet-travail/issues/7) | Terminé | oui |
+| S5 | Jeu de données fictives | [8](https://github.com/MTES-MCT/mon-trajet-travail/issues/8) | Terminé | non |
 | S6 | Document Grist V2 : tables de base, fermé au public | [9](https://github.com/MTES-MCT/mon-trajet-travail/issues/9) | Prêt | oui |
 | S7 | Contrôle permanent : le Grist V2 est fermé | [10](https://github.com/MTES-MCT/mon-trajet-travail/issues/10) | Prêt | oui |
 | S8 | Notes de l'équipe et page de contrôle dans le Grist V2 | [11](https://github.com/MTES-MCT/mon-trajet-travail/issues/11) | Prêt | oui |
