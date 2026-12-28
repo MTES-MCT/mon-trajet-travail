@@ -40,5 +40,7 @@ Protections :
 * Bon : le résultat s'affiche sur chaque Pull Request, sans rien lancer
 * Mauvais : les versions des actions, de gitleaks et de pip-audit se mettent à jour à la main
 * Mauvais : les bibliothèques installées par pip-audit ne sont pas figées. Risque limité : ce contrôle n'a ni secret ni droit d'écriture
+* Mauvais : une Pull Request peut modifier ses propres contrôles. Toute PR qui touche `.github/` se relit de près
+* Mauvais : les deux bibliothèques propres à Windows (`tzdata`, `colorama`) ne passent pas dans pip-audit ; les alertes Dependabot du dépôt les couvrent
 * Neutre : les contrôles tournent sous Linux. Windows et Mac se vérifient toujours sur nos postes
 * Reste à faire : rendre ces contrôles obligatoires pour fusionner (question 18) et décider des empreintes des bibliothèques (`--require-hashes`)
