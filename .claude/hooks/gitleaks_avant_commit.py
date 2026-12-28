@@ -38,6 +38,10 @@ ETAPE_SURE = re.compile(
 COMMIT_SIMPLE = re.compile(
     rf"(?:(?!GIT_(?:DIR|WORK|INDEX|OBJECT|CONFIG))\w+={MOT}\s+)*(?:&\s*)?{GIT}{OPTIONS}{COMMIT}"
 )
+# Un ajout de fichiers, ou un commit qui en ajoute (`-a`), en début d'étape.
+AJOUT = re.compile(
+    rf"(?:^|[;&|\n])[ \t]*(?:&[ \t]*)?{GIT}{OPTIONS}\s+(?:add\b|commit\b[^\n]*\s(?:-\w*a|--all\b))"
+)
 SEPARATEUR = re.compile(r"\s*(?:&&|\|\||[;|\n])\s*")
 
 # Pour distinguer un commit lancé d'un commit seulement cité dans un texte.
@@ -205,8 +209,12 @@ def main():
     lance = COMMIT_LANCE.search(sans_les_textes(commande))
     if not lance and not COMMIT_LANCE.search(commande):
         return
-    # « git commit » semble seulement cité (recherche, texte d'une PR). Par prudence, on examine
-    # quand même le dossier courant, sans bloquer pour autant hors d'un dépôt.
+    # « git commit » semble seulement cité (recherche, texte d'une PR). Mais une apostrophe ou un
+    # guillemet échappé peut tromper cette lecture : si la commande ajoute aussi des fichiers, on
+    # la traite comme un vrai commit. Sinon, par prudence, on examine quand même le dossier
+    # courant, sans bloquer pour autant hors d'un dépôt.
+    if not lance:
+        lance = AJOUT.search(commande)
     if not lance and not racine_du_depot(dossier):
         return
 
