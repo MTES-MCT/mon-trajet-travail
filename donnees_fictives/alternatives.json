@@ -1,0 +1,138 @@
+{
+  "trois_modes": {
+    "jours_max": 4,
+    "modes": [
+      {
+        "mode": "Covoiturage",
+        "gains": [
+          {
+            "jours": 1,
+            "gain_an": 380,
+            "gain_mois": 23,
+            "forfait_an": 100,
+            "minutes_en_plus": 5,
+            "co2_en_moins": 11,
+            "activite_en_plus": 0
+          },
+          {
+            "jours": 2,
+            "gain_an": 750,
+            "gain_mois": 46,
+            "forfait_an": 200,
+            "minutes_en_plus": 5,
+            "co2_en_moins": 23,
+            "activite_en_plus": 0
+          },
+          {
+            "jours": 3,
+            "gain_an": 1030,
+            "gain_mois": 69,
+            "forfait_an": 200,
+            "minutes_en_plus": 5,
+            "co2_en_moins": 34,
+            "activite_en_plus": 0
+          },
+          {
+            "jours": 4,
+            "gain_an": 1300,
+            "gain_mois": 92,
+            "forfait_an": 200,
+            "minutes_en_plus": 5,
+            "co2_en_moins": 46,
+            "activite_en_plus": 0
+          }
+        ]
+      },
+      {
+        "mode": "Vélo",
+        "gains": [
+          {
+            "jours": 1,
+            "gain_an": 420,
+            "gain_mois": 27,
+            "forfait_an": 100,
+            "minutes_en_plus": 12,
+            "co2_en_moins": 23,
+            "activite_en_plus": 70
+          },
+          {
+            "jours": 2,
+            "gain_an": 860,
+            "gain_mois": 55,
+            "forfait_an": 200,
+            "minutes_en_plus": 12,
+            "co2_en_moins": 46,
+            "activite_en_plus": 140
+          },
+          {
+            "jours": 3,
+            "gain_an": 1180,
+            "gain_mois": 82,
+            "forfait_an": 200,
+            "minutes_en_plus": 12,
+            "co2_en_moins": 68,
+            "activite_en_plus": 210
+          },
+          {
+            "jours": 4,
+            "gain_an": 1520,
+            "gain_mois": 110,
+            "forfait_an": 200,
+            "minutes_en_plus": 12,
+            "co2_en_moins": 91,
+            "activite_en_plus": 280
+          }
+        ]
+      },
+      {
+        "mode": "Transports en commun",
+        "gains": [
+          {
+            "jours": 1,
+            "gain_an": -140,
+            "gain_mois": -12,
+            "forfait_an": 0,
+            "minutes_en_plus": 20,
+            "co2_en_moins": 19,
+            "activite_en_plus": 20
+          },
+          {
+            "jours": 2,
+            "gain_an": 220,
+            "gain_mois": 18,
+            "forfait_an": 0,
+            "minutes_en_plus": 20,
+            "co2_en_moins": 38,
+            "activite_en_plus": 40
+          },
+          {
+            "jours": 3,
+            "gain_an": 580,
+            "gain_mois": 48,
+            "forfait_an": 0,
+            "minutes_en_plus": 20,
+            "co2_en_moins": 56,
+            "activite_en_plus": 60
+          },
+          {
+            "jours": 4,
+            "gain_an": 920,
+            "gain_mois": 77,
+            "forfait_an": 0,
+            "minutes_en_plus": 20,
+            "co2_en_moins": 75,
+            "activite_en_plus": 80
+          }
+        ]
+      }
+    ]
+  },
+  "aucun_mode": {
+    "jours_max": 4,
+    "modes": []
+  },
+  "sans_voiture": {
+    "jours_max": 0,
+    "modes": []
+  }
+}

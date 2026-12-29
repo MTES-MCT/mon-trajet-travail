@@ -100,7 +100,7 @@ Ordre : B1 et B5 en parallèle, puis B2, B3, B4. B1b au palier 2 (décision du 1
 |---|---|---|---|---|
 | A1 | Dire quels modes sont réalistes pour chaque agent | [34](https://github.com/MTES-MCT/mon-trajet-travail/issues/34) | Prêt | non |
 | A2 | Calculer le gain de chaque alternative | [35](https://github.com/MTES-MCT/mon-trajet-travail/issues/35) | Prêt | non |
-| A3 | Écran « Mes alternatives » | [36](https://github.com/MTES-MCT/mon-trajet-travail/issues/36) | Prêt | non |
+| A3 | Écran « Mes alternatives » | [36](https://github.com/MTES-MCT/mon-trajet-travail/issues/36) | En cours : écran fait, modes (A1) et gains (A2) à brancher | non |
 | A4 | Carte des alternatives : itinéraire à vélo et ligne de transports en commun | [37](https://github.com/MTES-MCT/mon-trajet-travail/issues/37) | Prêt | non |
 
 Ordre : A1, puis A2, puis A3 et A4.

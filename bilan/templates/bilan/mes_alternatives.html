@@ -1,7 +1,78 @@
 {% extends "bilan/espace.html" %}
+{% load static dsfr_tags humanize %}
 
 {% block ecran %}
-  <h1>Mes alternatives</h1>
-  <p>Cet écran n'est pas encore disponible.</p>
-  <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mon_bilan' %}">Revenir à mon bilan</a>
+  {% dsfr_highlight content="Démonstration : ces chiffres sont un exemple fictif. Ils ne sont pas calculés à partir de vos réponses." size_class="fr-text--sm" %}
+  <h1>Mes alternatives de trajets domicile-travail</h1>
+  <p>Aujourd'hui : <strong>{{ bilan.cout_an|intcomma }}&nbsp;€ par an dépensés</strong></p>
+
+  {% if not jours_max %}
+    <p>Votre semaine ne compte aucun jour en voiture seule. Cet écran compare les solutions pour remplacer ces jours-là : vous n'avez rien à changer.</p>
+  {% elif not modes %}
+    <h2 class="fr-h4">Pas encore d'alternative adaptée à votre trajet</h2>
+    <p>Aujourd'hui, aucune solution n'est réaliste pour votre trajet : cela tient à la distance, à la durée ou au relief, pas à vous.</p>
+    <p class="fr-mb-1v">Ce qui peut changer :</p>
+    <ul class="fr-mb-4w">
+      <li>un collègue qui fait la même route peut s'inscrire ;</li>
+      <li>si votre adresse, vos horaires ou votre semaine changent, mettez vos réponses à jour.</li>
+    </ul>
+  {% else %}
+    {% if jours_max > 1 %}
+      <div class="fr-range-group fr-mb-4w" id="choix-jours" hidden>
+        <label class="fr-label" for="jours" id="jours-label">
+          Jours d'alternatives par semaine
+          <span class="fr-hint-text">Un jour suffit pour commencer.</span>
+        </label>
+        <div class="fr-range fr-range--step">
+          <span class="fr-range__output">1</span>
+          <input type="range" id="jours" name="jours" min="1" max="{{ jours_max }}" step="1" value="1" autocomplete="off" aria-labelledby="jours-label">
+          <span class="fr-range__min" aria-hidden="true">1</span>
+          <span class="fr-range__max" aria-hidden="true">{{ jours_max }}</span>
+        </div>
+      </div>
+      <p class="fr-sr-only" role="status" id="annonce-gains"></p>
+    {% endif %}
+
+    {% for mode in modes %}
+      <section class="alternative" data-alternative aria-labelledby="mode-{{ forloop.counter }}">
+        <h2 class="fr-h5 fr-mb-1w" id="mode-{{ forloop.counter }}">{{ mode.nom }}</h2>
+        {% for gain in mode.gains %}
+          <div class="fr-mb-2w" data-jours="{{ gain.jours }}">
+            <p class="fr-mb-0">{{ gain.jours }} jour{{ gain.jours|pluralize }} par semaine</p>
+            <p class="fr-h6 fr-mb-1w" data-gain>{{ gain.titre }}</p>
+            {% if gain.forfait %}<p class="fr-mb-1w">Forfait mobilités durables compris : {{ gain.forfait|intcomma }}&nbsp;€ par an en plus, versés par l'employeur.</p>{% endif %}
+            <ul class="fr-mb-0">
+              <li>{{ gain.euros }}</li>
+              <li>{{ gain.minutes }}</li>
+              <li>{{ gain.co2 }}</li>
+              <li>{{ gain.activite }}</li>
+            </ul>
+          </div>
+        {% endfor %}
+        {% if mode.nom == "Covoiturage" %}<p class="fr-mb-0">Les collègues compatibles arriveront bientôt sur cet écran.</p>{% endif %}
+      </section>
+    {% endfor %}
+
+    <section class="fr-accordion fr-mb-4w">
+      <h2 class="fr-accordion__title">
+        <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="calcul-gains">Comment c'est calculé ?</button>
+      </h2>
+      <div class="fr-collapse" id="calcul-gains">
+        <ul class="fr-ml-1w">
+          <li>Forfait mobilités durables : 100&nbsp;€ par an dès 30 jours, 200&nbsp;€ dès 60 jours, 300&nbsp;€ dès 100 jours. Seul le supplément par rapport à aujourd'hui est compté.</li>
+          <li>Le vélo et le covoiturage comptent pour ce forfait. Les transports en commun ne comptent pas.</li>
+          <li>En covoiturage, votre participation aux frais du collègue qui conduit est déjà déduite.</li>
+          <li>Les montants par mois ne comprennent pas le forfait : il est compté seulement dans le montant par an.</li>
+          <li>Les économies par an sont arrondies à 10&nbsp;€.</li>
+        </ul>
+        <a class="fr-link" href="{% url 'methode' %}">Méthode et sources</a>
+      </div>
+    </section>
+  {% endif %}
+
+  <ul class="fr-btns-group fr-btns-group--inline-md">
+    <li><a class="fr-btn fr-btn--secondary" href="{% url 'mon_trajet' %}">Modifier mes réponses</a></li>
+  </ul>
 {% endblock ecran %}
+
+{% block extra_js %}<script src="{% static 'bilan/alternatives.js' %}"></script>{% endblock extra_js %}

@@ -168,7 +168,7 @@ def test_b3_06_les_onglets_menent_aux_deux_ecrans(live_server, page):
     menu = page.get_by_role("navigation", name="Menu principal")
     expect(menu.get_by_role("link", name="Mon bilan")).to_have_attribute("aria-current", "page")
     page.get_by_role("link", name="Voir mes alternatives").click()
-    expect(page.get_by_role("heading", level=1)).to_have_text("Mes alternatives")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Mes alternatives de trajets domicile-travail")
     expect(menu.get_by_role("link", name="Mes alternatives")).to_have_attribute(
         "aria-current", "page"
     )
@@ -183,7 +183,7 @@ def test_b3_06_sur_mobile_le_menu_s_ouvre_au_clavier(live_server, page):
     lien = page.get_by_role("link", name="Mes alternatives", exact=True)
     expect(lien).to_be_visible()
     lien.press("Enter")
-    expect(page.get_by_role("heading", level=1)).to_have_text("Mes alternatives")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Mes alternatives de trajets domicile-travail")
 
 
 def test_b3_06_sans_formulaire_termine_l_espace_reste_ferme(client):
