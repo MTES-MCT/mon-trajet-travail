@@ -36,6 +36,11 @@ Le dépôt contient aussi les questionnaires d'impact, de suivi (adoptants, inte
 
 ## Grist
 
+Deux bases à ne pas confondre :
+
+- **V2**, en construction : documents `MTT_V2` (le vrai) et `MTT_test` (essais), organisation `diagmob`. Tables décrites dans `base_grist/structure.py`, appliquées par `manage.py mettre_a_jour_grist` (ADR 0003) : ne jamais créer à la main une table ou une colonne que l'application utilise. Fermée au public : la règle par défaut y refuse tout, sauf aux propriétaires. En local, `GRIST_DOC_ID` désigne toujours `MTT_test`.
+- **V1**, en service : tout le reste de cette partie.
+
 Document « Formulaire Diag'Mob », organisation `diagmob`, sur le Grist de l'incubateur du ministère.
 
 ### Tables
@@ -213,6 +218,7 @@ Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.ven
 - Créer le fichier `.env` (une fois par poste, nécessaire pour lancer l'application, pas pour les tests) : commande du `README.md`, étape 2. Ne pas copier `.env.example`
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
 - Refaire les agents fictifs (`donnees_fictives/agents.json`, jamais modifié à la main) : `.venv/bin/python manage.py fabriquer_agents_fictifs`
+- Mettre à jour les tables du Grist V2 (document désigné par `.env`) : `.venv/bin/python manage.py mettre_a_jour_grist`
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
 - Lancer seulement les tests d'accessibilité : `.venv/bin/pytest -m accessibilite`
 - Chercher les erreurs dans le code : `.venv/bin/ruff check .`
