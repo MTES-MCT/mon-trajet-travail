@@ -60,7 +60,7 @@ def terminer(page):
 
 
 def verifier_bilan(page):
-    expect(page.get_by_role("heading", level=1)).to_contain_text("Bilan de mes trajets actuels")
+    expect(page.get_by_role("heading", level=1)).to_contain_text("Bilan de mes trajets domicile-travail actuels")
 
 
 def test_f3_01_les_heures_et_leur_souplesse_sont_enregistrees(ecran):

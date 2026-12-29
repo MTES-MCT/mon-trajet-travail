@@ -165,7 +165,7 @@ def test_b3_06_les_onglets_menent_aux_deux_ecrans(live_server, page):
         "aria-current", "page"
     )
     menu.get_by_role("link", name="Mon bilan").click()
-    expect(page.get_by_role("heading", level=1)).to_have_text("Bilan de mes trajets actuels")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Bilan de mes trajets domicile-travail actuels")
 
 
 def test_b3_06_sur_mobile_le_menu_s_ouvre_au_clavier(live_server, page):

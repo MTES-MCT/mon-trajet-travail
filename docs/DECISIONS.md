@@ -115,6 +115,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 29/12/2026 | **Le refus de la mise en relation est une case à décocher dans « Mes alternatives »** (#75), toujours visible sur cet écran, et non une page « Mon profil » | Plus simple, et placé là où l'agent voit ses collègues | Nicolas |
 | 29/12/2026 | Formulaire : **un accord retiré compte tout de suite**, même si l'écran affiche une erreur (#22) | Un agent qui décoche son accord puis ferme la page ne doit pas rester enregistré comme d'accord | Nicolas, recette du ticket #22 |
 | 29/12/2026 | Textes du bilan **sans jour en voiture seule** : « … h de trajet par mois » au lieu de « assis au volant », et aucune mention de la pompe. Avec voiture et autres modes : « … h de trajet par mois, dont … h au volant », et les autres trajets sur une ligne à part (#30) — **à confirmer par Nicolas et Baptiste** | La maquette ne prévoit que des automobilistes ; « assis » est retiré pour rester neutre | Développement du ticket #30 |
+| 29/12/2026 | Titre de l'écran du bilan : **« Bilan de mes trajets domicile-travail actuels »** (#30), au lieu de « Bilan de mes trajets actuels » dans la maquette V16 | Demande de Nicolas pendant la recette | Nicolas |
 
 ## À trancher
 
