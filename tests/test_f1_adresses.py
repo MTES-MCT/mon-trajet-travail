@@ -12,6 +12,9 @@ from axe_playwright_python.sync_playwright import Axe
 from django.test import Client
 from playwright.sync_api import expect
 
+from base_grist import client as base
+from base_grist.mise_a_jour import mettre_a_jour
+from base_grist.structure import TABLES
 from formulaire import adresses, reponses
 from formulaire.choix import JOURS
 from formulaire.forms import FormulaireSemaine
@@ -360,3 +363,31 @@ def test_f1_07_aucune_erreur_d_accessibilite(ecran, etat):
         expect(ecran.get_by_text("Indiquez votre adresse de départ.")).to_be_visible()
     resultats = Axe().run(ecran)
     assert resultats.violations_count == 0, resultats.generate_report()
+
+
+# Critère 1, dans Grist (faux Grist de conftest.py).
+
+
+def test_f1_08_les_adresses_sont_gardees_dans_grist(grist, settings, client, faux_service):  # noqa: F811
+    settings.REPONSES_EN_MEMOIRE = False
+    mettre_a_jour(TABLES)
+    base.ajouter_ligne("Agents", {"Identifiant_ProConnect": AGENT})
+
+    # Une ligne sans adresse, où Grist met 0 dans les coordonnées : aucune adresse n'est donnée.
+    reponses.enregistrer(AGENT, {"carburant": "GPL"})
+    assert reponses.lire(AGENT)["adresse_depart"] is None
+    page = client.get("/mon-trajet/")
+    assert page.context["formulaire"]["adresse_depart"].value() is None
+    assert page.context["formulaire"]["lieu_travail"].value() == SITE["adresse"]
+
+    assert client.post("/mon-trajet/", ENVOI | {"lieu_travail": ANNEXE["adresse"]}).status_code == 302
+    assert reponses.lire(AGENT)["adresse_depart"] == DOMICILE
+    assert reponses.lire(AGENT)["lieu_travail"] == ANNEXE
+    formulaire = client.get("/mon-trajet/").context["formulaire"]
+    assert formulaire["adresse_depart"].value() == DOMICILE["adresse"]
+    assert formulaire["lieu_travail"].value() == ANNEXE["adresse"]
+
+    # Une adresse changée remplace l'ancienne, coordonnées comprises.
+    client.post("/mon-trajet/", ENVOI | {"adresse_depart": RUE["adresse"]})
+    assert reponses.lire(AGENT)["adresse_depart"] == RUE
+    assert len(grist.lignes["Reponses"]) == 1

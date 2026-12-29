@@ -83,8 +83,8 @@ class FormulaireSemaine(FormulaireEtape):
     def __init__(self, *args, site=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.site = site
-        if site:
-            self.initial.setdefault("lieu_travail", site["adresse"])
+        if site and not self.initial.get("lieu_travail"):
+            self.initial["lieu_travail"] = site["adresse"]
         for jour in choix.JOURS:
             self.fields[jour] = forms.ChoiceField(
                 label=jour.capitalize(),

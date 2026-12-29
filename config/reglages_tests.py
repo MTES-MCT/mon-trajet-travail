@@ -28,6 +28,9 @@ AGENT_FICTIF = "A001"
 # Jamais le vrai service d'adresses : une adresse locale où rien ne répond.
 ADRESSES_URL = "http://127.0.0.1:9"
 
+# Les tests des écrans gardent les réponses en mémoire ; ceux du ticket F7 utilisent un faux Grist.
+REPONSES_EN_MEMOIRE = True
+
 # Le serveur de test de pytest-django exige une base de données, même si
 # l'application n'en utilise pas : une base temporaire en mémoire suffit.
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}

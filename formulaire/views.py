@@ -1,3 +1,4 @@
+import logging
 from functools import wraps
 
 from django.conf import settings
@@ -6,9 +7,12 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from accueil.views import LIENS_EVITEMENT
+from base_grist.client import ErreurGrist
 from formulaire import adresses, rattachement, reponses
 from formulaire.choix import MODES_AVEC_CARBURANT
 from formulaire.forms import FormulaireHoraires, FormulaireSemaine
+
+journal = logging.getLogger(__name__)
 
 
 def ecran_de_demonstration(vue):
@@ -18,9 +22,29 @@ def ecran_de_demonstration(vue):
     def vue_protegee(request):
         if not settings.AGENT_FICTIF:
             raise Http404
-        return vue(request, settings.AGENT_FICTIF)
+        try:
+            return vue(request, settings.AGENT_FICTIF)
+        except ErreurGrist as erreur:
+            journal.error("Formulaire : %s", erreur)
+            return page_indisponible(request)
 
     return vue_protegee
+
+
+def page_indisponible(request):
+    """Grist ne répond pas. « Réessayer » renvoie les réponses, gardées dans la page."""
+    envoi = [
+        (nom, valeur)
+        for nom, valeurs in request.POST.lists()
+        if nom != "csrfmiddlewaretoken"
+        for valeur in valeurs
+    ]
+    contexte = {
+        "skiplinks": LIENS_EVITEMENT,
+        "titre_page": "Erreur — Service momentanément indisponible",
+        "envoi": envoi,
+    }
+    return render(request, "formulaire/indisponible.html", contexte, status=503)
 
 
 def afficher_etape(
@@ -38,11 +62,11 @@ def afficher_etape(
         retour = precedente and "precedente" in request.POST
         if valide or retour:
             # Au retour, les réponses valables sont gardées même s'il en manque.
-            reponses.enregistrer(agent, formulaire.reponses())
             # Seul « Voir mon bilan » termine le formulaire ; une réponse retirée le rouvre.
             vient_de_terminer = suivante == "mon_bilan" and not retour
             termine = valide and (vient_de_terminer or deja.get("formulaire_termine", False))
-            reponses.enregistrer(agent, {"formulaire_termine": termine})
+            # Dans le même envoi : un formulaire incomplet ne doit jamais rester « terminé ».
+            reponses.enregistrer(agent, formulaire.reponses() | {"formulaire_termine": termine})
             return redirect(precedente if retour else suivante)
         reponses.enregistrer(agent, formulaire.retrait())
         # Le clavier et le lecteur d'écran arrivent sur la première erreur.

@@ -83,7 +83,11 @@ Règles :
 
 Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'administration et le site viennent de l'agent fictif, en attendant le rattachement (C2).
+**Enregistrement (ticket F7).** Le serveur enregistre les réponses dans Grist, tables `Semaine_type` et `Reponses`, à chaque clic sur « Continuer », « Étape précédente » ou « Voir mon bilan ». L'agent les retrouve d'un jour à l'autre. Valider deux fois remplace les réponses, sans doublon. Chaque adresse est enregistrée avec sa latitude et sa longitude, dans `Reponses`.
+
+Si Grist ne répond pas, une page dit à l'agent que ses réponses ne sont pas enregistrées. Il ne passe pas à l'étape suivante ; « Réessayer » renvoie ses réponses sans rien ressaisir.
+
+**Provisoire.** Tant que la connexion (C1) n'existe pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Sur un poste sans clé Grist, les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'administration et le site viennent de l'agent fictif, en attendant le rattachement (C2).
 
 ### 4. Bilan et alternatives
 
@@ -149,13 +153,15 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 
 ## Base de données (Grist V2)
 
-Un document Grist fermé au public, lu et modifié seulement par le serveur et l'équipe. Ses tables sont décrites dans `base_grist/structure.py` et créées par une commande (ticket S6, [ADR 0003](adr/0003-decrire-la-structure-du-grist-dans-le-depot.md)). Aucun écran ne l'utilise encore.
+Un document Grist fermé au public, lu et modifié seulement par le serveur et l'équipe. Ses tables sont décrites dans `base_grist/structure.py` et créées par une commande (ticket S6, [ADR 0003](adr/0003-decrire-la-structure-du-grist-dans-le-depot.md)). Le formulaire y enregistre les réponses (ticket F7).
 
 | Table | Une ligne = | Remplie par | Colonnes |
 |---|---|---|---|
 | `Administrations` | une administration | Équipe | nom, sigle, structure parente (par exemple le SGCD qui en rassemble plusieurs) |
 | `Sites` | un site de travail | Équipe | nom, administrations présentes |
 | `Agents` | un agent inscrit | Serveur | identifiant ProConnect, prénom, e-mail, administration, site, dates de consentement et de création |
+| `Semaine_type` | un jour de la semaine d'un agent | Serveur | agent, jour, mode |
+| `Reponses` | les réponses d'un agent | Serveur | agent, adresse de départ et lieu de travail avec leurs coordonnées, carburant, aides perçues, horaires et souplesse, contraintes et jours concernés, accompagnement à vélo, précisions, accord et sa date, formulaire terminé |
 | `Referents` | un référent mobilité | Serveur | prénom, nom, e-mail, sites suivis |
 | `Parametres` | une valeur de calcul | Équipe | nom, valeur, unité, source, date |
 
