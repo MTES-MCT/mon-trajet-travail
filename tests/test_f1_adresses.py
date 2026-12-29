@@ -174,6 +174,37 @@ def test_f1_02_le_curseur_reste_sur_l_erreur_si_le_script_arrive_tard(ecran):
     expect(champ).to_be_focused()
 
 
+def test_f1_02_entree_sans_choix_montre_la_premiere_adresse(ecran):
+    remplir_la_suite(ecran)
+    champ = ecran.get_by_label(DEPART)
+    champ.press_sequentially("rue des ex")
+    premiere = ecran.get_by_role("listbox").get_by_role("option").first
+    expect(premiere).to_be_visible()
+    champ.press("Enter")
+    expect(premiere).to_have_attribute("aria-selected", "true")
+    expect(champ).to_have_value("rue des ex")
+    champ.press("Enter")
+    expect(champ).to_have_value(DOMICILE["adresse"])
+    expect(ecran.get_by_role("heading", level=1)).to_contain_text("Mon trajet")
+
+
+def test_f1_02_la_liste_se_rouvre_apres_une_erreur(ecran):
+    remplir_la_suite(ecran)
+    champ = ecran.get_by_label(DEPART)
+    champ.fill("rue des ex")
+    ecran.get_by_role("button", name="Continuer").click()
+    erreur = ecran.get_by_text("Choisissez une adresse dans la liste")
+    liste = ecran.get_by_role("listbox", name="Adresses proposées")
+    expect(liste).to_be_visible()
+    # La liste ne cache pas le message.
+    cadre = liste.bounding_box()
+    assert erreur.bounding_box()["y"] >= cadre["y"] + cadre["height"]
+    ecran.get_by_role("listbox").get_by_role("option", name=DOMICILE["adresse"]).click()
+    expect(champ).to_have_value(DOMICILE["adresse"])
+    ecran.get_by_role("button", name="Continuer").click()
+    expect(ecran.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
+
+
 def test_f1_02_les_majuscules_et_les_espaces_ne_comptent_pas(client, faux_service):  # noqa: F811
     saisie = f"  {DOMICILE['adresse'].upper()} "
     assert client.post("/mon-trajet/", ENVOI | {"adresse_depart": saisie}).status_code == 302

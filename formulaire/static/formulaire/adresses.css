@@ -26,3 +26,8 @@
   outline: 2px solid var(--border-plain-blue-france);
   outline-offset: -2px;
 }
+
+/* Après une erreur, la liste pousse le message vers le bas au lieu de le cacher. */
+.fr-input-group--error .adresse__liste {
+  position: static;
+}

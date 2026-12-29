@@ -120,7 +120,11 @@
         chercher();
       } else if (evenement.key === "ArrowDown") activer(active + 1);
       else if (evenement.key === "ArrowUp") activer(active < 0 ? -1 : active - 1);
-      else if (evenement.key === "Enter" && active >= 0) choisir(liste.children[active]);
+      else if (evenement.key === "Enter") {
+        // Sans choix, Entrée montre la première adresse au lieu d'envoyer le formulaire.
+        if (active < 0) activer(0);
+        else choisir(liste.children[active]);
+      }
       else return;
       evenement.preventDefault();
     });
@@ -132,5 +136,8 @@
       if (!liste.hidden) message.textContent = "";
       fermer();
     });
+
+    // Le serveur ramène ici après une erreur : la liste demandée par le message est rouverte.
+    if (champ.autofocus && champ.value.trim().length >= LONGUEUR_MIN) chercher();
   });
 })();
