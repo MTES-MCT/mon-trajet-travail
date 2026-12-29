@@ -110,6 +110,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 28/12/2026 | Formulaire : **« Étape précédente » est un bouton en bas de l'écran**, après « Continuer », qui garde les réponses déjà données. Écart avec la maquette V16, qui met un lien en haut | Un simple lien perdait les réponses (recette du ticket #21). Placé en premier, le bouton serait déclenché par la touche Entrée à la place de « Continuer » | Nicolas, recette du ticket #21 |
 | 28/12/2026 | Formulaire : une **contrainte du matin ou du soir cochée demande au moins un jour** (#21) | Sans jour, la contrainte ne servirait pas à la mise en relation, qui compare les jours | Nicolas, recette du ticket #21 |
 | 29/12/2026 | Formulaire, étape 3 : le refus de la mise en relation est **une case à cocher, non cochée** (« Je ne veux pas être mis en relation avec des collègues »), et non une case d'accord cochée d'avance. Applique la décision du 23/12 (#22) — **à confirmer par Nicolas** | Une case d'accord cochée d'avance ne vaut pas un accord au sens du RGPD ; ici, l'écran annonce la participation et permet de la refuser | Ticket #22 |
+| 29/12/2026 | Formulaire, étape 3 : **un accord ou une participation retirés comptent tout de suite**, même si l'écran affiche une erreur sur une autre réponse (#22) — **à confirmer par Nicolas** | Un agent qui décoche son accord puis ferme la page ne doit pas rester enregistré comme d'accord | Relecture du ticket #22 |
 
 ## À trancher
 

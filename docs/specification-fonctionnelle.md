@@ -66,7 +66,7 @@ Règles :
 - « Voir mon bilan » termine le formulaire et mène à `/mon-bilan/`. Il faut que les trois étapes soient complètes : s'il manque une réponse à l'étape 1 ou 2, un message en haut de l'écran le dit ;
 - l'accord sur les données et le choix sur la mise en relation portent la date où ils ont été faits. Les confirmer plus tard ne change pas cette date ; changer d'avis la change ;
 - « Étape précédente » garde les réponses même s'il en manque, comme à l'étape 2. Si l'agent retire ainsi son accord ou une réponse obligatoire, le formulaire n'est plus terminé et le bilan se referme ;
-- **un retrait compte tout de suite** : décocher son accord ou refuser la mise en relation est enregistré avec les deux boutons, même si l'écran affiche une erreur ;
+- **un retrait compte tout de suite** : quand un accord ou une participation étaient déjà enregistrés, les retirer est enregistré avec les deux boutons, même si l'écran affiche une erreur ;
 - **la participation n'a d'effet que si le formulaire est terminé** : avant, l'agent n'a pas donné son accord sur ses données. La mise en relation devra le vérifier ;
 - retirer le vélo de sa semaine, à l'étape 1, retire aussi le volontariat pour accompagner à vélo ;
 - sans JavaScript, les places et le détour restent affichés ; le serveur applique les mêmes règles.
