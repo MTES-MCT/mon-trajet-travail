@@ -76,7 +76,7 @@ Pourquoi deux documents : le widget de tableaux de bord demande l'« accès comp
 
 Deux règles reprises du backlog de Baptiste :
 
-- **Le serveur accède à Grist par un compte de service, propriétaire des documents**, jamais par la clé personnelle d'un membre de l'équipe. S'il n'est pas propriétaire, les règles d'accès le bloquent comme un visiteur.
+- **Le serveur accède à Grist par un compte de service, propriétaire des documents**, jamais par la clé personnelle d'un membre de l'équipe. S'il n'est pas propriétaire, les règles d'accès le bloquent comme un visiteur. Précisé le 29/12 : en production, un compte limité à la lecture et à l'écriture des lignes, avec sa propre règle, si l'essai est concluant (`DECISIONS.md`).
 - **Un jeu de documents par version** : la version de test a ses propres documents Grist, remplis de données fictives. L'identifiant du document est un réglage du serveur, pas une valeur écrite dans le code.
 
 ### 3.2 Tables du document « données »

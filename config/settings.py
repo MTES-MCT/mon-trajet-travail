@@ -45,7 +45,7 @@ if not SECRET_KEY:
 # Mode développement : seulement si DJANGO_DEBUG vaut 1. Jamais en ligne.
 DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"
 
-# Les écrans qui n'ont pas encore de connexion ni de base (formulaire) ne fonctionnent
+# Les écrans qui n'ont pas encore de connexion (formulaire) ne fonctionnent
 # qu'en développement, avec un agent fictif. En ligne, ils répondent « page introuvable ».
 AGENT_FICTIF = "A001" if DEBUG else None
 
@@ -57,6 +57,9 @@ GRIST_V2_API_KEY = os.environ.get("GRIST_V2_API_KEY", "")
 for nom in ("GRIST_URL", "GRIST_DOC_ID", "GRIST_V2_API_KEY"):
     if not os.environ.get(nom) and not DEBUG:
         raise ImproperlyConfigured(f"La variable d'environnement {nom} n'est pas réglée.")
+
+# Sans clé Grist, en développement seulement, le formulaire garde les réponses en mémoire.
+REPONSES_EN_MEMOIRE = DEBUG and not GRIST_V2_API_KEY
 
 # Noms de domaine autorisés, séparés par des virgules (réglés chez l'hébergeur).
 # En mode développement, Django accepte déjà localhost et 127.0.0.1.

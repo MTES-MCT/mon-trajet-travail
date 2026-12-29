@@ -95,8 +95,17 @@ def ajouter_ligne(table, valeurs):
     return reponse["records"][0]["id"]
 
 
+def ajouter_ou_remplacer(table, lignes):
+    """Pour chaque couple (clé, valeurs) : modifie la ligne qui a cette clé, ou l'ajoute."""
+    corps = {"records": [{"require": cle, "fields": valeurs} for cle, valeurs in lignes]}
+    _appeler("PUT", f"/tables/{quote(table)}/records", corps)
+
+
 def lire_lignes(table, **filtres):
-    """Les lignes dont chaque colonne citée a la valeur donnée ; sans filtre, toutes."""
+    """Les lignes dont chaque colonne citée a la valeur donnée ; sans filtre, toutes.
+
+    Les filtres figurent dans l'adresse web appelée : jamais de donnée personnelle ici.
+    """
     chemin = f"/tables/{quote(table)}/records"
     if filtres:
         valeurs = json.dumps({colonne: [valeur] for colonne, valeur in filtres.items()})
