@@ -185,7 +185,8 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
    - le texte tapé par l'agent figure dans l'adresse web que notre serveur appelle à l'IGN, dans une connexion chiffrée : est-ce acceptable (#19) ?
 
    **À relire par le CTO** : PR en zone sensible fusionnées sans son avis (décision du 29/12). Ajouter une ligne par PR :
-   - adresse de départ et lieu de travail (#19).
+   - réponses du formulaire dans Grist (#71, PR n° 78), avec la question 35 ;
+   - adresse de départ et lieu de travail (#19, PR n° 81).
 
    Non reportées : la session par cookie (#15), la mise en relation (question 9) et la mesure en un ou deux clics (question 31), à poser avec la PR concernée ; les services d'itinéraires (question 28), à poser avant de développer.
 34. **Proposer davantage d'un mode déjà pratiqué ?** (#34) Le ticket dit que le mode déjà pratiqué n'est pas proposé. Un agent qui vient quatre jours en voiture et un jour à vélo ne verrait donc pas le vélo, alors qu'il pourrait y passer plus de jours. Proposition : le proposer tant qu'il reste des jours en voiture seule. L'exemple fictif de « Mes alternatives » suit cette proposition. Nicolas retient cette proposition le 29/12 ; **reste à confirmer par Baptiste**, puis à corriger dans #34 avant son développement.
