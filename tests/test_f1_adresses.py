@@ -368,11 +368,15 @@ def test_f1_07_aucune_erreur_d_accessibilite(ecran, etat):
 # Critère 1, dans Grist (faux Grist de conftest.py).
 
 
-def test_f1_08_les_adresses_sont_gardees_dans_grist(grist, settings, client, faux_service):  # noqa: F811
+@pytest.fixture
+def base_prete(grist, settings, faux_service):  # noqa: F811
     settings.REPONSES_EN_MEMOIRE = False
     mettre_a_jour(TABLES)
     base.ajouter_ligne("Agents", {"Identifiant_ProConnect": AGENT})
+    return grist
 
+
+def test_f1_08_les_adresses_sont_gardees_dans_grist(base_prete, client):
     # Une ligne sans adresse, où Grist met 0 dans les coordonnées : aucune adresse n'est donnée.
     reponses.enregistrer(AGENT, {"carburant": "GPL"})
     assert reponses.lire(AGENT)["adresse_depart"] is None
@@ -390,4 +394,16 @@ def test_f1_08_les_adresses_sont_gardees_dans_grist(grist, settings, client, fau
     # Une adresse changée remplace l'ancienne, coordonnées comprises.
     client.post("/mon-trajet/", ENVOI | {"adresse_depart": RUE["adresse"]})
     assert reponses.lire(AGENT)["adresse_depart"] == RUE
-    assert len(grist.lignes["Reponses"]) == 1
+    assert len(base_prete.lignes["Reponses"]) == 1
+
+
+@pytest.mark.parametrize("abimee", [None, 0, "illisible"])
+def test_f1_08_une_adresse_aux_coordonnees_abimees_est_redemandee(base_prete, client, abimee):
+    client.post("/mon-trajet/", ENVOI)
+    ligne = base_prete.lignes["Reponses"][0]["fields"]
+    ligne |= {"Latitude_depart": abimee, "Latitude_travail": abimee}
+    assert reponses.lire(AGENT)["adresse_depart"] is None
+    # Valider de nouveau remet les bonnes coordonnées.
+    assert client.post("/mon-trajet/", ENVOI).status_code == 302
+    assert reponses.lire(AGENT)["adresse_depart"] == DOMICILE
+    assert reponses.lire(AGENT)["lieu_travail"] == SITE

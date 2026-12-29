@@ -139,15 +139,25 @@ def _depuis_grist(ligne):
         choisis = (ligne[jours] or [])[1:]
         reponses[nom] = (choisis or None) if ligne[case] else []
     for nom, colonnes in ADRESSES.items():
-        # Sans adresse, Grist met 0 dans les coordonnées : seul le texte dit s'il y a une réponse.
-        valeurs = [ligne[colonne] for colonne in colonnes]
-        reponses[nom] = dict(zip(PARTIES_ADRESSE, valeurs, strict=True)) if valeurs[0] else None
+        reponses[nom] = _adresse(*[ligne[colonne] for colonne in colonnes])
     for nom, colonne in DATES.items():
         secondes = ligne[colonne]
         reponses[nom] = (
             datetime.fromtimestamp(secondes, UTC).date().isoformat() if secondes else None
         )
     return reponses | {nom: bool(ligne[colonne]) for nom, colonne in CASES.items()}
+
+
+def _adresse(texte, latitude, longitude):
+    """None s'il manque une partie, par exemple effacée à la main dans Grist : on la redemande.
+
+    Une coordonnée jamais remplie vaut 0 dans Grist. Seule la latitude le montre : la longitude
+    0 (méridien de Greenwich) traverse la France.
+    """
+    nombres = all(isinstance(valeur, int | float) for valeur in (latitude, longitude))
+    if not (texte and nombres and latitude):
+        return None
+    return dict(zip(PARTIES_ADRESSE, (texte, latitude, longitude), strict=True))
 
 
 def _secondes(jour):
