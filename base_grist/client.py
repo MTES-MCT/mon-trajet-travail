@@ -102,7 +102,10 @@ def ajouter_ou_remplacer(table, lignes):
 
 
 def lire_lignes(table, **filtres):
-    """Les lignes dont chaque colonne citée a la valeur donnée ; sans filtre, toutes."""
+    """Les lignes dont chaque colonne citée a la valeur donnée ; sans filtre, toutes.
+
+    Les filtres figurent dans l'adresse web appelée : jamais de donnée personnelle ici.
+    """
     chemin = f"/tables/{quote(table)}/records"
     if filtres:
         valeurs = json.dumps({colonne: [valeur] for colonne, valeur in filtres.items()})

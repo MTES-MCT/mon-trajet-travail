@@ -92,6 +92,8 @@ def _enregistrer_reponses(numero, reponses):
 
 def _numero(agent):
     """Le numéro de ligne de l'agent dans la table `Agents`."""
+    # Agent fictif seulement : ce filtre figure dans l'adresse web appelée. À revoir avant
+    # la connexion ProConnect (docs/DECISIONS.md, question 34).
     lignes = client.lire_lignes("Agents", Identifiant_ProConnect=agent)
     if len(lignes) != 1:
         raise client.ErreurGrist(

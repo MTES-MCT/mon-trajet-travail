@@ -120,6 +120,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 29/12/2026 | Textes du bilan **sans jour en voiture seule** : « … h de trajet par mois » au lieu de « assis au volant », et aucune mention de la pompe. Avec voiture et autres modes : « … h de trajet par mois, dont … h au volant », et les autres trajets sur une ligne à part. Voiture électrique : « Dont … € en plus de la recharge » au lieu de « invisibles à la pompe » (#30) — validé par Nicolas, **à confirmer par Baptiste** | La maquette ne prévoit que des automobilistes ; « assis » est retiré pour rester neutre | Nicolas, recette du ticket #30 |
 | 29/12/2026 | Titre de l'écran du bilan : **« Bilan de mes trajets domicile-travail actuels »** (#30), au lieu de « Bilan de mes trajets actuels » dans la maquette V16 | Demande de Nicolas pendant la recette | Nicolas |
 | 29/12/2026 | **Les réponses du formulaire sont enregistrées dans Grist** (#71). Sur un poste de développement sans clé Grist, elles restent en mémoire | Suite de la décision du même jour : travailler sur les écrans sans clé. En ligne, l'application ne démarre pas sans clé | Baptiste, ticket #71 (proposé par Claude) |
+| 29/12/2026 | **Compte de service de Grist : propriétaire du document en développement ; en production, un compte limité à la lecture et à l'écriture des lignes**, si Grist le permet (à essayer sur `MTT_test`). Précise la vision, partie 3.1. Changer la structure de la vraie base demandera un accès propriétaire à part | L'application n'a besoin que des lignes. Si sa clé fuit, on ne doit pouvoir ni ouvrir la base au public, ni la supprimer | CTO, rapporté par Baptiste, PR n° 72 |
 
 ## À trancher
 
@@ -176,5 +177,6 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
    - figer aussi les empreintes des bibliothèques Python (`--require-hashes`) ?
    - durcir les réglages GitHub Actions du dépôt : jeton en lecture seule par défaut, plus d'approbation de PR par Actions, empreintes des actions obligatoires ?
    - accepter que les administrateurs puissent contourner l'approbation obligatoire d'une PR (question 18) ?
+34. **Retrouver un agent dans Grist sans mettre son identifiant dans l'adresse web appelée** (#71), à trancher avec la connexion ProConnect (#15), avant le premier agent réel. Aujourd'hui, le serveur filtre la table `Agents` sur l'identifiant, qui figure donc dans l'adresse ; seul l'agent fictif est concerné. La recherche SQL de Grist, qui l'éviterait, est refusée par le pare-feu de l'incubateur. Proposition : chercher par une empreinte de l'identifiant, calculée avec un secret du serveur, une seule fois par connexion. À soumettre au CTO.
 
    Non reportées : la session par cookie (#15), la mise en relation (question 9) et la mesure en un ou deux clics (question 31), à poser avec la PR concernée ; les services d'itinéraires (question 28), à poser avant de développer.
