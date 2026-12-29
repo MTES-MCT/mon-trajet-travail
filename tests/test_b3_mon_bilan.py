@@ -40,6 +40,8 @@ def ouvrir(page, live_server, adresse="/mon-bilan/"):
 
 def test_b3_01_un_agent_en_voiture_lit_son_bilan(live_server, page):
     texte = ouvrir(page, live_server)
+    # À retirer avec le bandeau, quand le calcul (B2) remplacera l'exemple.
+    assert "ces chiffres sont un exemple fictif" in texte
     assert "1 440 € par an dépensés" in texte
     assert "120 € par mois" in texte
     assert "Ma voiture : 118 € par mois" in texte
@@ -62,8 +64,6 @@ def test_b3_01_un_agent_toujours_en_voiture_ne_lit_qu_une_duree(live_server, pag
 
 def test_b3_01_sans_voiture_l_ecran_ne_parle_ni_de_pompe_ni_de_volant(live_server, page):
     reponses.enregistrer(AGENT, {"semaine": SANS_VOITURE})
-    page.goto(live_server.url + "/mon-bilan/")
-    page.get_by_role("button", name="Détail du calcul").click()
     texte = ouvrir(page, live_server)
     assert "516 € par an dépensés" in texte
     assert "43 € par mois" in texte

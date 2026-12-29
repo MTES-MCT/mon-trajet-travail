@@ -2,7 +2,7 @@
 
 PROVISOIRE : le calcul arrive avec le ticket B2. En attendant, cette fonction rend un exemple
 fictif, avec ou sans voiture selon la semaine de l'agent. Pour brancher les vrais bilans,
-elle seule change ; l'écran ne sait pas d'où viennent les chiffres.
+changer cette fonction et retirer le bandeau « Démonstration » de `mon_bilan.html`.
 """
 
 import json
