@@ -93,7 +93,7 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 
 - **Curseur « Jours autrement par semaine »** : de 1 au nombre de jours en voiture seule, réglable au clavier. Les montants changent sans recharger la page, et le changement est annoncé aux lecteurs d'écran. Avec un seul jour en voiture, il n'y a pas de curseur. Sans JavaScript, les gains de chaque nombre de jours restent affichés.
 - **Une carte par mode réaliste**, dans un ordre fixe : covoiturage, vélo, vélo électrique, marche, transports en commun, vélo + transports en commun. Aucun mode n'est recommandé.
-- **Sur chaque carte** : l'économie par an, la part du forfait mobilités durables, puis les euros par mois, les minutes par trajet, le CO₂ par mois et l'activité physique par semaine.
+- **Sur chaque carte** : l'économie par an, la part du forfait mobilités durables, puis les euros par mois (sans le forfait, compté seulement dans l'année), les minutes par trajet, le CO₂ par mois et l'activité physique par semaine.
 - **Gain négatif** : « … € par an de dépenses en plus », sans le mot « économies ». Gain nul : « Même dépense qu'aujourd'hui ».
 - **Covoiturage** : le gain est donné, et l'écran annonce que les collègues compatibles arriveront bientôt (lot 5).
 - **« Comment c'est calculé ? »** se déplie : paliers du forfait, participation aux frais du conducteur, arrondis.
@@ -104,7 +104,7 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 | Aucun jour en voiture seule | Il n'a rien à changer |
 | Bilan en attente | Le même message que sur « Mon bilan », sans montant |
 
-**Pour l'instant, les gains sont un exemple fictif**, et l'écran le dit : les modes réalistes viendront avec A1, les gains avec A2.
+**Pour l'instant, les gains sont un exemple fictif**, et l'écran le dit : les modes réalistes viendront avec A1, les gains avec A2. L'exemple a sa propre semaine : quatre jours en voiture et un à vélo. Le curseur va donc toujours jusqu'à 4, quel que soit le nombre de jours en voiture saisi. Ce jour à vélo donne déjà 100 € de forfait : à 3 ou 4 jours de plus, l'agent atteint 300 €, soit 200 € de plus qu'aujourd'hui.
 
 ### 5. Préparer mon premier trajet
 *À rédiger.*

@@ -18,7 +18,7 @@
     </ul>
   {% else %}
     {% if jours_max > 1 %}
-      <div class="fr-range-group fr-mb-4w">
+      <div class="fr-range-group fr-mb-4w" id="choix-jours" hidden>
         <label class="fr-label" for="jours" id="jours-label">
           Jours autrement par semaine
           <span class="fr-hint-text">Un jour suffit pour commencer.</span>
@@ -37,7 +37,7 @@
       <section class="alternative" data-alternative aria-labelledby="mode-{{ forloop.counter }}">
         <h2 class="fr-h5 fr-mb-1w" id="mode-{{ forloop.counter }}">{{ mode.nom }}</h2>
         {% for gain in mode.gains %}
-          <div data-jours="{{ gain.jours }}">
+          <div class="fr-mb-2w" data-jours="{{ gain.jours }}">
             <p class="fr-mb-0">{{ gain.jours }} jour{{ gain.jours|pluralize }} par semaine</p>
             <p class="fr-h6 fr-mb-1w" data-gain>{{ gain.titre }}</p>
             {% if gain.forfait %}<p class="fr-mb-1w">Forfait mobilités durables compris : {{ gain.forfait|intcomma }}&nbsp;€ par an en plus, versés par l'employeur.</p>{% endif %}
@@ -49,7 +49,7 @@
             </ul>
           </div>
         {% endfor %}
-        {% if mode.nom == "Covoiturage" %}<p class="fr-mt-2w fr-mb-0">Les collègues compatibles arriveront bientôt sur cet écran.</p>{% endif %}
+        {% if mode.nom == "Covoiturage" %}<p class="fr-mb-0">Les collègues compatibles arriveront bientôt sur cet écran.</p>{% endif %}
       </section>
     {% endfor %}
 
@@ -62,6 +62,7 @@
           <li>Forfait mobilités durables : 100&nbsp;€ par an dès 30 jours, 200&nbsp;€ dès 60 jours, 300&nbsp;€ dès 100 jours. Seul le supplément par rapport à aujourd'hui est compté.</li>
           <li>Le vélo et le covoiturage comptent pour ce forfait. Les transports en commun ne comptent pas.</li>
           <li>En covoiturage, votre participation aux frais du collègue qui conduit est déjà déduite.</li>
+          <li>Les montants par mois ne comprennent pas le forfait : il est compté seulement dans le montant par an.</li>
           <li>Les économies par an sont arrondies à 10&nbsp;€.</li>
         </ul>
         <a class="fr-link" href="{% url 'methode' %}">Méthode et sources</a>

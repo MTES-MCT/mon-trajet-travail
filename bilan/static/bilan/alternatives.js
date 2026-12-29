@@ -3,6 +3,7 @@
 (function () {
   const curseur = document.getElementById("jours");
   if (!curseur) return;
+  document.getElementById("choix-jours").hidden = false; // inutile sans JavaScript
   const annonce = document.getElementById("annonce-gains");
   const cartes = Array.from(document.querySelectorAll("[data-alternative]"));
 

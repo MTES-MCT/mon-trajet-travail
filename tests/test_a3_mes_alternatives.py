@@ -109,6 +109,7 @@ def test_a3_02_sans_javascript_tous_les_gains_restent_lisibles(live_server, brow
     page = contexte.new_page()
     page.goto(live_server.url + "/mes-alternatives/")
     expect(page.locator("[data-jours]:visible")).to_have_count(12)
+    expect(page.get_by_role("slider")).to_have_count(0)
     contexte.close()
 
 
@@ -189,5 +190,6 @@ def test_a3_07_les_gains_fictifs_sont_coherents():
         assert jours == list(range(1, exemple["jours_max"] + 1))
         for gain in mode["gains"]:
             assert gain["gain_an"] == round(gain["gain_mois"] * 12, -1) + gain["forfait_an"]
-            if mode["mode"] == "Transports en commun":
-                assert gain["forfait_an"] == 0
+        # L'agent de l'exemple vient déjà un jour à vélo (100 €) : seul le supplément compte.
+        attendu = [0] * 4 if mode["mode"] == "Transports en commun" else [100, 200, 200, 200]
+        assert [gain["forfait_an"] for gain in mode["gains"]] == attendu
