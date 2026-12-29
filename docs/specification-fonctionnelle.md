@@ -131,3 +131,17 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 
 ### 12. Carte du site
 *À rédiger.*
+
+## Base de données (Grist V2)
+
+Un document Grist fermé au public, lu et modifié seulement par le serveur et l'équipe. Ses tables sont décrites dans `base_grist/structure.py` et créées par une commande (ticket S6, [ADR 0003](adr/0003-decrire-la-structure-du-grist-dans-le-depot.md)). Aucun écran ne l'utilise encore.
+
+| Table | Une ligne = | Remplie par | Colonnes |
+|---|---|---|---|
+| `Administrations` | une administration | Équipe | nom, sigle, structure parente (par exemple le SGCD qui en rassemble plusieurs) |
+| `Sites` | un site de travail | Équipe | nom, administrations présentes |
+| `Agents` | un agent inscrit | Serveur | identifiant ProConnect, prénom, e-mail, administration, site, dates de consentement et de création |
+| `Referents` | un référent mobilité | Serveur | prénom, nom, e-mail, sites suivis |
+| `Parametres` | une valeur de calcul | Équipe | nom, valeur, unité, source, date |
+
+Les autres tables et colonnes arrivent avec le ticket qui en a besoin.

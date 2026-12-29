@@ -49,6 +49,15 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "") == "1"
 # qu'en développement, avec un agent fictif. En ligne, ils répondent « page introuvable ».
 AGENT_FICTIF = "A001" if DEBUG else None
 
+# Base Grist V2. En ligne, l'application refuse de démarrer si un réglage manque. En
+# développement, elle démarre : seul un accès à Grist est alors refusé (base_grist/client.py).
+GRIST_URL = os.environ.get("GRIST_URL", "")
+GRIST_DOC_ID = os.environ.get("GRIST_DOC_ID", "")
+GRIST_V2_API_KEY = os.environ.get("GRIST_V2_API_KEY", "")
+for nom in ("GRIST_URL", "GRIST_DOC_ID", "GRIST_V2_API_KEY"):
+    if not os.environ.get(nom) and not DEBUG:
+        raise ImproperlyConfigured(f"La variable d'environnement {nom} n'est pas réglée.")
+
 # Noms de domaine autorisés, séparés par des virgules (réglés chez l'hébergeur).
 # En mode développement, Django accepte déjà localhost et 127.0.0.1.
 ALLOWED_HOSTS = [
@@ -66,6 +75,7 @@ INSTALLED_APPS = [
     "formulaire",
     "bilan",
     "donnees_fictives",
+    "base_grist",
 ]
 
 MIDDLEWARE = [
