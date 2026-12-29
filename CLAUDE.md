@@ -219,6 +219,7 @@ Le projet fonctionne sur macOS et sur Windows : les chemins commencent par `.ven
 - Lancer l'application : `.venv/bin/python manage.py runserver`, puis http://127.0.0.1:8000
 - Refaire les agents fictifs (`donnees_fictives/agents.json`, jamais modifié à la main) : `.venv/bin/python manage.py fabriquer_agents_fictifs`
 - Mettre à jour les tables du Grist V2 (document désigné par `.env`) : `.venv/bin/python manage.py mettre_a_jour_grist`
+- Vérifier que le Grist V2 est fermé aux visiteurs sans clé (document désigné par `.env`) : `.venv/bin/python manage.py verifier_acces_grist`. L'option `--document-de-test` essaie aussi d'y ajouter des lignes : jamais sur `MTT_V2`
 - **Lancer les tests** (le relecteur les lance aussi) : `.venv/bin/pytest`
 - Lancer seulement les tests d'accessibilité : `.venv/bin/pytest -m accessibilite`
 - Chercher les erreurs dans le code : `.venv/bin/ruff check .`
@@ -235,14 +236,14 @@ Une bibliothèque ajoutée est une zone sensible : elle va dans `requirements.tx
 
 ## Contrôles automatiques
 
-La CI (GitHub Actions, ADR 0002) lance les cinq premiers contrôles sur chaque Pull Request ; leur résultat s'affiche en bas de la PR. Ne pas fusionner tant qu'ils ne sont pas tous verts : GitHub ne le bloque pas encore (`docs/DECISIONS.md`, question 18). Les deux derniers arrivent avec leurs tickets.
+La CI (GitHub Actions, ADR 0002) lance les six premiers contrôles sur chaque Pull Request ; leur résultat s'affiche en bas de la PR. Ne pas fusionner tant qu'ils ne sont pas tous verts : GitHub ne le bloque pas encore (`docs/DECISIONS.md`, question 18). Le dernier arrive avec ses tickets.
 
 - **Tests fonctionnels** : ils rejouent les parcours dans un navigateur. Chaque critère d'acceptation d'un ticket y a son test.
 - **Accessibilité** : contrôle automatique de chaque écran. Tout nouvel écran a son test, marqué `@pytest.mark.accessibilite`.
 - **Secrets** : détection dans le code et dans l'historique git.
 - **Dépendances** : alertes de vulnérabilité.
 - **Analyse statique** du code.
-- **Règles d'accès du Grist** : un script vérifie, sans identification, qu'aucune table de données personnelles n'est lisible et qu'aucune table n'est sans règle.
+- **Accès au Grist** (`.github/workflows/acces_grist.yml`) : sans clé, comme un inconnu, il vérifie que `MTT_test` et `MTT_V2` refusent tout. Aussi chaque jour. Il ne voit pas la règle par défaut : la vérifier à la main (`docs/FAQ_PROBLEMES.md`). **Ne jamais donner de clé Grist à GitHub.**
 - **Confidentialité** : un test par règle de la partie « Ce que voient les autres » (seuil de 5, zone de 500 m, aucune donnée dans les adresses web).
 
 Règles associées :

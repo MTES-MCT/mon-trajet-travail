@@ -129,4 +129,6 @@ Un document Grist fermé au public, lu et modifié seulement par le serveur et l
 | `Referents` | un référent mobilité | Serveur | prénom, nom, e-mail, sites suivis |
 | `Parametres` | une valeur de calcul | Équipe | nom, valeur, unité, source, date |
 
+Un contrôle automatique vérifie chaque jour, et à chaque Pull Request, qu'un visiteur sans clé n'obtient rien des documents `MTT_test` et `MTT_V2` (ticket S7).
+
 Les autres tables et colonnes arrivent avec le ticket qui en a besoin.

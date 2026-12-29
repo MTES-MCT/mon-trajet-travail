@@ -68,3 +68,23 @@ Ne pas utiliser `--no-verify`.
 **Solution.** « Étape précédente » est un bouton du formulaire, qui enregistre les réponses avant de revenir. Une réponse vide ou non valable remplace l'ancienne. Faire de même sur tout nouvel écran du formulaire.
 
 **Comment vérifier.** `.venv/bin/pytest tests/test_f3_horaires_contraintes.py -k f3_10` (Windows : `.venv\Scripts\pytest tests\test_f3_horaires_contraintes.py -k f3_10`) passe.
+
+## Le contrôle « Grist fermé au public » est rouge
+
+**Ce qu'on voit.** Une croix rouge en bas d'une PR, ou un e-mail de GitHub après le contrôle quotidien. Dans le détail, une ligne dit « OUVERT » ou « NON VÉRIFIÉ ».
+
+**« OUVERT » : urgent, un inconnu peut lire ou modifier la base.**
+
+1. Dans Grist, ouvrir le document nommé par l'étape en échec (`MTT_test` ou `MTT_V2`), puis le partage : remettre l'accès public sur « Désactivé ».
+2. Dans « Règles d'accès », vérifier la règle `user.Access != OWNER`, « Tout refuser » (`README.md`, étape 6).
+3. Relancer le contrôle : onglet « Actions », « Accès au Grist », « Run workflow ».
+4. Si c'est `MTT_test`, y supprimer les lignes vides : si le document acceptait les ajouts, chaque contrôle en a laissé une par table.
+5. Si c'est `MTT_V2` et qu'il contient de vrais agents : prévenir aussitôt l'autre membre, le CTO et le délégué à la protection des données.
+
+Le dépôt est public, donc la croix rouge aussi : fermer le document avant d'en parler dans une PR ou un ticket.
+
+**« NON VÉRIFIÉ » : le contrôle n'a pas pu conclure.** Grist ne répond pas, le pare-feu bloque GitHub, ou l'identifiant du document est faux (code 404). Relancer une heure plus tard. Si cela dure, vérifier les trois valeurs dans GitHub (« Settings », « Secrets and variables », « Actions »). « Réglage manquant » : une valeur est vide, ce qui est normal pour une PR venue d'une copie du dépôt ou de Dependabot.
+
+**Ce que ce contrôle ne voit pas.** Si la règle par défaut est retirée alors que le partage public reste désactivé, il reste vert, mais les membres de l'espace Diag'Mob peuvent lire la base. À vérifier à la main avant le premier agent réel, puis après tout changement des règles.
+
+**Qui est prévenu.** GitHub envoie l'e-mail du contrôle quotidien à une seule personne : la dernière à avoir modifié l'horaire dans le fichier, donc Baptiste. Une règle de sa messagerie transfère l'alerte à Nicolas. Si le transfert ne marche pas, Nicolas regarde l'onglet « Actions » en son absence. Si quelqu'un d'autre modifie l'horaire, c'est à cette personne de régler le transfert. GitHub arrête aussi les tâches quotidiennes d'un dépôt public resté 60 jours sans activité.

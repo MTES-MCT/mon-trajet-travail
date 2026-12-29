@@ -1,0 +1,41 @@
+# Contrôle permanent : un visiteur sans clé n'obtient rien du Grist V2 (ticket n° 10).
+# Chaque jour, car une règle peut changer dans Grist sans passer par le dépôt.
+name: Accès au Grist
+
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * *" # 5 h 23 en temps universel
+  workflow_dispatch: # bouton « Run workflow », pour le lancer à la main
+
+permissions:
+  contents: read
+
+jobs:
+  acces:
+    name: Grist fermé au public
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Une adresse et deux identifiants, jamais de clé : le contrôle se comporte en inconnu.
+    env:
+      GRIST_URL: ${{ secrets.GRIST_URL }}
+      DJANGO_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      # Django exige une clé pour démarrer : tirée au hasard, elle ne sert qu'à ce lancement.
+      - run: python -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" >> "$GITHUB_ENV"
+      - name: Document de test (lecture et ajout)
+        env:
+          GRIST_DOC_ID: ${{ secrets.GRIST_DOC_ID_TEST }}
+        run: python manage.py verifier_acces_grist --document-de-test
+      - name: Vrai document (lecture seulement)
+        if: "!cancelled()" # même si le document de test a échoué
+        env:
+          GRIST_DOC_ID: ${{ secrets.GRIST_DOC_ID_REEL }}
+        run: python manage.py verifier_acces_grist
