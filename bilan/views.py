@@ -1,9 +1,10 @@
 from functools import wraps
 
+from django.contrib.humanize.templatetags.humanize import intcomma
 from django.shortcuts import redirect, render
 
 from accueil.views import LIENS_EVITEMENT
-from bilan import bilans
+from bilan import alternatives, bilans
 from formulaire import reponses
 from formulaire.choix import MODES
 from formulaire.views import ecran_de_demonstration
@@ -47,7 +48,11 @@ def mon_bilan(request, agent):
         "bilan": bilan,
     }
     if bilan["etat"] == bilans.EN_ATTENTE:
-        return render(request, "bilan/en_attente.html", contexte)
+        return render(
+            request,
+            "bilan/en_attente.html",
+            contexte | {"titre": "Bilan de mes trajets domicile-travail actuels"},
+        )
     contexte["rythme"] = rythme(bilan)
     voiture = bilan["voiture"]
     if voiture:
@@ -56,14 +61,63 @@ def mon_bilan(request, agent):
     return render(request, "bilan/mon_bilan.html", contexte)
 
 
+def ecart(valeur, unite, periode):
+    """« 7 min de plus par trajet » : en toutes lettres, car le signe « − » est souvent mal lu."""
+    if not valeur:
+        return None
+    sens = "de plus" if valeur > 0 else "de moins"
+    return f"{intcomma(abs(valeur))}\N{NO-BREAK SPACE}{unite} {sens} {periode}"
+
+
+def duree(minutes):
+    """70 → « 1 h 10 », 60 → « 1 h », 20 → « 20 min »."""
+    heures, reste = divmod(minutes, 60)
+    if not heures:
+        return f"{reste} min"
+    return f"{heures} h {reste:02}" if reste else f"{heures} h"
+
+
+def textes_du_gain(gain):
+    """Les textes d'une carte pour un nombre de jours. Un surcoût n'est jamais une « économie »."""
+    montant = f"{intcomma(abs(gain['gain_an']))}\N{NO-BREAK SPACE}€ par an"
+    if gain["gain_an"] > 0:
+        titre = f"{montant} d'économies pour vous"
+    elif gain["gain_an"] < 0:
+        titre = f"{montant} de dépenses en plus"
+    else:
+        titre = "Même dépense qu'aujourd'hui"
+    activite = gain["activite_en_plus"]
+    return {
+        "jours": gain["jours"],
+        "titre": titre,
+        "forfait": gain["forfait_an"],
+        "euros": ecart(-gain["gain_mois"], "€", "par mois") or "Même dépense par mois",
+        "minutes": ecart(gain["minutes_en_plus"], "min", "par trajet") or "Même durée de trajet",
+        "co2": ecart(-gain["co2_en_moins"], "kg de CO₂", "par mois") or "Même CO₂ par mois",
+        "activite": f"{duree(activite)} d'activité physique de plus par semaine"
+        if activite > 0
+        else "Activité physique inchangée",
+    }
+
+
 @apres_le_formulaire
 def mes_alternatives(request, agent):
-    """Page d'attente : l'écran arrive avec le ticket A3."""
+    """Deuxième onglet de l'espace de l'agent (ticket A3)."""
+    bilan = bilans.lire(agent)
     contexte = {
         "skiplinks": LIENS_EVITEMENT,
         "titre_page": "Mes alternatives",
         "onglet": "mes_alternatives",
+        "bilan": bilan,
     }
+    if bilan["etat"] == bilans.EN_ATTENTE:
+        return render(request, "bilan/en_attente.html", contexte | {"titre": "Mes alternatives"})
+    trouvees = alternatives.lire(agent)
+    contexte["jours_max"] = trouvees["jours_max"]
+    contexte["modes"] = [
+        {"nom": mode["mode"], "gains": [textes_du_gain(gain) for gain in mode["gains"]]}
+        for mode in sorted(trouvees["modes"], key=lambda m: alternatives.ORDRE.index(m["mode"]))
+    ]
     return render(request, "bilan/mes_alternatives.html", contexte)
 
 

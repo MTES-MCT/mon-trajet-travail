@@ -72,7 +72,7 @@ Absents de cet écran : le lien vers la politique de confidentialité (ticket C3
 
 ### 4. Bilan et alternatives
 
-**« Mon bilan » (ticket B3).** Adresse : `/mon-bilan/`. C'est le premier onglet de l'espace de l'agent ; le second est « Mes alternatives » (`/mes-alternatives/`, page d'attente jusqu'au ticket A3). Sur mobile, les onglets sont dans le menu. L'espace ne s'ouvre que si le formulaire est terminé.
+**« Mon bilan » (ticket B3).** Adresse : `/mon-bilan/`. C'est le premier onglet de l'espace de l'agent ; le second est « Mes alternatives » (`/mes-alternatives/`). Sur mobile, les onglets sont dans le menu. L'espace ne s'ouvre que si le formulaire est terminé.
 
 L'agent y lit :
 
@@ -89,7 +89,22 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 
 **Provisoire.** Le calcul n'existe pas encore (ticket B2) : l'écran affiche un exemple fictif (`donnees_fictives/bilans.json`), avec ou sans voiture selon la semaine de l'agent, et le dit en haut de page. L'exemple a sa propre semaine : elle peut différer de celle saisie. La carte du trajet viendra avec le ticket B5. En ligne, ces pages sont introuvables.
 
-**« Mes alternatives »** : *à rédiger (ticket A3).*
+**« Mes alternatives » (ticket A3).** Adresse : `/mes-alternatives/`. L'écran rappelle la dépense par an, puis compare les solutions pour remplacer un ou plusieurs jours en voiture seule.
+
+- **Curseur « Jours autrement par semaine »** : de 1 au nombre de jours en voiture seule, réglable au clavier. Les montants changent sans recharger la page, et le changement est annoncé aux lecteurs d'écran. Avec un seul jour en voiture, il n'y a pas de curseur. Sans JavaScript, les gains de chaque nombre de jours restent affichés.
+- **Une carte par mode réaliste**, dans un ordre fixe : covoiturage, vélo, vélo électrique, marche, transports en commun, vélo + transports en commun. Aucun mode n'est recommandé.
+- **Sur chaque carte** : l'économie par an, la part du forfait mobilités durables, puis les euros par mois, les minutes par trajet, le CO₂ par mois et l'activité physique par semaine.
+- **Gain négatif** : « … € par an de dépenses en plus », sans le mot « économies ». Gain nul : « Même dépense qu'aujourd'hui ».
+- **Covoiturage** : le gain est donné, et l'écran annonce que les collègues compatibles arriveront bientôt (lot 5).
+- **« Comment c'est calculé ? »** se déplie : paliers du forfait, participation aux frais du conducteur, arrondis.
+
+| Cas | Ce que lit l'agent |
+|---|---|
+| Aucun mode réaliste | « Pas encore d'alternative adaptée à votre trajet » : cela tient à la distance, à la durée ou au relief, « pas à vous » ; puis ce qui peut changer (un collègue s'inscrit, ses réponses changent) |
+| Aucun jour en voiture seule | Il n'a rien à changer |
+| Bilan en attente | Le même message que sur « Mon bilan », sans montant |
+
+**Pour l'instant, les gains sont un exemple fictif**, et l'écran le dit : les modes réalistes viendront avec A1, les gains avec A2.
 
 ### 5. Préparer mon premier trajet
 *À rédiger.*
