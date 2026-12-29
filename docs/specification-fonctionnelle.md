@@ -68,7 +68,7 @@ Règles :
 
 Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé.
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
 
 ### 4. Bilan et alternatives
 
