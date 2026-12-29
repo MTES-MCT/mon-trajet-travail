@@ -60,6 +60,13 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | B3-05 | #30 | Deux agents | L'un tente d'ouvrir le bilan de l'autre par l'adresse | Il ne voit que le sien | En partie : à refaire avec la connexion (C1) |
 | B3-06 | #30 | L'espace de l'agent | Il passe d'un onglet à l'autre, sur ordinateur ou mobile ; ou son formulaire n'est pas terminé | L'onglet ouvert est signalé ; sans formulaire terminé, il revient à l'étape 1 | Oui |
 | B3-07 | #30 | Les bilans fictifs | On additionne leurs montants | Les parts font le total, et l'année fait douze mois | Oui |
+| A3-01 | #36 | Un agent qui a trois modes réalistes | Il ouvre « Mes alternatives » | Trois cartes dans l'ordre covoiturage, vélo, transports en commun, avec l'économie par an et les repères ; aucun mode recommandé | Oui, avec un exemple fictif ; à refaire avec A1 et A2 |
+| A3-02 | #36 | Le curseur sur 1 jour | L'agent le déplace au clavier | Les montants de chaque carte changent sans recharger la page, sont ceux enregistrés, et le changement est annoncé ; sans JavaScript, tout reste lisible | Oui ; la lecture par un lecteur d'écran se vérifie à la main ; « un seul jour en voiture, pas de curseur » ne s'obtient pas encore à la main |
+| A3-03 | #36 | Un agent sans mode réaliste, ou sans jour en voiture seule | Il ouvre l'écran | Un message l'explique sans le culpabiliser, et dit ce qui peut changer | Oui ; « sans mode réaliste » ne s'obtient pas encore à la main |
+| A3-04 | #36 | Un écran de 390 px ou de 1 280 px | L'écran s'affiche | Aucun défilement horizontal, aucune erreur d'accessibilité | Oui ; l'aspect se vérifie à la main |
+| A3-05 | #36 | Une alternative au gain négatif ou nul | Elle s'affiche | Le montant est donné tel quel, sans parler d'économies | Oui |
+| A3-06 | #36 | Un bilan « en attente » | L'agent ouvre « Mes alternatives » | Le message d'attente, sans montant | Oui |
+| A3-07 | #36 | Les gains fictifs | On les recalcule | L'année fait douze mois plus le forfait ; pas de forfait en transports en commun | Oui |
 | S6-01 | #9 | Un document Grist vide | On lance la commande de mise à jour, puis on la relance | Les cinq tables existent avec les bons types ; la seconde fois, rien n'est modifié | Oui, avec un faux Grist ; à vérifier aussi à la main sur le document de test |
 | S6-02 | #9 | Une table et une colonne ajoutées par l'équipe, et une colonne prévue qui manque | On relance la commande | La colonne manquante est ajoutée ; le reste est conservé | Oui, avec un faux Grist |
 | S6-03 | #9 | Une colonne d'un autre type que prévu, ou devenue une formule | On relance la commande | Elle s'arrête en nommant la colonne, sans rien modifier | Oui, avec un faux Grist |

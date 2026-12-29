@@ -52,6 +52,13 @@
   gap: 0.5rem;
 }
 
+/* Une carte par alternative. */
+.alternative {
+  border: 1px solid var(--border-default-grey);
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+}
+
 /* Contraste élevé de Windows : garder les parts visibles. */
 @media (forced-colors: active) {
   .cout-barre span,
