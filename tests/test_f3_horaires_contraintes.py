@@ -153,7 +153,7 @@ def test_f3_05_les_reponses_sont_retrouvees(ecran, coche):
         jours(ecran, moment).get_by_text(jour.capitalize()).click()
     cocher(ecran, coche)
     continuer(ecran)
-    ecran.get_by_role("link", name="Étape précédente").click()
+    ecran.get_by_role("button", name="Étape précédente").click()
 
     expect(ecran.get_by_label("J'arrive au travail à")).to_have_value("08:30")
     expect(ecran.get_by_label("Je repars du travail à")).to_have_value("17:00")
@@ -183,7 +183,7 @@ def test_f3_10_etape_precedente_garde_les_reponses_sans_continuer(ecran):
     # Cas signalé en recette : des horaires déjà enregistrés, puis des contraintes ajoutées.
     remplir_horaires(ecran)
     continuer(ecran)
-    ecran.get_by_role("link", name="Étape précédente").click()
+    ecran.get_by_role("button", name="Étape précédente").click()
     for moment, contrainte in [("matin", MATIN), ("soir", SOIR)]:
         cocher(ecran, contrainte)
         jours(ecran, moment).get_by_text("Mardi").click()
@@ -235,13 +235,6 @@ def test_f3_06_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
         continuer(ecran)
         expect(ecran.get_by_text("Choisissez au moins un jour").first).to_be_visible()
     resultats = Axe().run(ecran)
-    assert resultats.violations_count == 0, resultats.generate_report()
-
-
-@pytest.mark.accessibilite
-def test_f3_06_page_d_attente_sans_erreur_d_accessibilite(live_server, page):
-    page.goto(live_server.url + "/mes-collegues/")
-    resultats = Axe().run(page)
     assert resultats.violations_count == 0, resultats.generate_report()
 
 

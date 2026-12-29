@@ -22,8 +22,6 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 *À rédiger.*
 
 ### 3. Formulaire : votre trajet, vos horaires, avec les autres
-*Étape 3 à rédiger.*
-
 **Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
 - **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
@@ -54,7 +52,27 @@ Règles :
 
 Absents de cet écran : la contrainte de santé ou de handicap (ticket F3b, en attente de l'avis du délégué à la protection des données) et le rappel « Déjà calculé » de la maquette (ticket B3).
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. L'étape 3 (`/mes-collegues/`) est une page d'attente. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Étape 3, « Avec mes collègues » (ticket F4).** L'agent dit comment il peut covoiturer, choisit de participer ou non à la mise en relation et donne son accord sur ses données. Adresse de l'écran : `/mes-collegues/`.
+
+- **Pour covoiturer, je peux** : conduire, être passager, les deux. Obligatoire.
+- **Places disponibles** (1, 2, 3) et **détour accepté** (5, 10, 15 min) : demandés, et obligatoires, seulement si l'agent peut conduire.
+- **Je peux accompagner un collègue pour un premier trajet à vélo** : la case n'apparaît que si un jour de la semaine est à vélo.
+- **Ma mise en relation avec des collègues** : l'agent participe par défaut. L'écran dit ce que ses collègues verront (à la proposition : administration, jours, heure approximative, zone, jamais l'adresse ; à l'envoi d'une demande : prénom et adresse e-mail) et une case permet de refuser. Un agent qui refuse ne doit être proposé à personne, et son adresse e-mail ne doit jamais être transmise.
+- **Précisions complémentaires (facultatif)** : texte libre, 500 caractères au plus. L'aide demande de ne rien écrire sur sa santé ni sur une autre personne.
+- **J'accepte le traitement de mes données (RGPD)** : case non cochée par défaut, obligatoire pour voir son bilan.
+
+Règles :
+
+- « Voir mon bilan » termine le formulaire et mène à `/mon-bilan/`. Il faut que les trois étapes soient complètes : s'il manque une réponse à l'étape 1 ou 2, un message en haut de l'écran le dit ;
+- l'accord sur les données et le choix sur la mise en relation portent la date où ils ont été faits. Les confirmer plus tard ne change pas cette date ; changer d'avis la change ;
+- « Étape précédente » garde les réponses même s'il en manque, comme à l'étape 2. Si l'agent retire ainsi son accord ou une réponse obligatoire, le formulaire n'est plus terminé et le bilan se referme ;
+- **la participation n'a d'effet que si le formulaire est terminé** : avant, l'agent n'a pas donné son accord sur ses données. La mise en relation devra le vérifier ;
+- retirer le vélo de sa semaine, à l'étape 1, retire aussi le volontariat pour accompagner à vélo ;
+- sans JavaScript, les places et le détour restent affichés ; le serveur applique les mêmes règles.
+
+Absent de cet écran : le lien vers la politique de confidentialité (ticket C3). Il doit être en place avant le premier agent réel.
+
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) est une page d'attente, ouverte seulement quand le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
 
 ### 4. Bilan et alternatives
 *À rédiger.*

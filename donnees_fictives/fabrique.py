@@ -11,11 +11,15 @@ from formulaire.choix import (
     ABONNEMENT_PRIS_EN_CHARGE,
     CARBURANTS,
     COVOITURAGE,
+    DETOURS,
+    ETRE_PASSAGER,
     FORFAIT_MOBILITES_DURABLES,
     JOURS,
     MARCHE,
     MOTO,
     PAS_DE_DEPLACEMENT,
+    PLACES,
+    ROLES,
     TELETRAVAIL,
     TRANSPORTS,
     VELO,
@@ -119,9 +123,8 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
     elif MOTO in modes:
         carburant = "Essence"
     # À moto, on ne prend pas de passagers.
-    roles = ["Conduire", "Être passager", "Les deux"] if a_une_voiture else ["Être passager"]
-    role = hasard.choice(roles)
-    conduit = role != "Être passager"
+    role = hasard.choice(ROLES if a_une_voiture else [ETRE_PASSAGER])
+    conduit = role != ETRE_PASSAGER
     arrivee = hasard.randrange(7 * 60 + 30, 9 * 60 + 31, 15)
 
     def contrainte():
@@ -157,11 +160,11 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
         "covoiturage_aller_seulement": hasard.random() < 0.3,
         "deplacements_professionnels": a_une_voiture and hasard.random() < 0.15,
         "role_covoiturage": role,
-        "places": hasard.choice([1, 2, 3]) if conduit else None,
-        "detour_minutes": hasard.choice([5, 10, 15]) if conduit else None,
+        "places": hasard.choice(PLACES) if conduit else None,
+        "detour_minutes": hasard.choice(DETOURS) if conduit else None,
         "accompagnement_velo": VELO in modes and hasard.random() < 0.5,
-        "accord_etre_propose": hasard.random() < 0.85,
-        "accord_partage_email": hasard.random() < 0.8,
+        # Participation par défaut, avec refus possible : un agent sur quatre environ refuse.
+        "mise_en_relation": max(hasard.random(), hasard.random()) < 0.87,
     }
 
 
