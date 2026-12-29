@@ -24,6 +24,10 @@ class FormulaireEtape(DsfrBaseForm):
         """Les réponses enregistrées suffisent-elles pour valider cette étape ?"""
         return cls(cls.depuis_reponses(reponses), deja=reponses).is_valid()
 
+    def retraits(self):
+        """Les accords retirés, à enregistrer même si l'écran comporte des erreurs."""
+        return {}
+
 
 class FormulaireSemaine(FormulaireEtape):
     """Étape 1 : la semaine habituelle, le carburant et les aides perçues."""
@@ -218,6 +222,13 @@ def champ_si_conduite(label, valeurs, unite, message):
     )
 
 
+class ChampTexteLong(forms.CharField):
+    """Le navigateur compte un retour à la ligne pour un caractère, mais en envoie deux."""
+
+    def to_python(self, valeur):
+        return super().to_python(valeur).replace("\r\n", "\n")
+
+
 class FormulaireCollegues(FormulaireEtape):
     """Étape 3 : le covoiturage, l'accompagnement à vélo, la mise en relation et l'accord."""
 
@@ -241,7 +252,7 @@ class FormulaireCollegues(FormulaireEtape):
         help_text="Vous ne serez proposé à personne et vous ne pourrez pas proposer de trajet.",
         required=False,
     )
-    precisions = forms.CharField(
+    precisions = ChampTexteLong(
         label="Précisions complémentaires (facultatif)",
         help_text="N'écrivez rien sur votre santé, ni sur une autre personne. 500 caractères au plus.",
         widget=forms.Textarea(attrs={"rows": 3}),
@@ -305,3 +316,13 @@ class FormulaireCollegues(FormulaireEtape):
                 date = timezone.localdate().isoformat()
             reponses[f"{nom}_le"] = date
         return reponses
+
+    def retraits(self):
+        reponses = self.reponses()
+        retires = {}
+        for nom in ["mise_en_relation", "accord_donnees"]:
+            if self.deja.get(nom) and not reponses[nom]:
+                retires |= {nom: False, f"{nom}_le": reponses[f"{nom}_le"]}
+        if "accord_donnees" in retires:
+            retires["formulaire_termine"] = False
+        return retires

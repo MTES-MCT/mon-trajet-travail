@@ -37,6 +37,7 @@ def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=
             termine = valide and (vient_de_terminer or deja.get("formulaire_termine", False))
             reponses.enregistrer(agent, {"formulaire_termine": termine})
             return redirect(precedente if retour else suivante)
+        reponses.enregistrer(agent, formulaire.retraits())
         # Le clavier et le lecteur d'écran arrivent sur la première erreur.
         premier = formulaire.premier_champ_en_erreur()
         if premier:

@@ -164,6 +164,7 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
         "detour_minutes": hasard.choice(DETOURS) if conduit else None,
         "accompagnement_velo": VELO in modes and hasard.random() < 0.5,
         # Participation par défaut, avec refus possible : un agent sur quatre environ refuse.
+        # Deux tirages, comme avant le 29/12, pour ne pas changer les autres agents.
         "mise_en_relation": max(hasard.random(), hasard.random()) < 0.87,
     }
 
