@@ -83,7 +83,7 @@ Puis ouvrir http://127.0.0.1:8000 dans le navigateur (arrêt : Ctrl+C).
 - Mac : `.venv/bin/python manage.py runserver`
 - Windows : `.venv\Scripts\python manage.py runserver`
 
-Première étape du formulaire, avec un agent fictif : http://127.0.0.1:8000/mon-trajet/. Les réponses s'effacent à l'arrêt de l'application.
+Première étape du formulaire, avec un agent fictif : http://127.0.0.1:8000/mon-trajet/. N'écrire que des réponses inventées.
 
 ### 4. Lancer les tests
 
@@ -107,7 +107,7 @@ La commande redonne toujours les mêmes agents. Pour en obtenir d'autres sans to
 
 ### 6. Travailler sur la base Grist (seulement si besoin)
 
-Les écrans n'en ont pas encore besoin. **Sur son poste, toujours utiliser le document de test, `MTT_test`**, jamais le vrai.
+Sans clé Grist, les écrans fonctionnent quand même : les réponses du formulaire restent en mémoire et s'effacent à l'arrêt. Avec la clé, elles vont dans Grist. **Sur son poste, toujours utiliser le document de test, `MTT_test`**, jamais le vrai.
 
 1. Dans Grist, ouvrir le document de test, puis ses paramètres : on y lit son identifiant.
 2. Ajouter ces trois lignes au fichier `.env` et compléter après chaque `=`. La clé est un secret : ne la coller nulle part ailleurs.
@@ -125,6 +125,8 @@ GRIST_V2_API_KEY=
 - Mac : `.venv/bin/python manage.py mettre_a_jour_grist`
 - Windows : `.venv\Scripts\python manage.py mettre_a_jour_grist`
 
+4. Dans la table `Agents` du document de test, ajouter une ligne avec `A001` dans « Identifiant ProConnect », si elle n'y est pas : c'est l'agent fictif des écrans.
+
 **Règles d'accès, une fois par document, à la main.** Accès public désactivé dans le partage. Puis, dans « Règles d'accès », activer les permissions avancées et ajouter une règle par défaut avec le « + » du tableau « Toutes » : condition `user.Access != OWNER`, « Tout refuser ». Elle passe avant les lignes grisées, qui ne se suppriment pas. Le compte de service doit être propriétaire du document.
 
 ### Proxy du ministère (RIE)
@@ -134,6 +136,6 @@ Derrière le proxy, l'installation (étape 1) doit passer par lui pour télécha
 - Mac : `export HTTPS_PROXY=http://adresse-du-proxy:port`
 - Windows : `$env:HTTPS_PROXY = "http://adresse-du-proxy:port"`
 
-Ce réglage ne vaut que pour la fenêtre du terminal en cours. Les écrans n'appellent aucun service extérieur pour l'instant : le lancement et les tests n'ont pas besoin du proxy. La commande `mettre_a_jour_grist`, elle, appelle Grist et utilise ce réglage s'il est présent.
+Ce réglage ne vaut que pour la fenêtre du terminal en cours. Les tests et les écrans sans clé Grist n'appellent aucun service extérieur : ils n'ont pas besoin du proxy. La commande `mettre_a_jour_grist` et le formulaire avec une clé appellent Grist et utilisent ce réglage s'il est présent.
 
 En cas de souci (par exemple un démarrage très lent), voir `docs/FAQ_PROBLEMES.md`.

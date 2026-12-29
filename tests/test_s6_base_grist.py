@@ -1,6 +1,6 @@
 """Tests du ticket S6 (n° 9) : base Grist V2.
 
-Un faux Grist, en mémoire, tourne sur le poste : le vrai n'est jamais appelé.
+Un faux Grist, en mémoire, tourne sur le poste (conftest.py) : le vrai n'est jamais appelé.
 """
 
 import json
@@ -9,9 +9,8 @@ import re
 import secrets
 import socket
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import StringIO
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 import pytest
 from django.conf import settings as reglages_actifs
@@ -25,126 +24,19 @@ from tests.test_s2_squelette import lancer_commande_django
 REGLAGES = ("GRIST_URL", "GRIST_DOC_ID", "GRIST_V2_API_KEY")
 
 
-class FauxGrist:
-    """Imite les quelques adresses de l'API utilisées, et refuse ce que Grist refuserait."""
-
-    def __init__(self):
-        self.tables = {}
-        self.lignes = {}
-        self.ecritures = []
-        self.redirection = None
-
-    def colonnes(self, table):
-        return {c["id"]: c["fields"] for c in self.tables[table]}
-
-    def ajouter_colonnes(self, table, colonnes):
-        for colonne in colonnes:
-            assert colonne["id"] not in self.colonnes(table), "colonne en double"
-            type_ = colonne["fields"]["type"]
-            if type_.startswith(("Ref:", "RefList:")):
-                assert type_.split(":")[1] in self.tables, "lien vers une table absente"
-            self.tables[table].append(colonne)
-
-    def repondre(self, methode, chemin, filtre, corps):
-        if methode != "GET":
-            self.ecritures.append((methode, chemin))
-        if chemin == "":
-            return {"name": "Document de test"}
-        if chemin == "/tables" and methode == "GET":
-            return {"tables": [{"id": table} for table in self.tables]}
-        if chemin == "/tables":
-            for table in corps["tables"]:
-                assert table["id"] not in self.tables, "table en double"
-                self.tables[table["id"]] = []
-                self.ajouter_colonnes(table["id"], table["columns"])
-            return {}
-        _, _, table, quoi = chemin.split("/")
-        if quoi == "columns":
-            if methode == "GET":
-                return {"columns": self.tables[table]}
-            if methode == "POST":
-                self.ajouter_colonnes(table, corps["columns"])
-            else:
-                for colonne in corps["columns"]:
-                    self.colonnes(table)[colonne["id"]].update(colonne["fields"])
-            return {}
-        lignes = self.lignes.setdefault(table, [])
-        if methode == "POST":
-            nouvelles = []
-            for ligne in corps["records"]:
-                assert set(ligne["fields"]) <= set(self.colonnes(table)), "colonne inconnue"
-                nouvelles.append({"id": len(lignes) + 1, "fields": ligne["fields"]})
-                lignes.append(nouvelles[-1])
-            return {"records": [{"id": ligne["id"]} for ligne in nouvelles]}
-        return {
-            "records": [
-                ligne
-                for ligne in lignes
-                if all(ligne["fields"].get(nom) in admis for nom, admis in filtre.items())
-            ]
-        }
-
-
-@pytest.fixture
-def grist(settings):
-    faux = FauxGrist()
-
-    class Traitement(BaseHTTPRequestHandler):
-        def traiter(self):
-            longueur = int(self.headers.get("Content-Length") or 0)
-            corps = json.loads(self.rfile.read(longueur)) if longueur else None
-            adresse = urlsplit(self.path)
-            debut = f"/api/docs/{settings.GRIST_DOC_ID}"
-            contenu = {"error": "refus"}
-            if faux.redirection:
-                self.send_response(302)
-                self.send_header("Location", faux.redirection)
-                self.end_headers()
-                return
-            if self.headers.get("Authorization") != f"Bearer {faux.cle}":
-                code = 401
-            elif not adresse.path.startswith(debut):
-                code = 404
-            else:
-                filtre = json.loads(parse_qs(adresse.query).get("filter", ["{}"])[0])
-                try:
-                    chemin = adresse.path.removeprefix(debut)
-                    contenu = faux.repondre(self.command, chemin, filtre, corps)
-                    code = 200
-                except AssertionError as erreur:
-                    code, contenu = 400, {"error": str(erreur)}
-            reponse = json.dumps(contenu).encode()
-            self.send_response(code)
-            self.send_header("Content-Length", str(len(reponse)))
-            self.end_headers()
-            self.wfile.write(reponse)
-
-        do_GET = do_POST = do_PATCH = traiter
-
-        def log_message(self, *args):
-            pass
-
-    serveur = ThreadingHTTPServer(("127.0.0.1", 0), Traitement)
-    threading.Thread(target=serveur.serve_forever, daemon=True).start()
-    faux.cle = settings.GRIST_V2_API_KEY
-    settings.GRIST_URL = f"http://127.0.0.1:{serveur.server_port}"
-    yield faux
-    serveur.shutdown()
-    serveur.server_close()
-
-
 def lancer_la_commande():
     sortie = StringIO()
     call_command("mettre_a_jour_grist", oui=True, stdout=sortie)
     return sortie.getvalue()
 
 
-def test_s6_01_les_cinq_tables_sont_creees_puis_rien_ne_change(grist):
+def test_s6_01_les_tables_sont_creees_puis_rien_ne_change(grist):
     premiere = lancer_la_commande()
     assert "Document : Document de test" in premiere
-    assert set(grist.tables) == {"Administrations", "Sites", "Agents", "Referents", "Parametres"}
+    assert set(grist.tables) == set(TABLES)
     for table, colonnes in TABLES.items():
-        assert {nom: c["type"] for nom, c in grist.colonnes(table).items()} == colonnes
+        types = {nom: d if isinstance(d, str) else d[0] for nom, d in colonnes.items()}
+        assert {nom: c["type"] for nom, c in grist.colonnes(table).items()} == types
         assert not any(c["isFormula"] for c in grist.colonnes(table).values())
 
     grist.ecritures.clear()

@@ -1,0 +1,22 @@
+{% extends "formulaire/etape.html" %}
+
+{% block etape %}
+  <h1>Service momentanément indisponible</h1>
+  {% if request.method == "POST" %}
+    <div class="fr-alert fr-alert--error fr-mb-4w">
+      <h2 class="fr-alert__title">Vos réponses ne sont pas enregistrées</h2>
+      <p>Attendez quelques minutes sans fermer cette page, puis réessayez : vous n'aurez rien à ressaisir.</p>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for nom, valeur in envoi %}<input type="hidden" name="{{ nom }}" value="{{ valeur }}">{% endfor %}
+      <button type="submit" class="fr-btn">Réessayer</button>
+    </form>
+  {% else %}
+    <div class="fr-alert fr-alert--error fr-mb-4w">
+      <h2 class="fr-alert__title">Vos réponses ne peuvent pas être affichées</h2>
+      <p>Attendez quelques minutes, puis réessayez.</p>
+    </div>
+    <a class="fr-btn" href="{{ request.path }}">Réessayer</a>
+  {% endif %}
+{% endblock etape %}
