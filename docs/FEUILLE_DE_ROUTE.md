@@ -30,7 +30,7 @@ Règles de découpage : un ticket = au plus quelques jours et 5 critères d'acce
 | 2. Suivi | Journal « Mon suivi », attestation de forfait, indicateurs de l'équipe, envois groupés ; prix des carburants automatique, mise en relation sans partage d'adresse | U2, U3, U4, U6, B1b, M3b |
 | 3. Autour de moi et outils du référent | « Autour de moi », messages complets, signalement, export | R1, R2, RF4, RF5 |
 
-Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3.
+Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3. Ajoutés le 29/12 : F7 (n° 71) et M8 (n° 73), dans un second temps : il ne bloque pas la mise en relation.
 
 Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien RF1), carte du site, recommandation d'un mode, homologation de sécurité.
 
@@ -72,7 +72,8 @@ Ordre : C1, puis C2. C1b (production) et C3 (confidentialité) avant le premier 
 | F1 | Formulaire, étape 1 : mon adresse de départ et mon lieu de travail | [19](https://github.com/MTES-MCT/mon-trajet-travail/issues/19) | Prêt | oui |
 | F2 | Formulaire, étape 1 : ma semaine habituelle et mon carburant | [20](https://github.com/MTES-MCT/mon-trajet-travail/issues/20) | En cours : écran fait, Grist à brancher | non |
 | F3 | Formulaire, étape 2 : mes horaires et mes contraintes | [21](https://github.com/MTES-MCT/mon-trajet-travail/issues/21) | En cours : écran fait, Grist à brancher | non |
-| F4 | Formulaire, étape 3 : covoiturage, accompagnement vélo et accords | [22](https://github.com/MTES-MCT/mon-trajet-travail/issues/22) | Prêt | oui |
+| F4 | Formulaire, fin de l'étape 2 : accompagnement vélo, précisions et accord (covoiturage déplacé en M8 le 29/12) | [22](https://github.com/MTES-MCT/mon-trajet-travail/issues/22) | En cours : écran fait, Grist à brancher | oui |
+| F7 | Enregistrer les réponses du formulaire dans Grist (après S6) | [71](https://github.com/MTES-MCT/mon-trajet-travail/issues/71) | Prêt | oui |
 | F5a | Calculer le trajet en voiture et à vélo | [23](https://github.com/MTES-MCT/mon-trajet-travail/issues/23) | Prêt | oui |
 | F5b | Calculer le trajet en transports en commun, et vélo + transports | [24](https://github.com/MTES-MCT/mon-trajet-travail/issues/24) | Prêt | oui |
 | F6 | Modifier mes réponses plus tard | [25](https://github.com/MTES-MCT/mon-trajet-travail/issues/25) | Prêt | non |
@@ -117,8 +118,9 @@ Ordre : A1, puis A2, puis A3 et A4.
 | M6 | Sans collègue compatible : opérateurs et aides au covoiturage du territoire | [44](https://github.com/MTES-MCT/mon-trajet-travail/issues/44) | Prêt | oui |
 | M7 | Me prévenir quand un collègue compatible s'inscrit | [45](https://github.com/MTES-MCT/mon-trajet-travail/issues/45) | Prêt | oui |
 | M3b | Mise en relation sans partage d'adresse e-mail | [46](https://github.com/MTES-MCT/mon-trajet-travail/issues/46) | En attente | oui |
+| M8 | Demander à l'agent comment il peut covoiturer, dans « Mes alternatives » | [73](https://github.com/MTES-MCT/mon-trajet-travail/issues/73) | Second temps | oui |
 
-Ordre : M1a, M1b, puis M2, M3, M4 ; en parallèle M5, M6, M7. M3b au palier 2 (décision du 19/12 : le cas sans partage d'adresse vient dans un second temps).
+Ordre : M1a, M1b, puis M2, M3, M4 ; en parallèle M5, M6, M7. M3b au palier 2 (décision du 19/12 : le cas sans partage d'adresse vient dans un second temps). M8 après le démarrage de la mise en relation (décision du 29/12).
 
 ## Lot 6 — Mesure et suivi
 

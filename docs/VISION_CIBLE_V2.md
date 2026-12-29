@@ -49,7 +49,7 @@ La V1 est archivée et n'est pas reprise (décision du 16/12). « Iso V1 » sign
 
 | Service rendu par la V1 | En V2 | Au lancement ? |
 |---|---|---|
-| Formulaire et calcul des trajets (voiture, vélo, TC) | Formulaire en 3 étapes, calcul par le serveur | Oui |
+| Formulaire et calcul des trajets (voiture, vélo, TC) | Formulaire en 2 étapes (3 avant la décision du 29/12), calcul par le serveur | Oui |
 | Bilan : coût, temps, CO₂ | Écran « Mon bilan », formules corrigées, paramètres sourcés | Oui |
 | Une alternative proposée (profil) | Plusieurs alternatives classées, avec gain | Oui |
 | Carte individuelle du trajet | Carte sur l'écran du bilan et des alternatives | Oui |
@@ -162,7 +162,7 @@ Pile décidée : un serveur Python qui affiche les écrans DSFR, hébergé sur S
 |---|---|---|---|
 | Accueil (public) | Comprend le service, clique « Faire mon bilan » | Moyennes de tous les répondants du service. Pas de chiffres du site : l'agent arrive par un lien générique, on ne sait pas encore d'où il vient (Baptiste, 18/12) | Non |
 | Connexion | Se connecte par ProConnect ; est rattaché à son administration et à son site | Identité ProConnect | Non |
-| Formulaire, 3 étapes | Trajet et semaine type ; horaires et contraintes ; covoiturage et accords | Adresses (Base adresse nationale) | Non |
+| Formulaire, 2 étapes (décision du 29/12) | Trajet et semaine type ; horaires, contraintes et accord. Le covoiturage est demandé dans « Mes alternatives » | Adresses (Base adresse nationale) | Non |
 | Mon bilan | Voit coût, temps, CO₂ ; corrige son tracé | Bilan calculé | Son tracé seul |
 | Mes alternatives | Compare covoiturage, vélo, bus ; règle le curseur « jours autrement » | Gains recalculés, Top 3 | Collègues en zones, itinéraire vélo, ligne de bus |
 | Trajet d'essai | Propose un premier trajet daté à un collègue | État de la proposition | Rendez-vous |
