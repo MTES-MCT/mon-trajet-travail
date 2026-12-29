@@ -33,6 +33,13 @@ def test_s4_05_la_ci_lance_les_commandes_du_claude_md(commande):
     assert re.search(rf"`(\.venv/bin/)?{re.escape(commande)}`", consignes)
 
 
+# Seule exception à « aucun secret » : le contrôle du Grist (ticket n° 10, accord de Baptiste le
+# 29/12/2026). Une adresse et deux identifiants, jamais une clé.
+SECRETS_PERMIS = {
+    "acces_grist.yml": {"GRIST_URL", "GRIST_DOC_ID_TEST", "GRIST_DOC_ID_REEL"},
+}
+
+
 @pytest.mark.parametrize(
     "fichier", sorted((DOSSIER_PROJET / ".github/workflows").glob("*.y*ml")), ids=lambda f: f.name
 )
@@ -44,4 +51,10 @@ def test_s4_06_les_actions_sont_epinglees_et_sans_droit_d_ecriture(fichier):
     assert flux.count("permissions:") == 1
     assert "\npermissions:\n  contents: read\n\n" in flux
     assert "write" not in flux
-    assert "${{" not in flux, "ni secret, ni donnée de la PR dans une commande"
+    # Ce déclencheur donnerait les secrets à une PR venue d'une copie du dépôt.
+    assert "pull_request_target" not in flux
+    # Ni secret, ni donnée de la PR. Un secret permis se donne en réglage, jamais dans une commande.
+    for nom in SECRETS_PERMIS.get(fichier.name, ()):
+        flux = re.sub(rf"(?m)^( +[A-Z_]+: )\$\{{\{{ secrets\.{nom} \}}\}}$", r"\1permis", flux)
+    assert "${{" not in flux
+    assert not re.search(r"\bsecrets(\.[A-Z]|\[)", flux)

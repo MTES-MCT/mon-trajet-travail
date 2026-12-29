@@ -31,7 +31,7 @@ GitHub Actions, dans `.github/workflows/controles.yml`, à chaque Pull Request. 
 
 Protections :
 
-* droits en lecture seule, aucun secret ;
+* droits en lecture seule, aucun secret (exception du 29/12 : le contrôle du Grist, sans clé, voir `DECISIONS.md`) ;
 * seulement des actions publiées par GitHub (`actions/*`), épinglées par empreinte ;
 * gitleaks est téléchargé à version figée et son empreinte vérifiée. Son action officielle est écartée : elle demande une licence pour une organisation.
 

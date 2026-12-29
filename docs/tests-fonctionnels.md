@@ -75,13 +75,19 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | S6-14 | #9 | Grist qui coupe la connexion | Le serveur l'appelle | L'erreur dit que Grist ne répond pas | Oui |
 | S6-15 | #9 | Les tables créées, puis des titres de colonnes changés par l'équipe dans Grist | On relance la commande | Les colonnes gardent leur identifiant et le titre de l'équipe ; rien n'est créé en double | Oui, avec un faux Grist ; comportement du vrai Grist vérifié sur le document de test le 29/12 |
 | S6-16 | #9 | Une table ou une colonne écrite avec d'autres majuscules que prévu | On relance la commande | Elle s'arrête en la nommant, sans rien modifier | Oui, avec un faux Grist ; comportement du vrai Grist vérifié sur le document de test le 29/12 |
-| S6-12 | #9 | Le document créé et ses règles posées | Un visiteur non identifié demande une table, en lecture puis en écriture | C'est refusé | Non : à la main, puis en permanence avec le ticket n° 10 |
-| S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
+| S6-12 | #9 | Le document créé et ses règles posées | Un visiteur non identifié demande une table, en lecture puis en écriture | C'est refusé | Oui, en permanence : S7-01 et S7-03 |
+| S7-01 | #10 | Un document fermé | Le contrôle essaie de tout lire, sans clé | Chaque table refuse, le contrôle est vert | Oui, avec un faux Grist, puis chaque jour sur les vrais documents |
+| S7-02 | #10 | Une table lisible sans clé, prévue ou ajoutée par l'équipe | Le contrôle tourne | Il est rouge et nomme la table | Oui, avec un faux Grist ; à vérifier une fois à la main : `MTT_test` seul ouvert, l'étape « Document de test » est rouge et « Vrai document » verte |
+| S7-03 | #10 | Le document de test | Le contrôle essaie d'y ajouter une ligne, sans clé | C'est refusé ; sur le vrai document, l'ajout n'est jamais essayé | Oui |
+| S7-04 | #10 | La tâche GitHub | On lit son fichier ; ou un contrôle quotidien échoue | Elle tourne chaque jour et à chaque PR ; GitHub envoie un e-mail à Baptiste, transféré à Nicolas | En partie : l'e-mail et son transfert se vérifient à la main |
+| S7-05 | #10 | Le rapport du contrôle | On le lit | Il ne contient que des noms de tables et des codes de réponse | Oui |
+| S7-06 | #10 | Un réglage absent ou non protégé, un mauvais document, une panne, un pare-feu ou une redirection | Le contrôle tourne | Il est rouge : un doute ne passe jamais pour une fermeture | Oui |
+| S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Six contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
 | S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |
 | S4-03 | #7 | Une page avec une erreur d'accessibilité détectable | La CI tourne | « Accessibilité » est rouge | En partie : le test vérifie que l'erreur est détectée ; le rouge est vérifié une fois sur une PR d'essai |
 | S4-04 | #7 | Une bibliothèque avec une vulnérabilité connue | La CI tourne | « Dépendances » est rouge et nomme la bibliothèque | Non : vérifié une fois sur une PR d'essai |
 | S4-05 | #7 | Le `CLAUDE.md` et le fichier de la CI | On compare leurs commandes | Ce sont les mêmes | Oui |
-| S4-06 | #7 | Le fichier de la CI | On contrôle ses droits | Lecture seule, aucun secret, actions épinglées par empreinte | Oui |
+| S4-06 | #7 | Le fichier de la CI | On contrôle ses droits | Lecture seule, aucun secret sauf l'adresse et les deux identifiants du contrôle du Grist, actions épinglées par empreinte | Oui |
 
 ## Tests permanents de confidentialité et d'accès
 
@@ -94,5 +100,5 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | CONF-03 | Aucune donnée personnelle dans une adresse web |
 | CONF-04 | Le référent ne voit aucun suivi individuel |
 | ACC-01 | Sans connexion ProConnect, aucune page personnelle n'est accessible |
-| ACC-02 | Sans identification, aucune table de données personnelles du Grist n'est lisible, et aucune table n'est sans règle |
+| ACC-02 | Sans identification, aucune table de données personnelles du Grist n'est lisible, et aucune table n'est sans règle (en partie : S7-01 à S7-03 contrôlent l'accès sans clé ; la règle par défaut se vérifie à la main) |
 | SEC-01 | Aucun secret dans le code ni dans l'historique git |
