@@ -58,6 +58,9 @@ for nom in ("GRIST_URL", "GRIST_DOC_ID", "GRIST_V2_API_KEY"):
     if not os.environ.get(nom) and not DEBUG:
         raise ImproperlyConfigured(f"La variable d'environnement {nom} n'est pas réglée.")
 
+# Recherche d'adresses : Base adresse nationale, servie par la Géoplateforme (IGN). Sans clé.
+ADRESSES_URL = "https://data.geopf.fr/geocodage/search"
+
 # Noms de domaine autorisés, séparés par des virgules (réglés chez l'hébergeur).
 # En mode développement, Django accepte déjà localhost et 127.0.0.1.
 ALLOWED_HOSTS = [

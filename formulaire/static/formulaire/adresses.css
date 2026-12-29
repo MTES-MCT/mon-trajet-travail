@@ -1,0 +1,30 @@
+/* Liste des adresses proposées sous un champ : le DSFR n'a pas de composant pour cela. */
+.adresse {
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+.adresse__liste {
+  background-color: var(--background-overlap-grey);
+  filter: drop-shadow(var(--overlap-shadow));
+  left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+}
+
+.adresse__liste [role="option"] {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+}
+
+.adresse__liste [role="option"]:hover,
+.adresse__liste [aria-selected="true"] {
+  background-color: var(--background-overlap-grey-hover);
+  outline: 2px solid var(--border-plain-blue-france);
+  outline-offset: -2px;
+}

@@ -7,6 +7,7 @@ et tout le reste est inventé. Même graine, mêmes agents.
 import math
 import random
 
+from formulaire.adresses import distance_km
 from formulaire.choix import (
     ABONNEMENT_PRIS_EN_CHARGE,
     CARBURANTS,
@@ -37,6 +38,7 @@ SITES = [
     {
         "nom": "Site fictif de Laon",
         "type": "urbain",
+        "adresse": "Place du Général Leclerc 02000 Laon",
         "latitude": 49.564,
         "longitude": 3.620,
         "administrations": {"Préfecture": 20, "DDT": 17, "DDFIP": 20, "ARS": 3},
@@ -46,6 +48,7 @@ SITES = [
     {
         "nom": "Site fictif de Vervins",
         "type": "rural",
+        "adresse": "Place du Général de Gaulle 02140 Vervins",
         "latitude": 49.835,
         "longitude": 3.907,
         "administrations": {"Sous-préfecture": 12, "DDT": 10, "DDFIP": 18},
@@ -61,17 +64,6 @@ PRENOMS = [
 
 # Une route est plus longue que la ligne droite : rapport courant, pour une simple estimation.
 DETOUR_DE_LA_ROUTE = 1.3
-
-
-def distance_km(a, b):
-    """Distance à vol d'oiseau entre deux points (`latitude`, `longitude`)."""
-    lat_a, lat_b = math.radians(a["latitude"]), math.radians(b["latitude"])
-    ecart_lon = math.radians(b["longitude"] - a["longitude"])
-    h = (
-        math.sin((lat_b - lat_a) / 2) ** 2
-        + math.cos(lat_a) * math.cos(lat_b) * math.sin(ecart_lon / 2) ** 2
-    )
-    return 2 * 6371 * math.asin(math.sqrt(h))
 
 
 def point_autour(site, distance, angle):
@@ -203,7 +195,7 @@ def fabriquer(graine):
         "graine": graine,
         "sites": [
             {
-                **{cle: site[cle] for cle in ("nom", "type", "latitude", "longitude")},
+                **{cle: site[cle] for cle in ("nom", "type", "adresse", "latitude", "longitude")},
                 "administrations": list(site["administrations"]),
             }
             for site in SITES

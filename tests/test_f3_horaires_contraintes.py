@@ -8,6 +8,7 @@ from playwright.sync_api import expect
 
 from formulaire import reponses
 from formulaire.choix import JOURS
+from tests.adresses_fictives import DOMICILE, SITE
 
 AGENT = "A001"
 MATIN = "J'ai parfois une contrainte le matin"
@@ -16,6 +17,8 @@ SOIR = "J'ai parfois une contrainte le soir"
 
 # L'étape 1 est faite et l'accord déjà donné : ces tests portent sur le reste de l'étape 2.
 DEPART = {
+    "adresse_depart": DOMICILE,
+    "lieu_travail": SITE,
     "semaine": dict.fromkeys(JOURS, "Voiture seule"),
     "carburant": "Diesel",
     "forfait_mobilites_durables": "Non",

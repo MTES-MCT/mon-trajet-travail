@@ -25,6 +25,9 @@ from config.settings import *  # noqa: E402, F403
 # Les tests utilisent les écrans de démonstration, avec le même agent fictif qu'en local.
 AGENT_FICTIF = "A001"
 
+# Jamais le vrai service d'adresses : une adresse locale où rien ne répond.
+ADRESSES_URL = "http://127.0.0.1:9"
+
 # Le serveur de test de pytest-django exige une base de données, même si
 # l'application n'en utilise pas : une base temporaire en mémoire suffit.
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}

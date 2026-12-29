@@ -69,7 +69,7 @@ Ordre : C1, puis C2. C1b (production) et C3 (confidentialité) avant le premier 
 
 | Réf. | Ticket | N° | État | Zone sensible |
 |---|---|---|---|---|
-| F1 | Formulaire, étape 1 : mon adresse de départ et mon lieu de travail | [19](https://github.com/MTES-MCT/mon-trajet-travail/issues/19) | Prêt | oui |
+| F1 | Formulaire, étape 1 : mon adresse de départ et mon lieu de travail | [19](https://github.com/MTES-MCT/mon-trajet-travail/issues/19) | En cours : écran fait, Grist (après F7) et rattachement (C2) à brancher | oui |
 | F2 | Formulaire, étape 1 : ma semaine habituelle et mon carburant | [20](https://github.com/MTES-MCT/mon-trajet-travail/issues/20) | En cours : écran fait, Grist à brancher | non |
 | F3 | Formulaire, étape 2 : mes horaires et mes contraintes | [21](https://github.com/MTES-MCT/mon-trajet-travail/issues/21) | En cours : écran fait, Grist à brancher | non |
 | F4 | Formulaire, fin de l'étape 2 : accompagnement vélo, précisions et accord (covoiturage déplacé en M8 le 29/12) | [22](https://github.com/MTES-MCT/mon-trajet-travail/issues/22) | En cours : écran fait, Grist à brancher | oui |

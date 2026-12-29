@@ -22,7 +22,22 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 *À rédiger.*
 
 ### 3. Formulaire : mon trajet, mes horaires et mes contraintes
-**Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
+**Étape 1, « Mon trajet » : mon adresse de départ et mon lieu de travail (ticket F1).** Le haut de l'écran `/mon-trajet/` rappelle l'administration de l'agent, puis demande deux adresses, obligatoires.
+
+- **Mon adresse de départ** : dès trois caractères, cinq adresses au plus sont proposées. L'agent en choisit une, à la souris ou au clavier. L'aide précise : « Jamais affichée. Vos collègues voient une zone de 500 m. »
+- **Mon lieu de travail** : déjà rempli avec l'adresse du site. L'agent peut la préciser, à 1 km du site au plus.
+
+Règles :
+
+- l'adresse doit faire partie des suggestions. Sinon, un message le dit et cite la plus proche. Une commune seule n'est pas proposée : elle est trop imprécise. Une rue sans numéro est acceptée ;
+- l'adresse est enregistrée avec ses coordonnées. Elles viennent toujours du service d'adresses, jamais du navigateur ;
+- si le service d'adresses ne répond pas, un message le dit et la saisie est conservée. Une adresse déjà enregistrée n'est pas vérifiée de nouveau : l'agent peut continuer ;
+- un lieu de travail trop éloigné du site est refusé, avec un message qui rappelle l'adresse du site ;
+- sans JavaScript, il n'y a pas de suggestions : l'agent écrit l'adresse exacte, ou recopie celle que le message propose.
+
+**Confidentialité.** Le navigateur n'interroge que notre serveur, et l'adresse tapée ne figure jamais dans une adresse web du navigateur. Notre serveur transmet seulement le texte tapé à la Base adresse nationale, service public tenu par l'IGN (Géoplateforme) : ni le nom de l'agent, ni son adresse IP. Ce texte n'est écrit dans aucun journal de l'application.
+
+**Étape 1, suite : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
 - **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
 - **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
@@ -68,7 +83,7 @@ Règles :
 
 Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'administration et le site viennent de l'agent fictif, en attendant le rattachement (C2).
 
 ### 4. Bilan et alternatives
 

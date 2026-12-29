@@ -1,12 +1,20 @@
 {% extends "formulaire/etape.html" %}
 {% load static dsfr_tags %}
 
+{% block extra_css %}<link rel="stylesheet" href="{% static 'formulaire/adresses.css' %}">{% endblock extra_css %}
+
 {% block etape %}
   {% dsfr_stepper current_step_id="1" total_steps="2" current_step_title="Mon trajet" next_step_title="Mes horaires et mes contraintes" heading_tag="h1" %}
 
   <form method="post" novalidate>
     {% csrf_token %}
     <p class="fr-text--sm">Tous les champs sont obligatoires.</p>
+
+    <p>Mon administration : <strong>{{ administration }}</strong></p>
+    <div class="fr-mb-4w" data-suggestions="{% url 'suggestions_adresses' %}">
+      {{ formulaire.adresse_depart.as_field_group }}
+      {{ formulaire.lieu_travail.as_field_group }}
+    </div>
 
     <fieldset class="fr-fieldset{% if formulaire.non_field_errors %} fr-fieldset--error{% endif %}"
               aria-labelledby="semaine-legende{% if formulaire.non_field_errors %} semaine-erreur{% endif %}">
@@ -34,4 +42,4 @@
   </form>
 {% endblock etape %}
 
-{% block extra_js %}<script src="{% static 'formulaire/carburant.js' %}"></script>{% endblock extra_js %}
+{% block extra_js %}<script src="{% static 'formulaire/adresses.js' %}"></script><script src="{% static 'formulaire/carburant.js' %}"></script>{% endblock extra_js %}
