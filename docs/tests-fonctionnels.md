@@ -42,7 +42,17 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F3-07 | #21 | Un écran de 390 px ou de 1 280 px de large | L'étape 2 s'affiche | Aucun défilement horizontal | Oui ; l'aspect visuel se regarde à la main |
 | F3-08 | #21 | Un envoi fabriqué, avec une heure, une souplesse ou un jour impossible | Le serveur le reçoit | Il le refuse, avec une erreur sur ce champ, et n'enregistre rien | Oui |
 | F3-09 | #21 | Un navigateur sans JavaScript | L'agent choisit un jour sans cocher la contrainte, puis continue | Les jours étaient visibles ; le serveur les ignore | Oui |
-| F3-10 | #21 | L'étape 2 modifiée, complète ou non, sans avoir cliqué sur « Continuer » | L'agent clique sur « Étape précédente », puis revient | Il retrouve ses réponses, contraintes et jours compris ; une réponse retirée ou non valable est vide, l'ancienne ne revient pas ; « Continuer » exige toujours celles qui manquent | Oui |
+| F3-10 | #21 | L'étape 2 modifiée, complète ou non, sans avoir cliqué sur « Voir mon bilan » | L'agent clique sur « Étape précédente », puis revient | Il retrouve ses réponses, contraintes et jours compris ; une réponse retirée ou non valable est vide, l'ancienne ne revient pas ; « Voir mon bilan » exige toujours celles qui manquent | Oui |
+| F4-01 | #22 | L'étape 2, avec ou sans jour à vélo dans la semaine | Elle s'affiche ; ou l'agent retire le vélo de sa semaine | La case d'accompagnement à vélo n'apparaît qu'avec un jour à vélo ; sans vélo, le volontariat est retiré | Oui, avec l'enregistrement provisoire en mémoire ; à refaire avec Grist |
+| F4-02 | #22 | L'accord non coché | L'agent clique sur « Voir mon bilan » | Un message lié à la case s'affiche, rien n'est enregistré, le bilan reste fermé | Oui |
+| F4-03 | #22 | L'accord | L'agent le lit | Il annonce une éventuelle mise en relation, et le refus possible plus tard | Oui ; le refus dans le profil reste à développer |
+| F4-04 | #22 | Une étape 2 complète, accord coché | L'agent clique sur « Voir mon bilan », puis modifie une réponse, retire ou redonne son accord | Le formulaire est terminé, l'agent arrive sur son bilan ; la date de l'accord ne change que si l'accord change | Oui ; le bilan est une page d'attente |
+| F4-05 | #22 | Une étape 1 incomplète | L'agent clique sur « Voir mon bilan » | Un message le dit ; le formulaire n'est pas terminé | Oui |
+| F4-06 | #22 | La fin de l'étape 2 remplie | L'agent clique sur « Étape précédente », puis revient | Il retrouve ses réponses ; s'il n'a rien changé, le bilan reste ouvert | Oui |
+| F4-07 | #22 | Un formulaire terminé | L'agent décoche son accord, puis clique sur l'un des deux boutons | L'accord est retiré tout de suite et le bilan se referme | Oui |
+| F4-08 | #22 | Le champ « Précisions complémentaires » | L'agent écrit un texte long, avec des retours à la ligne | 500 caractères sont acceptés, 501 refusés ; l'aide demande de ne rien écrire sur sa santé | Oui |
+| F4-09 | #22 | Le formulaire | L'agent le parcourt | Il compte deux étapes et ne pose aucune question sur le rôle, les places ou le détour en covoiturage | Oui |
+| F4-10 | #22 | L'étape 2, avec et sans erreurs, et la page d'attente du bilan | Le contrôle d'accessibilité passe, puis on remplit la fin de l'étape au clavier | Aucune erreur ; tout se fait sans souris | Oui ; le lecteur d'écran se vérifie à la main |
 | S6-01 | #9 | Un document Grist vide | On lance la commande de mise à jour, puis on la relance | Les cinq tables existent avec les bons types ; la seconde fois, rien n'est modifié | Oui, avec un faux Grist ; à vérifier aussi à la main sur le document de test |
 | S6-02 | #9 | Une table et une colonne ajoutées par l'équipe, et une colonne prévue qui manque | On relance la commande | La colonne manquante est ajoutée ; le reste est conservé | Oui, avec un faux Grist |
 | S6-03 | #9 | Une colonne d'un autre type que prévu, ou devenue une formule | On relance la commande | Elle s'arrête en nommant la colonne, sans rien modifier | Oui, avec un faux Grist |
@@ -56,6 +66,8 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | S6-11 | #9 | Le modèle `.env.example` | On le lit | Les trois réglages y sont, sans valeur | Oui |
 | S6-13 | #9 | Un document affiché par la commande | On ne répond pas « oui » | Elle s'arrête sans rien modifier | Oui |
 | S6-14 | #9 | Grist qui coupe la connexion | Le serveur l'appelle | L'erreur dit que Grist ne répond pas | Oui |
+| S6-15 | #9 | Les tables créées, puis des titres de colonnes changés par l'équipe dans Grist | On relance la commande | Les colonnes gardent leur identifiant et le titre de l'équipe ; rien n'est créé en double | Oui, avec un faux Grist ; comportement du vrai Grist vérifié sur le document de test le 29/12 |
+| S6-16 | #9 | Une table ou une colonne écrite avec d'autres majuscules que prévu | On relance la commande | Elle s'arrête en la nommant, sans rien modifier | Oui, avec un faux Grist ; comportement du vrai Grist vérifié sur le document de test le 29/12 |
 | S6-12 | #9 | Le document créé et ses règles posées | Un visiteur non identifié demande une table, en lecture puis en écriture | C'est refusé | Non : à la main, puis en permanence avec le ticket n° 10 |
 | S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
 | S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |

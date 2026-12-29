@@ -39,11 +39,21 @@ class FauxGrist:
 
     def ajouter_colonnes(self, table, colonnes):
         for colonne in colonnes:
-            assert colonne["id"] not in self.colonnes(table), "colonne en double"
+            presentes = {nom.lower() for nom in self.colonnes(table)}
+            assert colonne["id"].lower() not in presentes, "colonne en double"
+            # Comme le vrai Grist, qui ignore ce réglage à la création.
+            colonne["fields"]["untieColIdFromLabel"] = False
             type_ = colonne["fields"]["type"]
             if type_.startswith(("Ref:", "RefList:")):
                 assert type_.split(":")[1] in self.tables, "lien vers une table absente"
             self.tables[table].append(colonne)
+
+    def modifier_colonne(self, table, nom, reglages):
+        """Comme Grist : un nouveau titre change l'identifiant, sauf s'il est fixé."""
+        colonne = next(c for c in self.tables[table] if c["id"] == nom)
+        colonne["fields"].update(reglages)
+        if "label" in reglages and not colonne["fields"]["untieColIdFromLabel"]:
+            colonne["id"] = reglages["label"].replace(" ", "_")
 
     def repondre(self, methode, chemin, filtre, corps):
         if methode != "GET":
@@ -54,7 +64,8 @@ class FauxGrist:
             return {"tables": [{"id": table} for table in self.tables]}
         if chemin == "/tables":
             for table in corps["tables"]:
-                assert table["id"] not in self.tables, "table en double"
+                presentes = {nom.lower() for nom in self.tables}
+                assert table["id"].lower() not in presentes, "table en double"
                 self.tables[table["id"]] = []
                 self.ajouter_colonnes(table["id"], table["columns"])
             return {}
@@ -66,7 +77,7 @@ class FauxGrist:
                 self.ajouter_colonnes(table, corps["columns"])
             else:
                 for colonne in corps["columns"]:
-                    self.colonnes(table)[colonne["id"]].update(colonne["fields"])
+                    self.modifier_colonne(table, colonne["id"], colonne["fields"])
             return {}
         lignes = self.lignes.setdefault(table, [])
         if methode == "POST":
@@ -274,3 +285,33 @@ def test_s6_14_une_connexion_coupee_donne_une_erreur_claire(settings):
         settings.GRIST_URL = f"http://127.0.0.1:{serveur.getsockname()[1]}"
         with pytest.raises(client.ErreurGrist, match="ne répond pas"):
             client.lire_tables()
+
+
+def test_s6_15_un_titre_change_dans_grist_ne_casse_pas_le_lien(grist):
+    lancer_la_commande()
+    # Une base créée avant ce réglage : la commande le pose aussi.
+    grist.colonnes("Sites")["Nom"]["untieColIdFromLabel"] = False
+    assert "Sites : identifiants fixés (Nom)" in lancer_la_commande()
+
+    for table, colonnes in TABLES.items():
+        for nom in colonnes:
+            grist.modifier_colonne(table, nom, {"label": "Titre de l'équipe"})
+    assert "rien à modifier" in lancer_la_commande()
+    for table, colonnes in TABLES.items():
+        assert set(grist.colonnes(table)) == set(colonnes)
+        assert all(c["label"] == "Titre de l'équipe" for c in grist.colonnes(table).values())
+
+
+@pytest.mark.parametrize("en_conflit", ["Agents.SITE", "referents"])
+def test_s6_16_des_majuscules_differentes_arretent_tout_avant_d_ecrire(grist, en_conflit):
+    lancer_la_commande()
+    if en_conflit == "referents":
+        grist.tables["referents"] = grist.tables.pop("Referents")
+    else:
+        next(c for c in grist.tables["Agents"] if c["id"] == "Site")["id"] = "SITE"
+    del grist.tables["Parametres"]
+    grist.ecritures.clear()
+
+    with pytest.raises(CommandError, match=re.escape(en_conflit)):
+        lancer_la_commande()
+    assert grist.ecritures == []

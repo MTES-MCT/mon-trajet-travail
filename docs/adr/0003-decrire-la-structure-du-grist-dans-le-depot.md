@@ -27,7 +27,9 @@ La structure est dans `base_grist/structure.py`. La commande `manage.py mettre_a
 
 * elle ajoute les tables, colonnes et choix qui manquent ; la relancer ne change rien ;
 * elle ne supprime rien et garde ce que l'équipe a ajouté ;
-* si le type d'une colonne diffère, elle s'arrête avant d'écrire : une conversion pourrait perdre des valeurs.
+* si le type d'une colonne diffère, elle s'arrête avant d'écrire : une conversion pourrait perdre des valeurs ;
+* si un nom existe avec d'autres majuscules, elle s'arrête aussi : Grist créerait un doublon (`Site2`) ;
+* elle fixe l'identifiant des colonnes : l'équipe peut changer un titre dans Grist sans casser le lien avec l'application.
 
 L'accès à Grist passe par la bibliothèque standard de Python (`base_grist/client.py`), en `https` seulement, sans suivre de redirection.
 
@@ -38,5 +40,6 @@ L'accès à Grist passe par la bibliothèque standard de Python (`base_grist/cli
 * Bon : la même commande crée la base de test et la vraie
 * Bon : un changement de structure se relit comme du code
 * Mauvais : renommer, supprimer ou convertir une colonne se fait à la main dans Grist, et dans le fichier
+* Mauvais : renommer une table dans Grist casse le lien avec l'application ; Grist n'a pas de réglage pour l'éviter
 * Mauvais : une règle d'accès oubliée ne se voit pas tant que le ticket n° 10 n'est pas fait
 * Mauvais : si la connexion coupe en cours de route, la mise à jour est partielle ; relancer la commande la termine

@@ -29,10 +29,30 @@ def _options(reglages):
     return json.loads(reglages.get("widgetOptions") or "{}")
 
 
+def _noms_en_conflit(prevus, presents):
+    """Les noms présents qui ne diffèrent d'un nom prévu que par les majuscules.
+
+    Grist les tient pour identiques : à la place de « Site », il créerait « Site2 ».
+    """
+    attendus = {nom.lower() for nom in prevus if nom not in presents}
+    return [nom for nom in presents if nom.lower() in attendus]
+
+
 def mettre_a_jour(structure):
     """Applique la structure et renvoie la liste de ce qui a changé."""
-    existantes = set(client.lire_tables())
+    existantes = client.lire_tables()
     actuelles = {table: client.lire_colonnes(table) for table in structure if table in existantes}
+
+    conflits = _noms_en_conflit(structure, existantes) + [
+        f"{table}.{nom}"
+        for table, colonnes in actuelles.items()
+        for nom in _noms_en_conflit(structure[table], colonnes)
+    ]
+    if conflits:
+        raise client.ErreurGrist(
+            f"Majuscules différentes de celles du fichier de structure : {', '.join(conflits)}. "
+            "Rien n'a été modifié. À renommer dans Grist."
+        )
 
     ecarts = [
         f"{table}.{nom}"
@@ -77,4 +97,15 @@ def mettre_a_jour(structure):
                 texte = json.dumps({**options, "choices": presents + absents})
                 client.modifier_colonnes(table, [{"id": nom, "fields": {"widgetOptions": texte}}])
                 changements.append(f"{table}.{nom} : choix ajoutés ({', '.join(absents)})")
+
+        # Sans ce réglage, changer le titre d'une colonne dans Grist change aussi son
+        # identifiant, et le code ne la retrouve plus. Grist l'ignore à la création.
+        lies = [
+            nom for nom in colonnes if not actuelles[table].get(nom, {}).get("untieColIdFromLabel")
+        ]
+        if lies:
+            client.modifier_colonnes(
+                table, [{"id": nom, "fields": {"untieColIdFromLabel": True}} for nom in lies]
+            )
+            changements.append(f"{table} : identifiants fixés ({', '.join(lies)})")
     return changements
