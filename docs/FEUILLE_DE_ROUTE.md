@@ -30,7 +30,7 @@ Règles de découpage : un ticket = au plus quelques jours et 5 critères d'acce
 | 2. Suivi | Journal « Mon suivi », attestation de forfait, indicateurs de l'équipe, envois groupés ; prix des carburants automatique, mise en relation sans partage d'adresse | U2, U3, U4, U6, B1b, M3b |
 | 3. Autour de moi et outils du référent | « Autour de moi », messages complets, signalement, export | R1, R2, RF4, RF5 |
 
-Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3.
+Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3. Ajoutés le 29/12 : F7 (n° 71) et M0 (n° 73), nécessaire à la mise en relation (M1a) donc à livrer avant elle.
 
 Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien RF1), carte du site, recommandation d'un mode, homologation de sécurité.
 
