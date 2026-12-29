@@ -63,6 +63,7 @@ def test_a3_01_trois_cartes_dans_l_ordre_fixe_sans_recommandation(ecran):
         ["Covoiturage", "Vélo", "Transports en commun", "Comment c'est calculé ?"]
     )
     assert "1 440 € par an dépensés" in simple(ecran.locator("#content").inner_text())
+    expect(ecran.get_by_role("heading", level=1)).to_have_text("Mes alternatives de trajets domicile-travail")
     covoiturage, velo, _ = cartes(ecran)
     for texte in [
         "380 € par an d'économies pour vous",
@@ -86,7 +87,7 @@ def test_a3_01_l_ordre_ne_depend_pas_de_l_ordre_enregistre(client, donner):
 
 
 def test_a3_02_le_curseur_montre_les_gains_enregistres(ecran):
-    curseur = ecran.get_by_role("slider", name="Jours autrement par semaine")
+    curseur = ecran.get_by_role("slider", name="Jours d'alternatives par semaine")
     modes = EXEMPLES["trois_modes"]["modes"]
     ecran.evaluate("window.memePage = true")
     curseur.focus()
@@ -178,7 +179,7 @@ def test_a3_05_un_gain_nul_le_dit(client, donner):
 def test_a3_06_un_bilan_en_attente_ferme_aussi_les_alternatives(client, monkeypatch):
     monkeypatch.setattr(bilans, "lire", lambda agent: {"etat": "en_attente"})
     page = page_simple(client)
-    assert "<h1>Mes alternatives</h1>" in page
+    assert "<h1>Mes alternatives de trajets domicile-travail</h1>" in page
     assert "pas encore prêt" in page
     assert "€" not in page
 

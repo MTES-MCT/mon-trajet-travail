@@ -118,6 +118,7 @@ Pour changer une décision : ajouter une nouvelle ligne qui la remplace et barre
 | 29/12/2026 | Titre de l'écran du bilan : **« Bilan de mes trajets domicile-travail actuels »** (#30), au lieu de « Bilan de mes trajets actuels » dans la maquette V16 | Demande de Nicolas pendant la recette | Nicolas |
 | 29/12/2026 | Textes de « Mes alternatives » que la maquette ne prévoit pas (#36) : agent **sans solution réaliste** (« cela tient à la distance, à la durée ou au relief, pas à vous », puis ce qui peut changer) ; agent **sans jour en voiture seule** (« vous n'avez rien à changer ») ; surcoût (« … € par an de dépenses en plus ») — **à valider par Nicolas et Baptiste** | En V1, les agents « sans solution » sont ceux qui ont le moins changé (10 %) | Développement du ticket #36 |
 | 29/12/2026 | Écran des alternatives, ordre complet : covoiturage, vélo, vélo électrique, marche, transports en commun, vélo + transports en commun (#36). Le curseur s'arrête au nombre de jours en voiture seule — **à valider par Nicolas et Baptiste** | Précise l'ordre fixe du 19/12, selon la proposition du ticket ; on ne remplace pas plus de jours qu'il n'y en a | Développement du ticket #36 |
+| 29/12/2026 | Écran des alternatives (#36) : titre **« Mes alternatives de trajets domicile-travail »**, et curseur **« Jours d'alternatives par semaine »** au lieu de « Jours autrement par semaine ». L'onglet garde le nom court « Mes alternatives » | Demande de Nicolas pendant la recette | Nicolas |
 
 ## À trancher
 

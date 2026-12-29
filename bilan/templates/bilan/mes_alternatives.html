@@ -3,7 +3,7 @@
 
 {% block ecran %}
   {% dsfr_highlight content="Démonstration : ces chiffres sont un exemple fictif. Ils ne sont pas calculés à partir de vos réponses." size_class="fr-text--sm" %}
-  <h1>Mes alternatives</h1>
+  <h1>Mes alternatives de trajets domicile-travail</h1>
   <p>Aujourd'hui : <strong>{{ bilan.cout_an|intcomma }}&nbsp;€ par an dépensés</strong></p>
 
   {% if not jours_max %}
@@ -20,7 +20,7 @@
     {% if jours_max > 1 %}
       <div class="fr-range-group fr-mb-4w" id="choix-jours" hidden>
         <label class="fr-label" for="jours" id="jours-label">
-          Jours autrement par semaine
+          Jours d'alternatives par semaine
           <span class="fr-hint-text">Un jour suffit pour commencer.</span>
         </label>
         <div class="fr-range fr-range--step">

@@ -111,7 +111,7 @@ def mes_alternatives(request, agent):
         "bilan": bilan,
     }
     if bilan["etat"] == bilans.EN_ATTENTE:
-        return render(request, "bilan/en_attente.html", contexte | {"titre": "Mes alternatives"})
+        return render(request, "bilan/en_attente.html", contexte | {"titre": "Mes alternatives de trajets domicile-travail"})
     trouvees = alternatives.lire(agent)
     contexte["jours_max"] = trouvees["jours_max"]
     contexte["modes"] = [

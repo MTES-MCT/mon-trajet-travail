@@ -89,9 +89,9 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 
 **Provisoire.** Le calcul n'existe pas encore (ticket B2) : l'écran affiche un exemple fictif (`donnees_fictives/bilans.json`), avec ou sans voiture selon la semaine de l'agent, et le dit en haut de page. L'exemple a sa propre semaine : elle peut différer de celle saisie. La carte du trajet viendra avec le ticket B5. En ligne, ces pages sont introuvables.
 
-**« Mes alternatives » (ticket A3).** Adresse : `/mes-alternatives/`. L'écran rappelle la dépense par an, puis compare les solutions pour remplacer un ou plusieurs jours en voiture seule.
+**« Mes alternatives » (ticket A3).** Adresse : `/mes-alternatives/`. Titre : « Mes alternatives de trajets domicile-travail » ; l'onglet garde le nom court « Mes alternatives ». L'écran rappelle la dépense par an, puis compare les solutions pour remplacer un ou plusieurs jours en voiture seule.
 
-- **Curseur « Jours autrement par semaine »** : de 1 au nombre de jours en voiture seule, réglable au clavier. Les montants changent sans recharger la page, et le changement est annoncé aux lecteurs d'écran. Avec un seul jour en voiture, il n'y a pas de curseur. Sans JavaScript, les gains de chaque nombre de jours restent affichés.
+- **Curseur « Jours d'alternatives par semaine »** : de 1 au nombre de jours en voiture seule, réglable au clavier. Les montants changent sans recharger la page, et le changement est annoncé aux lecteurs d'écran. Avec un seul jour en voiture, il n'y a pas de curseur. Sans JavaScript, les gains de chaque nombre de jours restent affichés.
 - **Une carte par mode réaliste**, dans un ordre fixe : covoiturage, vélo, vélo électrique, marche, transports en commun, vélo + transports en commun. Aucun mode n'est recommandé.
 - **Sur chaque carte** : l'économie par an, la part du forfait mobilités durables, puis les euros par mois (sans le forfait, compté seulement dans l'année), les minutes par trajet, le CO₂ par mois et l'activité physique par semaine.
 - **Gain négatif** : « … € par an de dépenses en plus », sans le mot « économies ». Gain nul : « Même dépense qu'aujourd'hui ».
