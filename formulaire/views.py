@@ -6,8 +6,8 @@ from django.shortcuts import redirect, render
 
 from accueil.views import LIENS_EVITEMENT
 from formulaire import reponses
-from formulaire.choix import MODES_AVEC_CARBURANT, ROLES_QUI_CONDUISENT
-from formulaire.forms import FormulaireCollegues, FormulaireHoraires, FormulaireSemaine
+from formulaire.choix import MODES_AVEC_CARBURANT
+from formulaire.forms import FormulaireHoraires, FormulaireSemaine
 
 
 def ecran_de_demonstration(vue):
@@ -37,7 +37,7 @@ def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=
             termine = valide and (vient_de_terminer or deja.get("formulaire_termine", False))
             reponses.enregistrer(agent, {"formulaire_termine": termine})
             return redirect(precedente if retour else suivante)
-        reponses.enregistrer(agent, formulaire.retraits())
+        reponses.enregistrer(agent, formulaire.retrait())
         # Le clavier et le lecteur d'écran arrivent sur la première erreur.
         premier = formulaire.premier_champ_en_erreur()
         if premier:
@@ -68,30 +68,15 @@ def mon_trajet(request, agent):
 
 @ecran_de_demonstration
 def mes_horaires(request, agent):
-    """Étape 2. La contrainte de santé ou de handicap relève du ticket F3b, en attente."""
+    """Étape 2, la dernière. La contrainte de santé ou de handicap relève du ticket F3b."""
     return afficher_etape(
         request,
         agent,
         FormulaireHoraires,
         "formulaire/mes_horaires.html",
         titre="Mes horaires et mes contraintes",
-        suivante="mes_collegues",
-        precedente="mon_trajet",
-    )
-
-
-@ecran_de_demonstration
-def mes_collegues(request, agent):
-    """Étape 3. Le texte de la politique de confidentialité viendra avec le ticket C3."""
-    return afficher_etape(
-        request,
-        agent,
-        FormulaireCollegues,
-        "formulaire/mes_collegues.html",
-        titre="Avec mes collègues",
         suivante="mon_bilan",
-        precedente="mes_horaires",
-        roles_qui_conduisent=ROLES_QUI_CONDUISENT,
+        precedente="mon_trajet",
     )
 
 

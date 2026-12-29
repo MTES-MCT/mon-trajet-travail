@@ -32,10 +32,3 @@ CARBURANTS = ["Essence", "Diesel", "Éthanol E85", "Électrique", "GPL", "Hybrid
 
 FORFAIT_MOBILITES_DURABLES = ["Oui", "Non", "Je ne sais pas"]
 ABONNEMENT_PRIS_EN_CHARGE = ["Oui", "Non", "Je n'ai pas d'abonnement"]
-
-CONDUIRE, ETRE_PASSAGER, LES_DEUX = "Conduire", "Être passager", "Les deux"
-ROLES = [CONDUIRE, ETRE_PASSAGER, LES_DEUX]
-# Rôles qui font apparaître les places et le détour.
-ROLES_QUI_CONDUISENT = [CONDUIRE, LES_DEUX]
-PLACES = [1, 2, 3]
-DETOURS = [5, 10, 15]  # minutes

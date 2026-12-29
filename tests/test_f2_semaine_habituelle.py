@@ -174,9 +174,7 @@ def test_f2_07_lisible_sur_mobile_et_sur_ordinateur(ecran, largeur):
     )
 
 
-@pytest.mark.parametrize(
-    "adresse", ["/mon-trajet/", "/mes-horaires/", "/mes-collegues/", "/mon-bilan/"]
-)
+@pytest.mark.parametrize("adresse", ["/mon-trajet/", "/mes-horaires/", "/mon-bilan/"])
 def test_f2_08_en_ligne_l_ecran_de_demonstration_n_existe_pas(client, settings, adresse):
     settings.AGENT_FICTIF = None
     assert client.get(adresse).status_code == 404

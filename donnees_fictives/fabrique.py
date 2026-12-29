@@ -11,15 +11,11 @@ from formulaire.choix import (
     ABONNEMENT_PRIS_EN_CHARGE,
     CARBURANTS,
     COVOITURAGE,
-    DETOURS,
-    ETRE_PASSAGER,
     FORFAIT_MOBILITES_DURABLES,
     JOURS,
     MARCHE,
     MOTO,
     PAS_DE_DEPLACEMENT,
-    PLACES,
-    ROLES,
     TELETRAVAIL,
     TRANSPORTS,
     VELO,
@@ -123,8 +119,9 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
     elif MOTO in modes:
         carburant = "Essence"
     # À moto, on ne prend pas de passagers.
-    role = hasard.choice(ROLES if a_une_voiture else [ETRE_PASSAGER])
-    conduit = role != ETRE_PASSAGER
+    roles = ["Conduire", "Être passager", "Les deux"] if a_une_voiture else ["Être passager"]
+    role = hasard.choice(roles)
+    conduit = role != "Être passager"
     arrivee = hasard.randrange(7 * 60 + 30, 9 * 60 + 31, 15)
 
     def contrainte():
@@ -160,10 +157,10 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
         "covoiturage_aller_seulement": hasard.random() < 0.3,
         "deplacements_professionnels": a_une_voiture and hasard.random() < 0.15,
         "role_covoiturage": role,
-        "places": hasard.choice(PLACES) if conduit else None,
-        "detour_minutes": hasard.choice(DETOURS) if conduit else None,
+        "places": hasard.choice([1, 2, 3]) if conduit else None,
+        "detour_minutes": hasard.choice([5, 10, 15]) if conduit else None,
         "accompagnement_velo": VELO in modes and hasard.random() < 0.5,
-        # Participation par défaut, avec refus possible : un agent sur quatre environ refuse.
+        # Participation par défaut, refus possible dans le profil : un agent sur quatre environ refuse.
         # Deux tirages, comme avant le 29/12, pour ne pas changer les autres agents.
         "mise_en_relation": max(hasard.random(), hasard.random()) < 0.87,
     }
