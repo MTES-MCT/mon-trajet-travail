@@ -58,7 +58,7 @@ class FormulaireSemaine(FormulaireEtape):
     )
     lieu_travail = champ_adresse(
         "Mon lieu de travail",
-        "L'adresse de votre site. Vous pouvez la préciser, à moins de 1\u00a0km.",
+        f"L'adresse de votre site. Vous pouvez la préciser, à {DISTANCE_MAX_SITE_KM}\u00a0km au plus.",
         "Indiquez l'adresse de votre lieu de travail.",
     )
     carburant = forms.ChoiceField(
@@ -126,7 +126,10 @@ class FormulaireSemaine(FormulaireEtape):
 
     def clean_lieu_travail(self):
         lieu = self.adresse_choisie("lieu_travail", self.site, self.deja.get("lieu_travail"))
-        if self.site and adresses.distance_km(lieu, self.site) > DISTANCE_MAX_SITE_KM:
+        if self.site is None and lieu == self.deja.get("lieu_travail"):
+            return lieu  # l'étape 2 relit une adresse déjà contrôlée
+        # Sans site, une nouvelle adresse provoque une erreur : le contrôle n'est jamais sauté.
+        if adresses.distance_km(lieu, self.site) > DISTANCE_MAX_SITE_KM:
             raise forms.ValidationError(
                 f"Cette adresse est à plus de {DISTANCE_MAX_SITE_KM}\u00a0km de votre site "
                 f"({self.site['adresse']}). Choisissez une adresse plus proche."

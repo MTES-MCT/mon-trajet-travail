@@ -24,7 +24,7 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 ### 3. Formulaire : mon trajet, mes horaires et mes contraintes
 **Étape 1, « Mon trajet » : mon adresse de départ et mon lieu de travail (ticket F1).** Le haut de l'écran `/mon-trajet/` rappelle l'administration de l'agent, puis demande deux adresses, obligatoires.
 
-- **Mon adresse de départ** : dès trois caractères, cinq adresses au plus sont proposées. L'agent en choisit une, à la souris ou au clavier. L'aide précise : « Jamais affichée. Vos collègues voient une zone de 500 m. »
+- **Mon adresse de départ** : dès trois caractères, cinq adresses au plus sont proposées. L'agent en choisit une, à la souris ou au clavier (flèches, Entrée ; Échap ferme la liste). L'aide précise : « Jamais affichée. Vos collègues voient une zone de 500 m. »
 - **Mon lieu de travail** : déjà rempli avec l'adresse du site. L'agent peut la préciser, à 1 km du site au plus.
 
 Règles :

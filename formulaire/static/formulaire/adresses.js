@@ -7,20 +7,17 @@
   const LONGUEUR_MIN = 3;
 
   document.querySelectorAll("[data-adresse]").forEach((champ) => {
-    const cadre = document.createElement("div");
-    cadre.className = "adresse";
-    champ.before(cadre);
+    champ.parentElement.classList.add("adresse"); // le champ ne bouge pas : il perdrait le curseur
     const liste = document.createElement("ul");
     liste.id = champ.id + "-liste";
     liste.className = "adresse__liste";
     liste.setAttribute("role", "listbox");
     liste.setAttribute("aria-label", "Adresses proposées");
     liste.hidden = true;
-    cadre.append(champ, liste);
     const message = document.createElement("p");
     message.className = "fr-text--sm fr-mt-1v fr-mb-0";
     message.setAttribute("role", "status");
-    cadre.after(message);
+    champ.after(liste, message);
 
     champ.setAttribute("role", "combobox");
     champ.setAttribute("aria-autocomplete", "list");
@@ -111,11 +108,19 @@
     });
 
     champ.addEventListener("keydown", (evenement) => {
-      if (liste.hidden) return;
-      if (evenement.key === "ArrowDown") activer(active + 1);
+      if (evenement.key === "Escape") {
+        annuler();
+        if (liste.hidden) return;
+        message.textContent = "";
+        fermer();
+      } else if (liste.hidden) {
+        // Flèche bas : rouvre la liste.
+        if (evenement.key !== "ArrowDown" || champ.value.trim().length < LONGUEUR_MIN) return;
+        annuler();
+        chercher();
+      } else if (evenement.key === "ArrowDown") activer(active + 1);
       else if (evenement.key === "ArrowUp") activer(active < 0 ? -1 : active - 1);
       else if (evenement.key === "Enter" && active >= 0) choisir(liste.children[active]);
-      else if (evenement.key === "Escape") fermer();
       else return;
       evenement.preventDefault();
     });

@@ -14,6 +14,7 @@ from playwright.sync_api import expect
 
 from formulaire import adresses, reponses
 from formulaire.choix import JOURS
+from formulaire.forms import FormulaireSemaine
 from tests.adresses_fictives import ANNEXE, DOMICILE, LOIN, RUE, SITE, faux_service  # noqa: F401
 
 AGENT = "A001"
@@ -99,6 +100,19 @@ def test_f1_01_la_liste_s_utilise_au_clavier(ecran):
     champ.press("Escape")
     expect(champ).to_have_attribute("aria-expanded", "false")
     expect(champ).to_have_value(RUE["adresse"][:-1])
+    expect(ecran.get_by_role("status").first).to_be_empty()
+    # Flèche bas la rouvre.
+    champ.press("ArrowDown")
+    expect(champ).to_have_attribute("aria-expanded", "true")
+
+
+def test_f1_01_echap_annule_la_recherche_en_cours(ecran, faux_service):  # noqa: F811
+    champ = ecran.get_by_label(DEPART)
+    champ.press_sequentially("rue des ex")
+    champ.press("Escape")
+    ecran.wait_for_timeout(600)
+    expect(champ).to_have_attribute("aria-expanded", "false")
+    assert "rue des ex" not in faux_service
 
 
 def test_f1_01_une_adresse_deja_enregistree_est_reaffichee_sans_nouvel_appel(client, faux_service):  # noqa: F811
@@ -143,6 +157,18 @@ def test_f1_02_l_erreur_est_liee_au_champ_qui_recoit_le_clavier(ecran):
     expect(champ).to_be_focused()
     expect(champ).to_have_attribute("aria-invalid", "true")
     expect(champ).to_have_accessible_description(re.compile("Indiquez votre adresse de départ"))
+
+
+def test_f1_02_le_curseur_reste_sur_l_erreur_si_le_script_arrive_tard(ecran):
+    en_attente = []
+    ecran.route("**/adresses.js", en_attente.append)
+    ecran.get_by_role("button", name="Continuer").click()
+    champ = ecran.get_by_label(DEPART)
+    expect(champ).to_be_focused()
+    for route in en_attente:
+        route.continue_()
+    expect(champ).to_have_attribute("aria-expanded", "false")
+    expect(champ).to_be_focused()
 
 
 def test_f1_02_les_majuscules_et_les_espaces_ne_comptent_pas(client, faux_service):  # noqa: F811
@@ -196,6 +222,11 @@ def test_f1_04_le_lieu_de_travail_reste_proche_du_site(client, faux_service):  #
 
     assert client.post("/mon-trajet/", ENVOI | {"lieu_travail": ANNEXE["adresse"]}).status_code == 302
     assert reponses.lire(AGENT)["lieu_travail"] == ANNEXE
+
+
+def test_f1_04_sans_site_le_controle_n_est_jamais_saute(faux_service):  # noqa: F811
+    with pytest.raises(TypeError):
+        FormulaireSemaine(ENVOI | {"lieu_travail": LOIN["adresse"]}).is_valid()
 
 
 # Critère 5 : le navigateur n'appelle que notre serveur, rien dans les adresses web.

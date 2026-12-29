@@ -1,6 +1,5 @@
 /* Liste des adresses proposées sous un champ : le DSFR n'a pas de composant pour cela. */
 .adresse {
-  margin-top: 0.5rem;
   position: relative;
 }
 
@@ -13,7 +12,6 @@
   padding: 0;
   position: absolute;
   right: 0;
-  top: 100%;
   z-index: 10;
 }
 
