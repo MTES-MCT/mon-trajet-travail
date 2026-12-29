@@ -78,12 +78,3 @@ def mes_horaires(request, agent):
         suivante="mon_bilan",
         precedente="mon_trajet",
     )
-
-
-@ecran_de_demonstration
-def mon_bilan(request, agent):
-    """Page d'attente : le bilan arrive avec le ticket B3."""
-    if not reponses.lire(agent).get("formulaire_termine"):
-        return redirect("mon_trajet")
-    contexte = {"skiplinks": LIENS_EVITEMENT, "titre_page": "Mon bilan"}
-    return render(request, "formulaire/mon_bilan.html", contexte)

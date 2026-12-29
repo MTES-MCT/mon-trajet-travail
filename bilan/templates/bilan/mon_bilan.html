@@ -1,0 +1,78 @@
+{% extends "bilan/espace.html" %}
+{% load dsfr_tags humanize l10n %}
+
+{% block ecran %}
+  {% dsfr_highlight content="Démonstration : ces chiffres sont un exemple fictif. Ils ne sont pas calculés à partir de vos réponses." size_class="fr-text--sm" %}
+  <h1>Bilan de mes trajets domicile-travail actuels</h1>
+
+  <p class="fr-h3 fr-mb-1v">{{ bilan.cout_an|intcomma }}&nbsp;€ par an dépensés</p>
+  <p class="fr-text--lead">{{ bilan.cout_mois|intcomma }}&nbsp;€ par mois</p>
+
+  {% if bilan.voiture %}
+    <h2 class="fr-h6 fr-mb-1w">Ma voiture : {{ cout_voiture|intcomma }}&nbsp;€ par mois</h2>
+    <div class="cout-barre" aria-hidden="true">
+      <span class="cout-carburant" style="flex-grow: {{ bilan.voiture.cout_carburant|unlocalize }}"></span>
+      <span class="cout-usure" style="flex-grow: {{ bilan.voiture.cout_usure|unlocalize }}"></span>
+      <span class="cout-assurance" style="flex-grow: {{ bilan.voiture.cout_assurance|unlocalize }}"></span>
+    </div>
+    <ul class="cout-legende fr-raw-list">
+      <li><span class="cout-repere cout-carburant" aria-hidden="true"></span>{{ bilan.voiture.carburant }} : {{ bilan.voiture.cout_carburant|intcomma }}&nbsp;€</li>
+      <li><span class="cout-repere cout-usure" aria-hidden="true"></span>Usure et entretien : {{ bilan.voiture.cout_usure|intcomma }}&nbsp;€</li>
+      <li><span class="cout-repere cout-assurance" aria-hidden="true"></span>Assurance : {{ bilan.voiture.cout_assurance|intcomma }}&nbsp;€</li>
+    </ul>
+    <p class="fr-text--bold">Dont {{ cout_cache|intcomma }}&nbsp;€ {% if bilan.voiture.carburant == "Électrique" %}en plus de la recharge{% else %}invisibles à la pompe{% endif %}.</p>
+    {% if bilan.cout_autres_modes %}
+      <p>Mes autres trajets : {{ bilan.cout_autres_modes|intcomma }}&nbsp;€ par mois</p>
+    {% endif %}
+  {% endif %}
+
+  <h2 class="fr-h6 fr-mb-1w">Mon temps et mon CO₂</h2>
+  <ul class="fr-raw-list fr-mb-4w">
+    <li class="bilan-repere">
+      <span class="fr-icon-time-line" aria-hidden="true"></span>
+      <span>
+      {% if not bilan.voiture %}
+        {{ bilan.heures_mois }}&nbsp;h de trajet par mois
+      {% elif bilan.voiture.heures_mois == bilan.heures_mois %}
+        {{ bilan.heures_mois }}&nbsp;h au volant par mois
+      {% else %}
+        {{ bilan.heures_mois }}&nbsp;h de trajet par mois, dont {{ bilan.voiture.heures_mois }}&nbsp;h au volant
+      {% endif %}
+      </span>
+    </li>
+    <li class="bilan-repere">
+      <span class="fr-icon-leaf-line" aria-hidden="true"></span>
+      <span>{{ bilan.co2_mois|intcomma }}&nbsp;kg de CO₂ par mois</span>
+    </li>
+  </ul>
+
+  <section class="fr-accordion fr-mb-4w">
+    <h2 class="fr-accordion__title">
+      <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="detail-calcul">Détail du calcul</button>
+    </h2>
+    <div class="fr-collapse" id="detail-calcul">
+      <h3 class="fr-h6 fr-mb-1w">Ma semaine</h3>
+      <ul class="fr-ml-1w">
+        {% for ligne in rythme %}
+          <li>{{ ligne.mode }} : {{ ligne.jours }} jour{{ ligne.jours|pluralize }} par semaine{% if ligne.minutes %}, {{ ligne.minutes }}&nbsp;min par trajet{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <h3 class="fr-h6 fr-mb-1w">Mes totaux</h3>
+      <ul class="fr-ml-1w">
+        <li>{{ bilan.km_mois|intcomma }}&nbsp;km en {{ bilan.trajets_mois }} trajets par mois</li>
+        <li>{{ bilan.heures_an|intcomma }}&nbsp;h par an</li>
+        <li>{{ bilan.co2_an|intcomma }}&nbsp;kg de CO₂ par an</li>
+      </ul>
+      <h3 class="fr-h6 fr-mb-1w">Ce qui n'est pas compté</h3>
+      <ul class="fr-ml-1w">
+        {% for element in bilan.non_compte %}<li>{{ element }}</li>{% endfor %}
+      </ul>
+      <a class="fr-link" href="{% url 'methode' %}">Méthode et sources</a>
+    </div>
+  </section>
+
+  <ul class="fr-btns-group fr-btns-group--inline-md">
+    <li><a class="fr-btn" href="{% url 'mes_alternatives' %}">Voir mes alternatives</a></li>
+    <li><a class="fr-btn fr-btn--secondary" href="{% url 'mon_trajet' %}">Modifier mes réponses</a></li>
+  </ul>
+{% endblock ecran %}

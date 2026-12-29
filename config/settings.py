@@ -67,11 +67,13 @@ ALLOWED_HOSTS = [
 ]
 
 INSTALLED_APPS = [
+    "django.contrib.humanize",
     "django.contrib.staticfiles",
     "widget_tweaks",
     "dsfr",
     "accueil",
     "formulaire",
+    "bilan",
     "donnees_fictives",
     "base_grist",
 ]
