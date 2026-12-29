@@ -218,11 +218,23 @@ def test_f7_09_une_panne_en_cours_ne_laisse_pas_termine_un_melange(
     assert client.post("/mes-horaires/", ETAPE_2).url == "/mon-bilan/"
 
 
-def test_f7_10_une_colonne_absente_de_grist_est_signalee(base_prete, client, caplog):
+@pytest.mark.parametrize(
+    ("table", "colonne"),
+    [("Reponses", "Precisions"), ("Semaine_type", "Jour"), ("Semaine_type", "Mode")],
+)
+def test_f7_10_une_colonne_absente_de_grist_est_signalee(
+    base_prete, client, caplog, table, colonne
+):
     client.post("/mon-trajet/", ETAPE_1)
-    del base_prete.lignes["Reponses"][0]["fields"]["Precisions"]
+    for ligne in base_prete.lignes[table]:
+        del ligne["fields"][colonne]
     assert client.get("/mon-trajet/").status_code == 503
-    assert "Precisions" in caplog.text
+    assert f"table {table} : '{colonne}'" in caplog.text
+
+    # La saisie n'est pas perdue : elle reste dans la page, prête à être renvoyée.
+    page = client.post("/mon-trajet/", ETAPE_1)
+    assert page.status_code == 503
+    assert 'name="lundi" value="Voiture seule"' in page.content.decode()
 
 
 def test_f7_06_un_agent_inconnu_n_ecrit_rien(base_prete, client, caplog):

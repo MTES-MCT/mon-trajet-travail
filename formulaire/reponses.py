@@ -50,16 +50,18 @@ def lire(agent):
         return deepcopy(_en_memoire.get(agent, {}))
     numero = _numero(agent)
     reponses = {}
-    modes = {ligne["Jour"]: ligne["Mode"] for ligne in client.lire_lignes("Semaine_type", Agent=numero)}
-    if modes:
-        reponses["semaine"] = {jour: modes[jour] for jour in JOURS if jour in modes}
-    for ligne in client.lire_lignes("Reponses", Agent=numero):
-        try:
+    table = "Semaine_type"
+    try:
+        modes = {ligne["Jour"]: ligne["Mode"] for ligne in client.lire_lignes(table, Agent=numero)}
+        if modes:
+            reponses["semaine"] = {jour: modes[jour] for jour in JOURS if jour in modes}
+        table = "Reponses"
+        for ligne in client.lire_lignes(table, Agent=numero):
             reponses |= _depuis_grist(ligne)
-        except KeyError as colonne:
-            raise client.ErreurGrist(
-                f"Colonne absente de la table Reponses : {colonne}. Lancer mettre_a_jour_grist."
-            ) from None
+    except KeyError as colonne:
+        raise client.ErreurGrist(
+            f"Colonne absente de la table {table} : {colonne}. Lancer mettre_a_jour_grist."
+        ) from None
     return reponses
 
 
