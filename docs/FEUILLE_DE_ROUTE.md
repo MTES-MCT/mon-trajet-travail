@@ -30,7 +30,7 @@ Règles de découpage : un ticket = au plus quelques jours et 5 critères d'acce
 | 2. Suivi | Journal « Mon suivi », attestation de forfait, indicateurs de l'équipe, envois groupés ; prix des carburants automatique, mise en relation sans partage d'adresse | U2, U3, U4, U6, B1b, M3b |
 | 3. Autour de moi et outils du référent | « Autour de moi », messages complets, signalement, export | R1, R2, RF4, RF5 |
 
-Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3. Ajoutés le 29/12 : F7 (n° 71) et M8 (n° 73), dans un second temps : il ne bloque pas la mise en relation.
+Soit 56 tickets : le n° 2 et les n° 5 à 60, sauf le n° 27 (une PR sans rapport avec le cadrage). 46 au lancement, 10 aux paliers 2 et 3. Ajoutés le 29/12 : F7 (n° 71) et M8 (n° 73), dans un second temps : il ne bloque pas la mise en relation ; M9 (n° 75), avant le premier agent réel.
 
 Renvoyé à une V3, sans ticket : création d'un site par le référent (ancien RF1), carte du site, recommandation d'un mode, homologation de sécurité.
 
@@ -119,8 +119,9 @@ Ordre : A1, puis A2, puis A3 et A4.
 | M7 | Me prévenir quand un collègue compatible s'inscrit | [45](https://github.com/MTES-MCT/mon-trajet-travail/issues/45) | Prêt | oui |
 | M3b | Mise en relation sans partage d'adresse e-mail | [46](https://github.com/MTES-MCT/mon-trajet-travail/issues/46) | En attente | oui |
 | M8 | Demander à l'agent comment il peut covoiturer, dans « Mes alternatives » | [73](https://github.com/MTES-MCT/mon-trajet-travail/issues/73) | Second temps | oui |
+| M9 | Refuser la mise en relation dans « Mes alternatives », et changer d'avis | [75](https://github.com/MTES-MCT/mon-trajet-travail/issues/75) | Au backlog | oui |
 
-Ordre : M1a, M1b, puis M2, M3, M4 ; en parallèle M5, M6, M7. M3b au palier 2 (décision du 19/12 : le cas sans partage d'adresse vient dans un second temps). M8 après le démarrage de la mise en relation (décision du 29/12).
+Ordre : M1a, M1b, puis M2, M3, M4 ; en parallèle M5, M6, M7. M3b au palier 2 (décision du 19/12 : le cas sans partage d'adresse vient dans un second temps). M8 après le démarrage de la mise en relation (décision du 29/12). M9 après A3 et avant le premier agent réel.
 
 ## Lot 6 — Mesure et suivi
 

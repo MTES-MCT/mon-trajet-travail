@@ -182,7 +182,9 @@ class FormulaireHoraires(FormulaireEtape):
     accord_donnees = forms.BooleanField(
         label="J'accepte le traitement de mes données (RGPD) et une éventuelle mise en relation "
         "avec des collègues, dans le cadre d'alternatives avantageuses",
-        help_text="Vous pourrez refuser la mise en relation à tout moment dans votre profil.",
+        help_text=(
+            "Vous pourrez refuser la mise en relation à tout moment dans « Mes alternatives »."
+        ),
         error_messages={"required": "Pour voir votre bilan, vous devez donner votre accord."},
     )
 

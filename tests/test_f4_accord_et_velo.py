@@ -108,7 +108,9 @@ def test_f4_02_sans_accord_le_formulaire_n_est_pas_termine(ecran, live_server):
 def test_f4_03_l_accord_annonce_la_mise_en_relation_et_le_refus_possible(ecran):
     accord = ecran.get_by_role("checkbox", name=ACCORD)
     expect(accord).to_have_accessible_name(re.compile("éventuelle mise en relation"))
-    expect(ecran.get_by_text("refuser la mise en relation à tout moment")).to_be_visible()
+    expect(accord).to_have_accessible_description(
+        re.compile("refuser la mise en relation à tout moment dans « Mes alternatives »")
+    )
 
 
 def test_f4_04_le_formulaire_est_termine_et_l_accord_est_date(ecran):

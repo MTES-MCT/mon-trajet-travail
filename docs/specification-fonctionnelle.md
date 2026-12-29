@@ -56,7 +56,7 @@ Absents de cet écran : la contrainte de santé ou de handicap (ticket F3b, en a
 
 - **Je peux accompagner un collègue pour un premier trajet à vélo** : la case n'apparaît que si un jour de la semaine est à vélo. Retirer le vélo de sa semaine, à l'étape 1, retire aussi ce volontariat.
 - **Précisions complémentaires (facultatif)** : texte libre, 500 caractères au plus. L'aide demande de ne rien écrire sur sa santé ni sur une autre personne.
-- **J'accepte le traitement de mes données (RGPD) et une éventuelle mise en relation avec des collègues, dans le cadre d'alternatives avantageuses** : case non cochée par défaut, obligatoire pour voir son bilan. L'agent participe donc à la mise en relation ; il pourra la refuser dans son profil (à développer).
+- **J'accepte le traitement de mes données (RGPD) et une éventuelle mise en relation avec des collègues, dans le cadre d'alternatives avantageuses** : case non cochée par défaut, obligatoire pour voir son bilan. L'agent participe donc à la mise en relation ; il pourra la refuser en décochant une case dans « Mes alternatives » (à développer, ticket M9).
 
 Règles :
 
