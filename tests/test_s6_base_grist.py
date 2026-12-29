@@ -166,3 +166,33 @@ def test_s6_14_une_connexion_coupee_donne_une_erreur_claire(settings):
         settings.GRIST_URL = f"http://127.0.0.1:{serveur.getsockname()[1]}"
         with pytest.raises(client.ErreurGrist, match="ne répond pas"):
             client.lire_tables()
+
+
+def test_s6_15_un_titre_change_dans_grist_ne_casse_pas_le_lien(grist):
+    lancer_la_commande()
+    # Une base créée avant ce réglage : la commande le pose aussi.
+    grist.colonnes("Sites")["Nom"]["untieColIdFromLabel"] = False
+    assert "Sites : identifiants fixés (Nom)" in lancer_la_commande()
+
+    for table, colonnes in TABLES.items():
+        for nom in colonnes:
+            grist.modifier_colonne(table, nom, {"label": "Titre de l'équipe"})
+    assert "rien à modifier" in lancer_la_commande()
+    for table, colonnes in TABLES.items():
+        assert set(grist.colonnes(table)) == set(colonnes)
+        assert all(c["label"] == "Titre de l'équipe" for c in grist.colonnes(table).values())
+
+
+@pytest.mark.parametrize("en_conflit", ["Agents.SITE", "referents"])
+def test_s6_16_des_majuscules_differentes_arretent_tout_avant_d_ecrire(grist, en_conflit):
+    lancer_la_commande()
+    if en_conflit == "referents":
+        grist.tables["referents"] = grist.tables.pop("Referents")
+    else:
+        next(c for c in grist.tables["Agents"] if c["id"] == "Site")["id"] = "SITE"
+    del grist.tables["Parametres"]
+    grist.ecritures.clear()
+
+    with pytest.raises(CommandError, match=re.escape(en_conflit)):
+        lancer_la_commande()
+    assert grist.ecritures == []

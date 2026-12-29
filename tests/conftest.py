@@ -27,11 +27,21 @@ class FauxGrist:
 
     def ajouter_colonnes(self, table, colonnes):
         for colonne in colonnes:
-            assert colonne["id"] not in self.colonnes(table), "colonne en double"
+            presentes = {nom.lower() for nom in self.colonnes(table)}
+            assert colonne["id"].lower() not in presentes, "colonne en double"
+            # Comme le vrai Grist, qui ignore ce réglage à la création.
+            colonne["fields"]["untieColIdFromLabel"] = False
             type_ = colonne["fields"]["type"]
             if type_.startswith(("Ref:", "RefList:")):
                 assert type_.split(":")[1] in self.tables, "lien vers une table absente"
             self.tables[table].append(colonne)
+
+    def modifier_colonne(self, table, nom, reglages):
+        """Comme Grist : un nouveau titre change l'identifiant, sauf s'il est fixé."""
+        colonne = next(c for c in self.tables[table] if c["id"] == nom)
+        colonne["fields"].update(reglages)
+        if "label" in reglages and not colonne["fields"]["untieColIdFromLabel"]:
+            colonne["id"] = reglages["label"].replace(" ", "_")
 
     def ajouter_ou_remplacer(self, table, lignes, cle, valeurs):
         colonnes = self.colonnes(table)
@@ -57,7 +67,8 @@ class FauxGrist:
             return {"tables": [{"id": table} for table in self.tables]}
         if chemin == "/tables":
             for table in corps["tables"]:
-                assert table["id"] not in self.tables, "table en double"
+                presentes = {nom.lower() for nom in self.tables}
+                assert table["id"].lower() not in presentes, "table en double"
                 self.tables[table["id"]] = []
                 self.ajouter_colonnes(table["id"], table["columns"])
             return {}
@@ -69,7 +80,7 @@ class FauxGrist:
                 self.ajouter_colonnes(table, corps["columns"])
             else:
                 for colonne in corps["columns"]:
-                    self.colonnes(table)[colonne["id"]].update(colonne["fields"])
+                    self.modifier_colonne(table, colonne["id"], colonne["fields"])
             return {}
         lignes = self.lignes.setdefault(table, [])
         if methode == "POST":

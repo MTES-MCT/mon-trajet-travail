@@ -1,0 +1,62 @@
+/* Barre de coût : le DSFR n'a pas de composant pour cela. Couleurs du DSFR (clair et sombre).
+   Chaque part a aussi son motif et sa ligne écrite dans la légende. */
+.cout-barre {
+  display: flex;
+  gap: 2px;
+  height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cout-barre span {
+  flex-basis: 0;
+}
+
+.cout-repere {
+  display: inline-block;
+  height: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  width: 1rem;
+}
+
+.cout-carburant {
+  background-color: var(--background-action-high-blue-france);
+}
+
+.cout-usure {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--background-action-high-blue-france) 0 3px,
+    var(--background-default-grey) 3px 7px
+  );
+  border: 1px solid var(--border-action-high-blue-france);
+}
+
+.cout-assurance {
+  background: radial-gradient(
+      circle,
+      var(--background-action-high-blue-france) 1.5px,
+      transparent 2px
+    )
+    0 0 / 7px 7px;
+  border: 1px solid var(--border-action-high-blue-france);
+}
+
+.cout-legende {
+  margin-bottom: 0.75rem;
+}
+
+/* Une icône et son texte : le texte reste aligné quand il passe à la ligne. */
+.bilan-repere {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Contraste élevé de Windows : garder les parts visibles. */
+@media (forced-colors: active) {
+  .cout-barre span,
+  .cout-repere {
+    border: 1px solid;
+    forced-color-adjust: none;
+  }
+}
