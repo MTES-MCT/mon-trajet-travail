@@ -154,7 +154,7 @@ Décision du 16/12/2026. Tant que la version réelle ne contient aucune donnée 
 - la CI est verte et le relecteur ne signale aucun constat bloquant ;
 - l'auteur a fait la recette lui-même, critère par critère, et l'a noté dans la PR.
 
-**En zone sensible** (décision du 29/12/2026, valable dès que Baptiste l'a confirmée dans `docs/DECISIONS.md`) : pendant cette période, une PR peut être fusionnée sans l'avis du développeur référent si toutes ces conditions sont réunies :
+**En zone sensible** (décision du 29/12/2026) : pendant cette période, une PR peut être fusionnée sans l'avis du développeur référent si toutes ces conditions sont réunies :
 
 - l'autre membre de l'équipe a fait la recette ;
 - `/audit-securite` ne signale rien de critique ni d'élevé ;
