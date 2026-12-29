@@ -2,10 +2,15 @@
 {% load static dsfr_tags %}
 
 {% block etape %}
-  {% dsfr_stepper current_step_id="2" total_steps="3" current_step_title="Mes horaires et mes contraintes" next_step_title="Avec mes collègues" heading_tag="h1" %}
+  {% dsfr_stepper current_step_id="2" total_steps="2" current_step_title="Mes horaires et mes contraintes" heading_tag="h1" %}
   <form method="post" novalidate>
     {% csrf_token %}
-    <p class="fr-text--sm">Les horaires sont obligatoires, les contraintes sont facultatives.</p>
+    {% if formulaire.non_field_errors %}
+      <div class="fr-alert fr-alert--error fr-mb-4w" id="etape-1-incomplete" tabindex="-1" autofocus>
+        {% for erreur in formulaire.non_field_errors %}<p>{{ erreur }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    <p class="fr-text--sm">Les questions marquées d'un astérisque (*) sont obligatoires.</p>
 
     {{ formulaire.heure_arrivee.as_field_group }}
     {{ formulaire.arrivee.as_field_group }}
@@ -25,9 +30,17 @@
       </div>
     </fieldset>
 
-    {# « Continuer » reste le premier bouton : c'est lui que déclenche la touche Entrée. #}
+    {% if formulaire.accompagnement_velo %}{{ formulaire.accompagnement_velo.as_field_group }}{% endif %}
+    {{ formulaire.precisions.as_field_group }}
+
+    <div class="fr-background-alt--grey fr-p-2w fr-mt-4w fr-mb-4w">
+      {{ formulaire.accord_donnees.as_field_group }}
+      <p class="fr-text--sm fr-mb-0">La politique de confidentialité n'est pas encore disponible.</p>
+    </div>
+
+    {# « Voir mon bilan » reste le premier bouton : c'est lui que déclenche la touche Entrée. #}
     <ul class="fr-btns-group fr-btns-group--inline-md">
-      <li><button type="submit" class="fr-btn">Continuer</button></li>
+      <li><button type="submit" class="fr-btn">Voir mon bilan</button></li>
       <li><button type="submit" name="precedente" class="fr-btn fr-btn--secondary">Étape précédente</button></li>
     </ul>
   </form>

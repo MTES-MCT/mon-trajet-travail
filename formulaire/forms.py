@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 from dsfr.forms import DsfrBaseForm
 from dsfr.utils import dsfr_input_class_attr
 from dsfr.widgets import InlineCheckboxSelectMultiple, InlineRadioSelect
@@ -11,7 +12,24 @@ def options(valeurs, vide=None):
     return premiere + [(valeur, choix.LIBELLES.get(valeur, valeur)) for valeur in valeurs]
 
 
-class FormulaireSemaine(DsfrBaseForm):
+class FormulaireEtape(DsfrBaseForm):
+    """Base des étapes. `deja` : les réponses déjà enregistrées, toutes étapes confondues."""
+
+    def __init__(self, *args, deja=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.deja = deja or {}
+
+    @classmethod
+    def est_complete(cls, reponses):
+        """Les réponses enregistrées suffisent-elles pour valider cette étape ?"""
+        return cls(cls.depuis_reponses(reponses), deja=reponses).is_valid()
+
+    def retrait(self):
+        """L'accord retiré, s'il y en a un : seule l'étape 2 le demande."""
+        return {}
+
+
+class FormulaireSemaine(FormulaireEtape):
     """Étape 1 : la semaine habituelle, le carburant et les aides perçues."""
 
     carburant = forms.ChoiceField(
@@ -76,12 +94,16 @@ class FormulaireSemaine(DsfrBaseForm):
 
     def reponses(self):
         donnees = self.cleaned_data
-        return {
+        reponses = {
             "semaine": {jour: donnees[jour] for jour in choix.JOURS},
             "carburant": donnees["carburant"],
             "forfait_mobilites_durables": donnees["forfait_mobilites_durables"],
             "abonnement_pris_en_charge": donnees["abonnement_pris_en_charge"],
         }
+        if choix.VELO not in reponses["semaine"].values():
+            # L'étape 2 ne pose plus la question : l'ancienne réponse ne doit pas rester.
+            reponses["accompagnement_velo"] = False
+        return reponses
 
 
 def champ_heure(label, message):
@@ -110,8 +132,15 @@ def champ_jours(label):
     )
 
 
-class FormulaireHoraires(DsfrBaseForm):
-    """Étape 2 : les horaires et les contraintes. Les contraintes sont facultatives."""
+class ChampTexteLong(forms.CharField):
+    """Le navigateur compte un retour à la ligne pour un caractère, mais en envoie deux."""
+
+    def to_python(self, valeur):
+        return super().to_python(valeur).replace("\r\n", "\n")
+
+
+class FormulaireHoraires(FormulaireEtape):
+    """Étape 2 : les horaires, les contraintes (facultatives) et l'accord sur les données."""
 
     heure_arrivee = champ_heure("J'arrive au travail à", "Indiquez votre heure d'arrivée.")
     arrivee = champ_souplesse(
@@ -140,6 +169,28 @@ class FormulaireHoraires(DsfrBaseForm):
     deplacements_professionnels = forms.BooleanField(
         label="J'ai des déplacements professionnels en journée avec ma voiture", required=False
     )
+    accompagnement_velo = forms.BooleanField(
+        label="Je peux accompagner un collègue pour un premier trajet à vélo", required=False
+    )
+    precisions = ChampTexteLong(
+        label="Précisions complémentaires (facultatif)",
+        help_text="N'écrivez rien sur votre santé, ni sur une autre personne. 500 caractères au plus.",
+        widget=forms.Textarea(attrs={"rows": 3}),
+        max_length=500,
+        required=False,
+    )
+    accord_donnees = forms.BooleanField(
+        label="J'accepte le traitement de mes données (RGPD) et une éventuelle mise en relation "
+        "avec des collègues, dans le cadre d'alternatives avantageuses",
+        help_text="Vous pourrez refuser la mise en relation à tout moment dans votre profil.",
+        error_messages={"required": "Pour voir votre bilan, vous devez donner votre accord."},
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Sans jour à vélo, la question n'est pas posée.
+        if choix.VELO not in self.deja.get("semaine", {}).values():
+            del self.fields["accompagnement_velo"]
 
     def clean(self):
         donnees = super().clean()
@@ -154,10 +205,17 @@ class FormulaireHoraires(DsfrBaseForm):
                 self.errors.pop(jours, None)
             elif not donnees.get(jours) and jours not in self.errors:
                 self.add_error(jours, "Choisissez au moins un jour, ou décochez la contrainte.")
+        if not FormulaireSemaine.est_complete(self.deja):
+            self.add_error(
+                None,
+                "Il manque des réponses à l'étape 1. "
+                "Revenez-y avec le bouton «\u00a0Étape précédente\u00a0».",
+            )
         return donnees
 
     def premier_champ_en_erreur(self):
-        return next(nom for nom in self.fields if nom in self.errors)
+        # None : l'erreur porte sur l'étape 1, le message est en haut de l'écran.
+        return next((nom for nom in self.fields if nom in self.errors), None)
 
     # Passage entre les champs de l'écran et les réponses enregistrées. « Étape précédente »
     # n'exige pas un écran complet : None veut dire « réponse manquante ou non valable », et
@@ -186,4 +244,20 @@ class FormulaireHoraires(DsfrBaseForm):
                 reponses[f"{nom}_souple"] = valeur == choix.SOUPLE if valeur else None
             else:
                 reponses[nom] = valeur
-        return reponses
+        accord = bool(reponses["accord_donnees"])
+        # La date est celle du choix ; le confirmer plus tard ne la change pas.
+        date = self.deja.get("accord_donnees_le")
+        if accord != self.deja.get("accord_donnees", False):
+            date = timezone.localdate().isoformat()
+        return reponses | {"accord_donnees": accord, "accord_donnees_le": date}
+
+    def retrait(self):
+        """L'accord retiré, à enregistrer même si l'écran comporte des erreurs."""
+        reponses = self.reponses()
+        if not self.deja.get("accord_donnees") or reponses["accord_donnees"]:
+            return {}
+        return {
+            "accord_donnees": False,
+            "accord_donnees_le": reponses["accord_donnees_le"],
+            "formulaire_termine": False,
+        }

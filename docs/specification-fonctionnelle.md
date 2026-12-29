@@ -21,9 +21,7 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 ### 2. Connexion (ProConnect)
 *À rédiger.*
 
-### 3. Formulaire : votre trajet, vos horaires, avec les autres
-*Étape 3 à rédiger.*
-
+### 3. Formulaire : mon trajet, mes horaires et mes contraintes
 **Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
 - **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
@@ -48,13 +46,29 @@ Règles :
 
 - l'heure de départ doit être après l'heure d'arrivée, sinon un message s'affiche sous l'heure de départ ;
 - une contrainte du matin ou du soir cochée demande au moins un jour ; décochée, ses jours sont ignorés ;
-- « Continuer » enregistre les réponses et mène à l'étape 3 ; un retour sur l'étape 2 retrouve les choix précédents ;
-- « Étape précédente », en bas de l'écran, garde les réponses même s'il en manque, et ramène à l'étape 1. Une réponse effacée ou non valable est enregistrée comme manquante : l'ancienne ne revient pas. Si le départ n'est pas après l'arrivée, c'est l'heure de départ qui est à redonner. Une étape 2 enregistrée peut donc être incomplète : le bilan devra le vérifier ;
+- « Voir mon bilan » enregistre les réponses ; un retour sur l'étape 2 retrouve les choix précédents ;
+- « Étape précédente », en bas de l'écran, garde les réponses même s'il en manque, et ramène à l'étape 1. Une réponse effacée ou non valable est enregistrée comme manquante : l'ancienne ne revient pas. Si le départ n'est pas après l'arrivée, c'est l'heure de départ qui est à redonner. Une étape 2 enregistrée peut donc être incomplète : le bilan ne s'ouvre que si le formulaire est terminé ;
 - sans JavaScript, les jours restent affichés ; le serveur applique les mêmes règles.
 
 Absents de cet écran : la contrainte de santé ou de handicap (ticket F3b, en attente de l'avis du délégué à la protection des données) et le rappel « Déjà calculé » de la maquette (ticket B3).
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. L'étape 3 (`/mes-collegues/`) est une page d'attente. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Fin de l'étape 2 : accompagnement à vélo, précisions et accord (ticket F4).**
+
+- **Je peux accompagner un collègue pour un premier trajet à vélo** : la case n'apparaît que si un jour de la semaine est à vélo. Retirer le vélo de sa semaine, à l'étape 1, retire aussi ce volontariat.
+- **Précisions complémentaires (facultatif)** : texte libre, 500 caractères au plus. L'aide demande de ne rien écrire sur sa santé ni sur une autre personne.
+- **J'accepte le traitement de mes données (RGPD) et une éventuelle mise en relation avec des collègues, dans le cadre d'alternatives avantageuses** : case non cochée par défaut, obligatoire pour voir son bilan. L'agent participe donc à la mise en relation ; il pourra la refuser dans son profil (à développer).
+
+Règles :
+
+- « Voir mon bilan » termine le formulaire et mène à `/mon-bilan/`. S'il manque une réponse à l'étape 1, un message en haut de l'écran le dit et le formulaire n'est pas terminé ;
+- l'accord porte la date où il a été donné ou retiré ; le confirmer plus tard ne la change pas ;
+- **un accord retiré compte tout de suite**, avec les deux boutons, même si l'écran affiche une erreur : le formulaire n'est plus terminé et le bilan se referme ;
+- revenir en arrière en laissant une réponse obligatoire vide referme aussi le bilan ;
+- **rien ne doit être proposé à un collègue tant que le formulaire n'est pas terminé** : la mise en relation devra le vérifier.
+
+Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
+
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) est une page d'attente, ouverte seulement quand le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
 
 ### 4. Bilan et alternatives
 *À rédiger.*

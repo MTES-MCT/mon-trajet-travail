@@ -65,6 +65,6 @@ Ne pas utiliser `--no-verify`.
 
 **Cause.** « Étape précédente » était un simple lien : seul « Continuer » enregistrait. Les heures semblaient gardées parce qu'elles venaient d'un enregistrement précédent.
 
-**Solution.** « Étape précédente » est un bouton du formulaire, qui enregistre les réponses avant de revenir. Une réponse vide ou non valable remplace l'ancienne. Faire de même à l'étape 3.
+**Solution.** « Étape précédente » est un bouton du formulaire, qui enregistre les réponses avant de revenir. Une réponse vide ou non valable remplace l'ancienne. Faire de même sur tout nouvel écran du formulaire.
 
 **Comment vérifier.** `.venv/bin/pytest tests/test_f3_horaires_contraintes.py -k f3_10` (Windows : `.venv\Scripts\pytest tests\test_f3_horaires_contraintes.py -k f3_10`) passe.
