@@ -36,9 +36,9 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F3-01 | #21 | L'étape 2 du formulaire | L'agent saisit ses deux heures et leur souplesse et continue ; ou il les laisse vides | Ses réponses sont enregistrées, avec celles de l'étape 1 ; ou un message lié à chaque question s'affiche | Oui, avec l'enregistrement provisoire en mémoire ; à refaire avec Grist |
 | F3-02 | #21 | Une heure de départ avant ou égale à l'heure d'arrivée | L'agent continue | Un message lié à l'heure de départ s'affiche ; rien n'est enregistré | Oui |
 | F3-03 | #21 | La case d'une contrainte du matin ou du soir | L'agent la coche, choisit ses jours, ou la décoche | Les jours apparaissent et sont enregistrés ; sans jour choisi, un message s'affiche ; décochée, aucun jour n'est enregistré | Oui |
-| F3-04 | #21 | Aucune contrainte cochée | L'agent continue | Il passe à l'étape 3 | Oui |
-| F3-05 | #21 | Un agent qui a rempli l'étape 2 | Il revient dessus depuis l'étape 3 | Il retrouve toutes ses réponses | Oui |
-| F3-06 | #21 | L'étape 2, avec et sans erreurs, et la page d'attente de l'étape 3 | Le contrôle d'accessibilité passe, puis on fait les choix au clavier | Aucune erreur ; les cases et les jours s'utilisent sans souris | Oui ; la saisie de l'heure au clavier et le lecteur d'écran se vérifient à la main |
+| F3-04 | #21 | Aucune contrainte cochée | L'agent clique sur « Voir mon bilan » | Il arrive sur son bilan | Oui |
+| F3-05 | #21 | Un agent qui a rempli l'étape 2 | Il revient dessus depuis son bilan | Il retrouve toutes ses réponses | Oui |
+| F3-06 | #21 | L'étape 2, avec et sans erreurs | Le contrôle d'accessibilité passe, puis on fait les choix au clavier | Aucune erreur ; les cases et les jours s'utilisent sans souris | Oui ; la saisie de l'heure au clavier et le lecteur d'écran se vérifient à la main |
 | F3-07 | #21 | Un écran de 390 px ou de 1 280 px de large | L'étape 2 s'affiche | Aucun défilement horizontal | Oui ; l'aspect visuel se regarde à la main |
 | F3-08 | #21 | Un envoi fabriqué, avec une heure, une souplesse ou un jour impossible | Le serveur le reçoit | Il le refuse, avec une erreur sur ce champ, et n'enregistre rien | Oui |
 | F3-09 | #21 | Un navigateur sans JavaScript | L'agent choisit un jour sans cocher la contrainte, puis continue | Les jours étaient visibles ; le serveur les ignore | Oui |

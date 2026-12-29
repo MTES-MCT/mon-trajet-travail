@@ -1,8 +1,0 @@
-{% extends "formulaire/etape.html" %}
-{% load dsfr_tags %}
-
-{% block etape %}
-  {% dsfr_stepper current_step_id="3" total_steps="3" current_step_title="Avec mes collègues" heading_tag="h1" %}
-  <p>Vos réponses de l'étape 2 sont enregistrées. Cette étape n'est pas encore disponible.</p>
-  <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mes_horaires' %}">Étape précédente</a>
-{% endblock etape %}

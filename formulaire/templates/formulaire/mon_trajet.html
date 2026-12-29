@@ -2,7 +2,7 @@
 {% load static dsfr_tags %}
 
 {% block etape %}
-  {% dsfr_stepper current_step_id="1" total_steps="3" current_step_title="Mon trajet" next_step_title="Mes horaires et mes contraintes" heading_tag="h1" %}
+  {% dsfr_stepper current_step_id="1" total_steps="2" current_step_title="Mon trajet" next_step_title="Mes horaires et mes contraintes" heading_tag="h1" %}
 
   <form method="post" novalidate>
     {% csrf_token %}

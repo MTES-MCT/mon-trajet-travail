@@ -160,8 +160,9 @@ def fabriquer_agent(hasard, numero, site, administration, mode):
         "places": hasard.choice([1, 2, 3]) if conduit else None,
         "detour_minutes": hasard.choice([5, 10, 15]) if conduit else None,
         "accompagnement_velo": VELO in modes and hasard.random() < 0.5,
-        "accord_etre_propose": hasard.random() < 0.85,
-        "accord_partage_email": hasard.random() < 0.8,
+        # Participation par défaut, refus possible dans le profil : un agent sur quatre environ refuse.
+        # Deux tirages, comme avant le 29/12, pour ne pas changer les autres agents.
+        "mise_en_relation": max(hasard.random(), hasard.random()) < 0.87,
     }
 
 
