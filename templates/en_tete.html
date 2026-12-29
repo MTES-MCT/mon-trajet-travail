@@ -1,9 +1,12 @@
 {% extends "dsfr/header.html" %}
-{% comment %}En-tête DSFR : bloc marque et nom du service, sans menu pour l'instant.{% endcomment %}
+{% comment %}
+  En-tête DSFR : bloc marque et nom du service.
+  Le menu (onglets) n'apparaît que dans l'espace de l'agent.
+{% endcomment %}
 
 {% block brand %}<p class="fr-logo">république<br />française</p>{% endblock brand %}
 
-{% block burger_menu %}{% endblock burger_menu %}
+{% block burger_menu %}{% if onglet %}{{ block.super }}{% endif %}{% endblock burger_menu %}
 
 {% block service_title %}
   <a href="/" title="Accueil — Mon Trajet Travail">
@@ -13,4 +16,23 @@
 
 {% block header_tools_wrapper %}{% endblock header_tools_wrapper %}
 
-{% block main_menu %}{% endblock main_menu %}
+{% block main_menu %}
+  {% if onglet %}
+    <div class="fr-header__menu fr-modal" id="fr-menu-mobile" aria-labelledby="fr-btn-menu-mobile">
+      <div class="fr-container">
+        <button type="button" class="fr-btn--close fr-btn" aria-controls="fr-menu-mobile">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+        <nav role="navigation" class="fr-nav" id="fr-navigation" aria-label="Menu principal">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="{% url 'mon_bilan' %}"{% if onglet == "mon_bilan" %} aria-current="page"{% endif %}>Mon bilan</a>
+            </li>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link" href="{% url 'mes_alternatives' %}"{% if onglet == "mes_alternatives" %} aria-current="page"{% endif %}>Mes alternatives</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  {% endif %}
+{% endblock main_menu %}

@@ -68,10 +68,28 @@ Règles :
 
 Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
 
-**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) est une page d'attente, ouverte seulement quand le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Provisoire.** Tant que la connexion (C1) et la base Grist n'existent pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé.
 
 ### 4. Bilan et alternatives
-*À rédiger.*
+
+**« Mon bilan » (ticket B3).** Adresse : `/mon-bilan/`. C'est le premier onglet de l'espace de l'agent ; le second est « Mes alternatives » (`/mes-alternatives/`, page d'attente jusqu'au ticket A3). Sur mobile, les onglets sont dans le menu. L'espace ne s'ouvre que si le formulaire est terminé.
+
+L'agent y lit :
+
+- sa dépense par an et par mois ;
+- s'il vient en voiture seule : le coût mensuel de sa voiture, une barre et une légende écrite en trois parts (carburant, usure et entretien, assurance), et « Dont … € invisibles à la pompe » (usure, entretien et assurance). Ses autres trajets sont donnés à part, s'ils coûtent quelque chose ;
+- ses heures de trajet par mois, dont les heures au volant, et son CO₂ par mois ;
+- dans « Détail du calcul », replié : son rythme par mode, ses kilomètres, ses totaux par an, ce qui n'est pas compté, et un lien vers « Méthode et sources » (`/methode-et-sources/`, à compléter : question 12).
+
+**Sans jour en voiture seule**, l'écran ne parle ni de pompe, ni de volant, ni de voiture : dépense, « … h de trajet par mois », CO₂ et détail.
+
+**Bilan en attente** : un message dit que les trajets sont en cours de calcul et que les réponses sont enregistrées. Aucun montant n'est affiché.
+
+Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un agent ne voit que son bilan : l'écran ne lit aucun identifiant dans l'adresse web.
+
+**Provisoire.** Le calcul n'existe pas encore (ticket B2) : l'écran affiche un exemple fictif (`donnees_fictives/bilans.json`), avec ou sans voiture selon la semaine de l'agent, et le dit en haut de page. L'exemple a sa propre semaine : elle peut différer de celle saisie. La carte du trajet viendra avec le ticket B5. En ligne, ces pages sont introuvables.
+
+**« Mes alternatives »** : *à rédiger (ticket A3).*
 
 ### 5. Préparer mon premier trajet
 *À rédiger.*

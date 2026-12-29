@@ -1,0 +1,10 @@
+{% extends "bilan/espace.html" %}
+
+{% block ecran %}
+  <h1>Bilan de mes trajets actuels</h1>
+  <div class="fr-alert fr-alert--info fr-mb-4w">
+    <h2 class="fr-alert__title">Votre bilan n'est pas encore prêt</h2>
+    <p>Vos trajets sont en cours de calcul. Vos réponses sont bien enregistrées : revenez un peu plus tard.</p>
+  </div>
+  <a class="fr-btn fr-btn--secondary" href="{% url 'mon_trajet' %}">Modifier mes réponses</a>
+{% endblock ecran %}

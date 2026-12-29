@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static dsfr_tags %}
+{% comment %}Gabarit commun aux écrans de l'espace de l'agent.{% endcomment %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'bilan/bilan.css' %}">{% endblock extra_css %}
+
+{% block content %}
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-8 fr-col-lg-7">
+      {% block ecran %}{% endblock ecran %}
+    </div>
+  </div>
+{% endblock content %}

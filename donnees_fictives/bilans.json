@@ -1,0 +1,52 @@
+{
+  "avec_voiture": {
+    "etat": "calcule",
+    "semaine": {
+      "lundi": "Voiture seule",
+      "mardi": "Voiture seule",
+      "mercredi": "Voiture seule",
+      "jeudi": "Vélo / trottinette",
+      "vendredi": "Voiture seule"
+    },
+    "cout_an": 1440,
+    "cout_mois": 120,
+    "voiture": {
+      "carburant": "Diesel",
+      "cout_carburant": 52,
+      "cout_usure": 40,
+      "cout_assurance": 26,
+      "heures_mois": 13
+    },
+    "cout_autres_modes": 2,
+    "heures_mois": 18,
+    "heures_an": 216,
+    "co2_mois": 91,
+    "co2_an": 1092,
+    "km_mois": 520,
+    "trajets_mois": 43,
+    "minutes_par_trajet": {"Voiture seule": 23, "Vélo / trottinette": 35},
+    "non_compte": ["Le temps pour se garer", "Le parking payant"]
+  },
+  "sans_voiture": {
+    "etat": "calcule",
+    "semaine": {
+      "lundi": "Transports en commun",
+      "mardi": "Transports en commun",
+      "mercredi": "Télétravail",
+      "jeudi": "Vélo / trottinette",
+      "vendredi": "Transports en commun"
+    },
+    "cout_an": 516,
+    "cout_mois": 43,
+    "voiture": null,
+    "cout_autres_modes": 43,
+    "heures_mois": 20,
+    "heures_an": 240,
+    "co2_mois": 12,
+    "co2_an": 144,
+    "km_mois": 416,
+    "trajets_mois": 35,
+    "minutes_par_trajet": {"Transports en commun": 34, "Vélo / trottinette": 35},
+    "non_compte": ["La part de l'abonnement remboursée par l'employeur"]
+  }
+}
