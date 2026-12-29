@@ -70,7 +70,7 @@ def test_f4_01_l_accompagnement_a_velo_est_propose_avec_un_jour_a_velo(ecran):
     cocher(ecran, VELO)
     cocher(ecran, ACCORD)
     voir_mon_bilan(ecran)
-    verifier_titre(ecran, "Mon bilan")
+    verifier_titre(ecran, "Bilan de mes trajets domicile-travail actuels")
     assert reponses.lire(AGENT)["accompagnement_velo"] is True
 
 
@@ -118,7 +118,7 @@ def test_f4_04_le_formulaire_est_termine_et_l_accord_est_date(ecran):
     cocher(ecran, ACCORD)
     voir_mon_bilan(ecran)
 
-    verifier_titre(ecran, "Mon bilan")
+    verifier_titre(ecran, "Bilan de mes trajets domicile-travail actuels")
     enregistre = reponses.lire(AGENT)
     assert enregistre["formulaire_termine"] is True
     assert enregistre["accord_donnees"] is True
@@ -230,15 +230,6 @@ def test_f4_10_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
 
 
 @pytest.mark.accessibilite
-def test_f4_10_page_d_attente_du_bilan_sans_erreur_d_accessibilite(live_server, page):
-    reponses.enregistrer(AGENT, {"formulaire_termine": True})
-    page.goto(live_server.url + "/mon-bilan/")
-    verifier_titre(page, "Mon bilan")
-    resultats = Axe().run(page)
-    assert resultats.violations_count == 0, resultats.generate_report()
-
-
-@pytest.mark.accessibilite
 def test_f4_10_tout_se_remplit_au_clavier(ecran):
     ecran.get_by_role("checkbox", name=VELO).focus()
     ecran.keyboard.press("Space")
@@ -248,7 +239,7 @@ def test_f4_10_tout_se_remplit_au_clavier(ecran):
     expect(ecran.get_by_role("checkbox", name=ACCORD)).to_be_focused()
     ecran.keyboard.press("Space")
     ecran.keyboard.press("Enter")
-    verifier_titre(ecran, "Mon bilan")
+    verifier_titre(ecran, "Bilan de mes trajets domicile-travail actuels")
     enregistre = reponses.lire(AGENT)
     assert enregistre["accompagnement_velo"] is True
     assert enregistre["precisions"] == "Texte"

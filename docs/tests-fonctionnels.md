@@ -52,7 +52,14 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F4-07 | #22 | Un formulaire terminé | L'agent décoche son accord, puis clique sur l'un des deux boutons | L'accord est retiré tout de suite et le bilan se referme | Oui |
 | F4-08 | #22 | Le champ « Précisions complémentaires » | L'agent écrit un texte long, avec des retours à la ligne | 500 caractères sont acceptés, 501 refusés ; l'aide demande de ne rien écrire sur sa santé | Oui |
 | F4-09 | #22 | Le formulaire | L'agent le parcourt | Il compte deux étapes et ne pose aucune question sur le rôle, les places ou le détour en covoiturage | Oui |
-| F4-10 | #22 | L'étape 2, avec et sans erreurs, et la page d'attente du bilan | Le contrôle d'accessibilité passe, puis on remplit la fin de l'étape au clavier | Aucune erreur ; tout se fait sans souris | Oui ; le lecteur d'écran se vérifie à la main |
+| F4-10 | #22 | L'étape 2, avec et sans erreurs | Le contrôle d'accessibilité passe, puis on remplit la fin de l'étape au clavier | Aucune erreur ; tout se fait sans souris | Oui ; le lecteur d'écran se vérifie à la main |
+| B3-01 | #30 | Un bilan calculé, avec ou sans jour en voiture seule | L'agent ouvre « Mon bilan » | Il lit sa dépense par an et par mois, son temps et son CO₂ ; en voiture, les trois parts du coût ; sinon, ni pompe ni volant | Oui, avec un exemple fictif ; à refaire avec B2 |
+| B3-02 | #30 | L'écran du bilan | L'agent déplie « Détail du calcul » | Il lit son rythme, ses kilomètres, ce qui n'est pas compté, et un lien vers la méthode et les sources | Oui ; la page « Méthode et sources » reste à compléter |
+| B3-03 | #30 | Un écran de 390 px ou de 1 280 px | L'écran s'affiche, avec ou sans voiture, ou en attente | Aucun défilement horizontal, aucune erreur d'accessibilité | Oui ; l'aspect et le lecteur d'écran se vérifient à la main |
+| B3-04 | #30 | Un bilan « en attente » | L'agent ouvre l'écran | Un message l'explique, sans montant | Oui |
+| B3-05 | #30 | Deux agents | L'un tente d'ouvrir le bilan de l'autre par l'adresse | Il ne voit que le sien | En partie : à refaire avec la connexion (C1) |
+| B3-06 | #30 | L'espace de l'agent | Il passe d'un onglet à l'autre, sur ordinateur ou mobile ; ou son formulaire n'est pas terminé | L'onglet ouvert est signalé ; sans formulaire terminé, il revient à l'étape 1 | Oui |
+| B3-07 | #30 | Les bilans fictifs | On additionne leurs montants | Les parts font le total, et l'année fait douze mois | Oui |
 | S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
 | S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |
 | S4-03 | #7 | Une page avec une erreur d'accessibilité détectable | La CI tourne | « Accessibilité » est rouge | En partie : le test vérifie que l'erreur est détectée ; le rouge est vérifié une fois sur une PR d'essai |

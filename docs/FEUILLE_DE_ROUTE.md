@@ -87,7 +87,7 @@ Ordre : F1, F2, F3 après C2. F4 peut démarrer (accord provisoire du 23/12, que
 |---|---|---|---|---|
 | B1 | Paramètres de calcul : une seule valeur, avec sa source | [28](https://github.com/MTES-MCT/mon-trajet-travail/issues/28) | Prêt | non |
 | B2 | Calculer le bilan : coût, temps et CO₂ | [29](https://github.com/MTES-MCT/mon-trajet-travail/issues/29) | Prêt | non |
-| B3 | Écran « Mon bilan » | [30](https://github.com/MTES-MCT/mon-trajet-travail/issues/30) | Prêt | non |
+| B3 | Écran « Mon bilan » | [30](https://github.com/MTES-MCT/mon-trajet-travail/issues/30) | En cours : écran fait, calcul (B2) et carte (B5) à brancher | non |
 | B4 | Corriger mon trajet sur la carte | [31](https://github.com/MTES-MCT/mon-trajet-travail/issues/31) | Prêt | non |
 | B5 | Composant de carte : mon tracé, mon site, ma zone | [32](https://github.com/MTES-MCT/mon-trajet-travail/issues/32) | Prêt | oui |
 | B1b | Mettre à jour automatiquement le prix des carburants | [33](https://github.com/MTES-MCT/mon-trajet-travail/issues/33) | En attente | non |
