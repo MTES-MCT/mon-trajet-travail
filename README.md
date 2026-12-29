@@ -105,6 +105,28 @@ Ne pas modifier ce fichier à la main. Pour le changer, modifier `donnees_fictiv
 
 La commande redonne toujours les mêmes agents. Pour en obtenir d'autres sans toucher au fichier du dépôt : ajouter `--graine 7 --sortie autres-agents.json`.
 
+### 6. Travailler sur la base Grist (seulement si besoin)
+
+Les écrans n'en ont pas encore besoin. **Sur son poste, toujours utiliser le document de test, `MTT_test`**, jamais le vrai.
+
+1. Dans Grist, ouvrir le document de test, puis ses paramètres : on y lit son identifiant.
+2. Ajouter ces trois lignes au fichier `.env` et compléter après chaque `=`. La clé est un secret : ne la coller nulle part ailleurs.
+
+```
+GRIST_URL=
+GRIST_DOC_ID=
+GRIST_V2_API_KEY=
+```
+
+`GRIST_URL` est l'adresse du Grist, de `https://` jusqu'à `.fr`, sans la suite.
+
+3. Créer ou compléter les tables. La commande affiche le nom du document et attend « oui » avant d'écrire : vérifier que c'est le bon. Elle ne supprime rien, et la relancer est sans risque.
+
+- Mac : `.venv/bin/python manage.py mettre_a_jour_grist`
+- Windows : `.venv\Scripts\python manage.py mettre_a_jour_grist`
+
+**Règles d'accès, une fois par document, à la main.** Accès public désactivé dans le partage. Puis, dans « Règles d'accès », activer les permissions avancées et ajouter une règle par défaut avec le « + » du tableau « Toutes » : condition `user.Access != OWNER`, « Tout refuser ». Elle passe avant les lignes grisées, qui ne se suppriment pas. Le compte de service doit être propriétaire du document.
+
 ### Proxy du ministère (RIE)
 
 Derrière le proxy, l'installation (étape 1) doit passer par lui pour télécharger Python, les bibliothèques et le navigateur de test. Déclarer son adresse, à demander au support informatique, dans le terminal où l'on installe, avant les commandes :
@@ -112,6 +134,6 @@ Derrière le proxy, l'installation (étape 1) doit passer par lui pour télécha
 - Mac : `export HTTPS_PROXY=http://adresse-du-proxy:port`
 - Windows : `$env:HTTPS_PROXY = "http://adresse-du-proxy:port"`
 
-Ce réglage ne vaut que pour la fenêtre du terminal en cours. L'application elle-même n'appelle aucun service extérieur pour l'instant : le lancement et les tests n'ont pas besoin du proxy.
+Ce réglage ne vaut que pour la fenêtre du terminal en cours. Les écrans n'appellent aucun service extérieur pour l'instant : le lancement et les tests n'ont pas besoin du proxy. La commande `mettre_a_jour_grist`, elle, appelle Grist et utilise ce réglage s'il est présent.
 
 En cas de souci (par exemple un démarrage très lent), voir `docs/FAQ_PROBLEMES.md`.

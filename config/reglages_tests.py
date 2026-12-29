@@ -10,6 +10,12 @@ import secrets
 
 os.environ["DJANGO_SECRET_KEY"] = secrets.token_urlsafe(50)
 
+# Jamais le vrai Grist : une adresse locale où rien ne répond, un document et une clé tirés
+# au hasard. Ces valeurs passent avant celles du fichier .env.
+os.environ["GRIST_URL"] = "http://127.0.0.1:9"
+os.environ["GRIST_DOC_ID"] = secrets.token_urlsafe(16)
+os.environ["GRIST_V2_API_KEY"] = secrets.token_urlsafe(30)
+
 # Le pilote du navigateur de test (Playwright) et le serveur de test de Django
 # tournent ensemble : ce réglage, réservé aux tests, les laisse cohabiter.
 os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"

@@ -43,6 +43,20 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F3-08 | #21 | Un envoi fabriqué, avec une heure, une souplesse ou un jour impossible | Le serveur le reçoit | Il le refuse, avec une erreur sur ce champ, et n'enregistre rien | Oui |
 | F3-09 | #21 | Un navigateur sans JavaScript | L'agent choisit un jour sans cocher la contrainte, puis continue | Les jours étaient visibles ; le serveur les ignore | Oui |
 | F3-10 | #21 | L'étape 2 modifiée, complète ou non, sans avoir cliqué sur « Continuer » | L'agent clique sur « Étape précédente », puis revient | Il retrouve ses réponses, contraintes et jours compris ; une réponse retirée ou non valable est vide, l'ancienne ne revient pas ; « Continuer » exige toujours celles qui manquent | Oui |
+| S6-01 | #9 | Un document Grist vide | On lance la commande de mise à jour, puis on la relance | Les cinq tables existent avec les bons types ; la seconde fois, rien n'est modifié | Oui, avec un faux Grist ; à vérifier aussi à la main sur le document de test |
+| S6-02 | #9 | Une table et une colonne ajoutées par l'équipe, et une colonne prévue qui manque | On relance la commande | La colonne manquante est ajoutée ; le reste est conservé | Oui, avec un faux Grist |
+| S6-03 | #9 | Une colonne d'un autre type que prévu, ou devenue une formule | On relance la commande | Elle s'arrête en nommant la colonne, sans rien modifier | Oui, avec un faux Grist |
+| S6-04 | #9 | Une liste de choix qui évolue | On relance la commande | Les nouveaux choix sont ajoutés ; ceux de l'équipe et les autres réglages de la colonne sont gardés | Oui, avec un faux Grist |
+| S6-05 | #9 | La clé du compte de service | Le serveur ajoute puis relit une administration | La ligne est retrouvée | Oui, avec un faux Grist ; à vérifier aussi à la main sur le document de test |
+| S6-06 | #9 | L'adresse, l'identifiant du document ou la clé manque, en ligne | L'application démarre | Elle refuse, avec un message qui nomme la variable | Oui |
+| S6-07 | #9 | Le même oubli, en mode développement | L'application démarre, puis on lance la commande | L'application démarre ; la commande refuse, en nommant la variable | Oui |
+| S6-08 | #9 | Un poste réglé sur un vrai document | On lance les tests | Ils n'appellent jamais ce document | Oui |
+| S6-09 | #9 | Une clé refusée par Grist | L'erreur s'affiche | Elle ne contient ni la clé, ni l'identifiant du document | Oui |
+| S6-10 | #9 | Une adresse sans https, ou un serveur qui redirige ailleurs | Le serveur appelle Grist | L'appel est abandonné : la clé ne part pas | Oui |
+| S6-11 | #9 | Le modèle `.env.example` | On le lit | Les trois réglages y sont, sans valeur | Oui |
+| S6-13 | #9 | Un document affiché par la commande | On ne répond pas « oui » | Elle s'arrête sans rien modifier | Oui |
+| S6-14 | #9 | Grist qui coupe la connexion | Le serveur l'appelle | L'erreur dit que Grist ne répond pas | Oui |
+| S6-12 | #9 | Le document créé et ses règles posées | Un visiteur non identifié demande une table, en lecture puis en écriture | C'est refusé | Non : à la main, puis en permanence avec le ticket n° 10 |
 | S4-01 | #7 | Une Pull Request ouverte ou mise à jour | GitHub la reçoit | Cinq contrôles se lancent et leur résultat s'affiche en bas de la PR | Non : se regarde sur la PR |
 | S4-02 | #7 | Une PR avec un test qui échoue | La CI tourne | « Tests fonctionnels » est rouge et nomme le test | Non : vérifié une fois sur une PR d'essai |
 | S4-03 | #7 | Une page avec une erreur d'accessibilité détectable | La CI tourne | « Accessibilité » est rouge | En partie : le test vérifie que l'erreur est détectée ; le rouge est vérifié une fois sur une PR d'essai |
