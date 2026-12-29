@@ -77,7 +77,7 @@ Absents de cet écran : le lien vers la politique de confidentialité (ticket C3
 L'agent y lit :
 
 - sa dépense par an et par mois ;
-- s'il vient en voiture seule : le coût mensuel de sa voiture, une barre et une légende écrite en trois parts (carburant, usure et entretien, assurance), et « Dont … € invisibles à la pompe » (usure, entretien et assurance). Ses autres trajets sont donnés à part, s'ils coûtent quelque chose ;
+- s'il vient en voiture seule : le coût mensuel de sa voiture, une barre et une légende écrite en trois parts (carburant, usure et entretien, assurance), et « Dont … € invisibles à la pompe » (usure, entretien et assurance), ou « Dont … € en plus de la recharge » pour une voiture électrique. Ses autres trajets sont donnés à part, s'ils coûtent quelque chose ;
 - ses heures de trajet par mois, dont les heures au volant, et son CO₂ par mois ;
 - dans « Détail du calcul », replié : son rythme par mode, ses kilomètres, ses totaux par an, ce qui n'est pas compté, et un lien vers « Méthode et sources » (`/methode-et-sources/`, à compléter : question 12).
 

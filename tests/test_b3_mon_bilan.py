@@ -62,6 +62,14 @@ def test_b3_01_un_agent_toujours_en_voiture_ne_lit_qu_une_duree(live_server, pag
     assert "Mes autres trajets" not in texte
 
 
+def test_b3_01_une_voiture_electrique_ne_passe_pas_a_la_pompe(live_server, page, donner_bilan):
+    exemple = EXEMPLES["avec_voiture"]
+    donner_bilan(exemple | {"voiture": exemple["voiture"] | {"carburant": "Électrique"}})
+    texte = ouvrir(page, live_server)
+    assert "Dont 66 € en plus de la recharge." in texte
+    assert "pompe" not in texte
+
+
 def test_b3_01_sans_voiture_l_ecran_ne_parle_ni_de_pompe_ni_de_volant(live_server, page):
     reponses.enregistrer(AGENT, {"semaine": SANS_VOITURE})
     texte = ouvrir(page, live_server)

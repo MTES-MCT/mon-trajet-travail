@@ -20,7 +20,7 @@
       <li><span class="cout-repere cout-usure" aria-hidden="true"></span>Usure et entretien : {{ bilan.voiture.cout_usure|intcomma }}&nbsp;€</li>
       <li><span class="cout-repere cout-assurance" aria-hidden="true"></span>Assurance : {{ bilan.voiture.cout_assurance|intcomma }}&nbsp;€</li>
     </ul>
-    <p class="fr-text--bold">Dont {{ cout_cache|intcomma }}&nbsp;€ invisibles à la pompe.</p>
+    <p class="fr-text--bold">Dont {{ cout_cache|intcomma }}&nbsp;€ {% if bilan.voiture.carburant == "Électrique" %}en plus de la recharge{% else %}invisibles à la pompe{% endif %}.</p>
     {% if bilan.cout_autres_modes %}
       <p>Mes autres trajets : {{ bilan.cout_autres_modes|intcomma }}&nbsp;€ par mois</p>
     {% endif %}
