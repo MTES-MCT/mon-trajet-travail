@@ -1,4 +1,4 @@
-// Montre la question du carburant seulement si un jour est en voiture (seul ou en covoiturage) ou à moto.
+// Montre la question du carburant seulement si un jour est en voiture (seul ou en covoiturage), en scooter ou à moto.
 // Sans JavaScript, elle reste affichée, avec son texte d'aide ; le serveur revérifie tout.
 (function () {
   const question = document.getElementById("question-carburant");

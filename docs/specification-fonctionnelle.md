@@ -38,9 +38,9 @@ Règles :
 
 **Étape 1, suite : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
-- **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
-- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
-- **Je perçois le forfait mobilités durables** : oui, non, je ne sais pas.
+- **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, scooter / moto, télétravail, pas de déplacement (jour non travaillé).
+- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage, en scooter ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage, scooter ni moto, aucun carburant n'est enregistré.
+- **Je perçois le forfait mobilités durables** : oui ou non.
 - **Mon abonnement de transports en commun est pris en charge par mon employeur** : oui, non, je n'ai pas d'abonnement.
 
 Règles :

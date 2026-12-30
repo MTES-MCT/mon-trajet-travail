@@ -71,7 +71,7 @@ def test_f2_01_un_jour_oublie_affiche_une_erreur_liee_au_champ(ecran):
     assert reponses.lire(AGENT) == {}
 
 
-@pytest.mark.parametrize("mode", ["Voiture seule", "Covoiturage", "Moto"])
+@pytest.mark.parametrize("mode", ["Voiture seule", "Covoiturage", "Scooter / moto"])
 def test_f2_02_le_carburant_apparait_avec_la_voiture_le_covoiturage_ou_la_moto(ecran, mode):
     carburant = ecran.get_by_label("Mon carburant")
     expect(carburant).to_be_hidden()
@@ -84,7 +84,7 @@ def test_f2_02_le_carburant_apparait_avec_la_voiture_le_covoiturage_ou_la_moto(e
     expect(carburant).to_have_accessible_description(re.compile("Choisissez votre carburant"))
     assert reponses.lire(AGENT) == {}
 
-    # Revenir à une semaine sans voiture, covoiturage ni moto retire la question et sa réponse.
+    # Revenir à une semaine sans voiture, covoiturage, scooter ni moto retire la question et sa réponse.
     carburant.select_option("Essence")
     ecran.get_by_label("Vendredi").select_option("Marche")
     expect(carburant).to_be_hidden()
@@ -109,7 +109,7 @@ def test_f2_03_une_semaine_sans_jour_sur_site_est_expliquee(ecran):
 
 
 def test_f2_04_les_choix_precedents_sont_retrouves(ecran):
-    remplir(ecran, SEMAINE_MIXTE, forfait="Je ne sais pas", abonnement="Oui")
+    remplir(ecran, SEMAINE_MIXTE, forfait="Non", abonnement="Oui")
     ecran.get_by_label("Mon carburant").select_option("Hybride")
     continuer(ecran)
     ecran.get_by_role("button", name="Étape précédente").click()
@@ -118,7 +118,8 @@ def test_f2_04_les_choix_precedents_sont_retrouves(ecran):
         expect(ecran.get_by_label(jour.capitalize())).to_have_value(mode)
     expect(ecran.get_by_label("Mon carburant")).to_have_value("Hybride")
     forfait = ecran.get_by_role("group", name=FORFAIT)
-    expect(forfait.get_by_role("radio", name="Je ne sais pas")).to_be_checked()
+    expect(forfait.get_by_role("radio")).to_have_count(2)  # oui ou non
+    expect(forfait.get_by_role("radio", name="Non")).to_be_checked()
     abonnement = ecran.get_by_role("group", name=ABONNEMENT)
     expect(abonnement.get_by_role("radio", name="Oui")).to_be_checked()
 
@@ -126,7 +127,7 @@ def test_f2_04_les_choix_precedents_sont_retrouves(ecran):
 @pytest.mark.accessibilite
 @pytest.mark.parametrize("avec_erreurs", [False, True])
 def test_f2_05_aucune_erreur_d_accessibilite(ecran, avec_erreurs):
-    ecran.get_by_label("Lundi").select_option("Moto")  # le carburant est affiché
+    ecran.get_by_label("Lundi").select_option("Scooter / moto")  # le carburant est affiché
     if avec_erreurs:
         continuer(ecran)
         expect(ecran.locator(".fr-select-group--error").first).to_be_visible()
@@ -140,7 +141,7 @@ def test_f2_05_tout_se_remplit_au_clavier(ecran):
     ecran.get_by_label("Lundi").focus()
     for jour in JOURS:
         expect(ecran.get_by_label(jour.capitalize())).to_be_focused()
-        ecran.keyboard.type("Moto")
+        ecran.keyboard.type("Scooter / moto")
         ecran.keyboard.press("Tab")
     expect(ecran.get_by_label("Mon carburant")).to_be_focused()
     ecran.keyboard.type("Diesel")
@@ -151,7 +152,7 @@ def test_f2_05_tout_se_remplit_au_clavier(ecran):
     ecran.keyboard.press("Tab")
     ecran.keyboard.press("Enter")
     expect(ecran.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
-    assert reponses.lire(AGENT)["semaine"] == dict.fromkeys(JOURS, "Moto")
+    assert reponses.lire(AGENT)["semaine"] == dict.fromkeys(JOURS, "Scooter / moto")
     assert reponses.lire(AGENT)["carburant"] == "Diesel"
 
 
