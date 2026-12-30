@@ -106,7 +106,15 @@ L'agent y lit :
 
 Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un agent ne voit que son bilan : l'écran ne lit aucun identifiant dans l'adresse web.
 
-**Provisoire.** Le calcul n'existe pas encore (ticket B2) : l'écran affiche un exemple fictif (`donnees_fictives/bilans.json`), avec ou sans voiture selon la semaine de l'agent, et le dit en haut de page. L'exemple a sa propre semaine : elle peut différer de celle saisie. La carte du trajet viendra avec le ticket B5. En ligne, ces pages sont introuvables.
+**Le calcul (ticket B2).** Il part de la semaine de l'agent, de ses trajets et des valeurs de `Parametres`. Formules : [METHODE_DE_CALCUL.md](METHODE_DE_CALCUL.md).
+
+- Chaque mode de la semaine a son coût, son temps et son CO₂. Le télétravail et les jours sans déplacement ne comptent pas.
+- Un mois vaut 4 semaines, une année 10 mois. « Je rentre manger chez moi le midi » ajoute un aller-retour par jour sur site.
+- Le bilan est calculé à chaque ouverture de l'écran et n'est enregistré nulle part : il suit aussitôt une réponse ou un paramètre modifié.
+- S'il manque le trajet d'un des modes de l'agent, le bilan est « en attente », sans montant.
+- Si une valeur de calcul ou une réponse est inutilisable, l'écran « Service momentanément indisponible » s'affiche, sans montant ; le journal du serveur nomme ce qu'il faut corriger.
+
+**Provisoire.** Les itinéraires ne sont pas encore calculés (#23, #24) : tous les agents ont le même trajet fictif de 10 km (`donnees_fictives/trajets.json`), et l'écran le dit en haut de page. La carte du trajet viendra avec le ticket B5. En ligne, ces pages sont introuvables.
 
 **« Mes alternatives » (ticket A3).** Adresse : `/mes-alternatives/`. Titre : « Mes alternatives de trajets domicile-travail » ; l'onglet garde le nom court « Mes alternatives ». L'écran rappelle la dépense par an, puis compare les solutions pour remplacer un ou plusieurs jours en voiture seule.
 
@@ -123,7 +131,7 @@ Deux boutons : « Voir mes alternatives » et « Modifier mes réponses ». Un a
 | Aucun jour en voiture seule | Il n'a rien à changer |
 | Bilan en attente | Le même message que sur « Mon bilan », sans montant |
 
-**Pour l'instant, les gains sont un exemple fictif**, et l'écran le dit : les modes réalistes viendront avec A1, les gains avec A2. L'exemple a sa propre semaine : quatre jours en voiture et un à vélo. Le curseur va donc toujours jusqu'à 4, quel que soit le nombre de jours en voiture saisi. Ce jour à vélo donne déjà 100 € de forfait : à 3 ou 4 jours de plus, l'agent atteint 300 €, soit 200 € de plus qu'aujourd'hui.
+**Pour l'instant, les gains sont un exemple fictif**, et l'écran le dit ; la dépense par an, elle, est celle du bilan calculé : les modes réalistes viendront avec A1, les gains avec A2. L'exemple a sa propre semaine : quatre jours en voiture et un à vélo. Le curseur va donc toujours jusqu'à 4, quel que soit le nombre de jours en voiture saisi. Ce jour à vélo donne déjà 100 € de forfait : à 3 ou 4 jours de plus, l'agent atteint 300 €, soit 200 € de plus qu'aujourd'hui.
 
 ### 5. Préparer mon premier trajet
 *À rédiger.*

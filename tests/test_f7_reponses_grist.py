@@ -13,6 +13,7 @@ from django.utils import timezone
 from playwright.sync_api import expect
 
 from base_grist import client as base
+from base_grist import parametres
 from base_grist.mise_a_jour import mettre_a_jour
 from base_grist.structure import TABLES
 from formulaire import reponses
@@ -48,6 +49,7 @@ def base_prete(grist, settings, faux_service):  # noqa: F811
     """Le formulaire branché sur le faux Grist, où deux agents ont déjà une ligne."""
     settings.REPONSES_EN_MEMOIRE = False
     mettre_a_jour(TABLES)
+    parametres.completer()
     base.ajouter_ligne("Agents", {"Identifiant_ProConnect": "A002"})
     base.ajouter_ligne("Agents", {"Identifiant_ProConnect": AGENT})
     yield grist

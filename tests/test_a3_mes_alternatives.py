@@ -28,7 +28,9 @@ GAIN = {
 def formulaire_termine():
     reponses._en_memoire.clear()
     semaine = dict.fromkeys(JOURS, "Voiture seule")
-    reponses.enregistrer(AGENT, {"semaine": semaine, "formulaire_termine": True})
+    reponses.enregistrer(
+        AGENT, {"semaine": semaine, "carburant": "Diesel", "formulaire_termine": True}
+    )
     yield
     reponses._en_memoire.clear()
 
@@ -62,7 +64,7 @@ def test_a3_01_trois_cartes_dans_l_ordre_fixe_sans_recommandation(ecran):
     expect(ecran.get_by_role("heading", level=2)).to_have_text(
         ["Covoiturage", "Vélo", "Transports en commun", "Comment c'est calculé ?"]
     )
-    assert "1 440 € par an dépensés" in simple(ecran.locator("#content").inner_text())
+    assert "1 000 € par an dépensés" in simple(ecran.locator("#content").inner_text())
     expect(ecran.get_by_role("heading", level=1)).to_have_text("Mes alternatives de trajets domicile-travail")
     covoiturage, velo, _ = cartes(ecran)
     for texte in [

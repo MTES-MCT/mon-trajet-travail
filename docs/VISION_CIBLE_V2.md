@@ -92,7 +92,7 @@ Une table = un sujet. C'est la réponse au principal défaut de la V1 (une table
 | `Reponses` | les réponses de l'agent au formulaire (adresses, horaires, contraintes, covoiturage) | Serveur | colonnes de saisie de `DiagmobV2` |
 | `Semaine_type` | un jour de la semaine d'un agent, avec son mode | Serveur | `Mode_Transport` (un seul mode) |
 | `Trajets` | un trajet calculé pour un agent et un mode (distance, durée, dénivelé, tracé) | Serveur | `GPS_*`, `Distance_*`, `Temps_*`, tracés |
-| `Bilans` | le bilan d'un agent et le gain de chaque alternative | Serveur | formules de coût, temps, CO₂ |
+| `Bilans` (pas créée pour l'instant : elle viendra avec #23, décision du 30/12/2026) | le bilan d'un agent et le gain de chaque alternative | Serveur | formules de coût, temps, CO₂ |
 | `Mises_en_relation` | une proposition entre deux agents et son état | Serveur | `Equipage_*`, `Brevo` |
 | `Suivi_semaines` | une semaine validée par un agent | Serveur | `SuiviAdoptants`, `SuiviIntentionnistes` |
 | `Mesures` | une réponse à la question de mesure (J+7… M+6). L'adresse e-mail en est retirée après rapprochement, pour pouvoir garder les résultats plus longtemps que le compte | Serveur | `QuestionnairesImpact` |

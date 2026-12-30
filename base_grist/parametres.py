@@ -44,6 +44,7 @@ DEPART = [
     ("Coût vélo électrique", 0.04, "€/km", f"{A_SOURCER} : estimation de l'équipe, hors batterie", JOUR),
     ("Coût trottinette", 0.03, "€/km", f"{A_SOURCER} : estimation de l'équipe, comme le vélo", JOUR),
     ("Abonnement transports", 41, "€/mois", f"{A_SOURCER} : valeur de la V1", JOUR),
+    ("Ticket transports", 2, "€/trajet", f"{A_SOURCER} : ordre de grandeur, bus et tramway", JOUR),
     ("Part abonnement remboursée", 0.75, "part", "Décret n° 2023-812 du 21 août 2023", "2023-09-01"),
     ("Part passager covoiturage", 0.5, "part", f"{EQUIPE} : moitié du coût d'usage", JOUR),
     ("CO₂ voiture essence", 0.2977, "kg/km", f"{ADEME}, voiture moyenne", JOUR),
@@ -74,7 +75,7 @@ DEPART = [
 NOMS = {nom for nom, *_ in DEPART}
 
 
-class ParametreInvalide(Exception):
+class ParametreInvalide(client.ErreurGrist):
     """Une valeur de calcul manque dans Grist, ou n'est pas utilisable."""
 
 
@@ -116,6 +117,12 @@ def lire(noms):
             "Il faut une seule ligne, avec un nombre plus grand que zéro."
         )
     return {nom: trouvees[nom][0] for nom in noms}
+
+
+def de_depart(noms):
+    """Les valeurs de départ, pour travailler sur les écrans sans clé Grist."""
+    valeurs = {nom: valeur for nom, valeur, *_ in DEPART}
+    return {nom: valeurs[nom] for nom in noms}
 
 
 def _utilisable(valeurs):

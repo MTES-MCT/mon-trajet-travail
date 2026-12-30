@@ -2,7 +2,7 @@
 {% load dsfr_tags humanize l10n %}
 
 {% block ecran %}
-  {% dsfr_highlight content="Démonstration : ces chiffres sont un exemple fictif. Ils ne sont pas calculés à partir de vos réponses." size_class="fr-text--sm" %}
+  {% dsfr_highlight content="Démonstration : la distance et la durée du trajet sont un exemple fictif (10 km). Le reste du calcul utilise vos réponses." size_class="fr-text--sm" %}
   <h1>Bilan de mes trajets domicile-travail actuels</h1>
 
   <p class="fr-h3 fr-mb-1v">{{ bilan.cout_an|intcomma }}&nbsp;€ par an dépensés</p>
@@ -35,7 +35,7 @@
       <span>
       {% if not bilan.voiture %}
         {{ bilan.heures_mois }}&nbsp;h de trajet par mois
-      {% elif bilan.voiture.heures_mois == bilan.heures_mois %}
+      {% elif not autres_modes %}
         {{ bilan.heures_mois }}&nbsp;h au volant par mois
       {% else %}
         {{ bilan.heures_mois }}&nbsp;h de trajet par mois, dont {{ bilan.voiture.heures_mois }}&nbsp;h au volant
@@ -65,10 +65,12 @@
         <li>{{ bilan.heures_an|intcomma }}&nbsp;h par an</li>
         <li>{{ bilan.co2_an|intcomma }}&nbsp;kg de CO₂ par an</li>
       </ul>
-      <h3 class="fr-h6 fr-mb-1w">Ce qui n'est pas compté</h3>
-      <ul class="fr-ml-1w">
-        {% for element in bilan.non_compte %}<li>{{ element }}</li>{% endfor %}
-      </ul>
+      {% if bilan.non_compte %}
+        <h3 class="fr-h6 fr-mb-1w">Ce qui n'est pas compté</h3>
+        <ul class="fr-ml-1w">
+          {% for element in bilan.non_compte %}<li>{{ element }}</li>{% endfor %}
+        </ul>
+      {% endif %}
       <a class="fr-link" href="{% url 'methode' %}">Méthode et sources</a>
     </div>
   </section>
