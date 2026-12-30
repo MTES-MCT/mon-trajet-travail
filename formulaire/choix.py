@@ -27,6 +27,8 @@ LIBELLES = {
 MODES_SANS_TRAJET = [TELETRAVAIL, PAS_DE_DEPLACEMENT]
 # Modes qui font apparaître la question du carburant.
 MODES_AVEC_CARBURANT = [VOITURE, COVOITURAGE, MOTO]
+# Modes qui font apparaître les contraintes utiles au covoiturage.
+MODES_AVEC_CONTRAINTES = [VOITURE, COVOITURAGE]
 
 CARBURANTS = ["Essence", "Diesel", "Éthanol E85", "Électrique", "GPL", "Hybride"]
 
