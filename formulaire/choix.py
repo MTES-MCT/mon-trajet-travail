@@ -3,7 +3,7 @@
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi"]
 
 VOITURE, COVOITURAGE, VELO = "Voiture seule", "Covoiturage", "Vélo / trottinette"
-TRANSPORTS, MARCHE, MOTO = "Transports en commun", "Marche", "Moto"
+TRANSPORTS, MARCHE, MOTO = "Transports en commun", "Marche", "Scooter / moto"
 TELETRAVAIL, PAS_DE_DEPLACEMENT = "Télétravail", "Pas de déplacement"
 
 MODES = [
@@ -30,5 +30,5 @@ MODES_AVEC_CARBURANT = [VOITURE, COVOITURAGE, MOTO]
 
 CARBURANTS = ["Essence", "Diesel", "Éthanol E85", "Électrique", "GPL", "Hybride"]
 
-FORFAIT_MOBILITES_DURABLES = ["Oui", "Non", "Je ne sais pas"]
+FORFAIT_MOBILITES_DURABLES = ["Oui", "Non"]
 ABONNEMENT_PRIS_EN_CHARGE = ["Oui", "Non", "Je n'ai pas d'abonnement"]

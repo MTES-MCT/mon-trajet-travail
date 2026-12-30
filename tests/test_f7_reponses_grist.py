@@ -24,7 +24,7 @@ AGENT = "A001"
 ETAPE_1 = dict.fromkeys(JOURS, "Voiture seule") | {
     "jeudi": "Vélo / trottinette",
     "carburant": "Diesel",
-    "forfait_mobilites_durables": "Je ne sais pas",
+    "forfait_mobilites_durables": "Non",
     "abonnement_pris_en_charge": "Non",
     "adresse_depart": DOMICILE["adresse"],
     "lieu_travail": SITE["adresse"],
@@ -69,7 +69,7 @@ def test_f7_01_toutes_les_reponses_sont_retrouvees(base_prete, client):
         "lieu_travail": SITE,
         "semaine": {jour: ETAPE_1[jour] for jour in JOURS},
         "carburant": "Diesel",
-        "forfait_mobilites_durables": "Je ne sais pas",
+        "forfait_mobilites_durables": "Non",
         "abonnement_pris_en_charge": "Non",
         "heure_arrivee": "08:30",
         "arrivee_souple": False,
@@ -106,9 +106,9 @@ def test_f7_02_deux_validations_ne_creent_pas_de_doublon(base_prete, client):
 
 
 def test_f7_02_les_reponses_d_un_autre_agent_ne_bougent_pas(base_prete, client):
-    reponses.enregistrer("A002", {"semaine": dict.fromkeys(JOURS, "Moto"), "carburant": "GPL"})
+    reponses.enregistrer("A002", {"semaine": dict.fromkeys(JOURS, "Scooter / moto"), "carburant": "GPL"})
     client.post("/mon-trajet/", ETAPE_1)
-    assert reponses.lire("A002")["semaine"] == dict.fromkeys(JOURS, "Moto")
+    assert reponses.lire("A002")["semaine"] == dict.fromkeys(JOURS, "Scooter / moto")
     assert reponses.lire("A002")["carburant"] == "GPL"
 
 

@@ -38,9 +38,9 @@ Règles :
 
 **Étape 1, suite : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
-- **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
-- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
-- **Je perçois le forfait mobilités durables** : oui, non, je ne sais pas.
+- **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, scooter / moto, télétravail, pas de déplacement (jour non travaillé).
+- **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage, en scooter ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage, scooter ni moto, aucun carburant n'est enregistré.
+- **Je perçois le forfait mobilités durables** : oui ou non.
 - **Mon abonnement de transports en commun est pris en charge par mon employeur** : oui, non, je n'ai pas d'abonnement.
 
 Règles :
@@ -53,7 +53,7 @@ Règles :
 **Étape 2, « Mes horaires et mes contraintes » (ticket F3).** L'agent indique ses horaires et ce qui l'empêche parfois de changer de mode. Adresse de l'écran : `/mes-horaires/`.
 
 - **J'arrive au travail à**, **Je repars du travail à** : une heure chacune, puis « fixe » ou « souple (± 15 min) ». Les quatre réponses sont obligatoires.
-- **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, retour chez soi le midi, covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
+- **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, repas de midi chez soi (une seule case, qui vaut pour tous les jours de travail sur site), covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
 - Les jours concernés, du lundi au vendredi, apparaissent quand la contrainte du matin ou du soir est cochée.
 
 Règles :

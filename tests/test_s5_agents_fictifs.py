@@ -16,7 +16,7 @@ MODES_DU_FORMULAIRE = {
     "Vélo / trottinette",
     "Transports en commun",
     "Marche",
-    "Moto",
+    "Scooter / moto",
     "Télétravail",
     "Pas de déplacement",
 }
@@ -102,7 +102,7 @@ def test_s5_05_les_reponses_sont_coherentes(graine):
         assert agent["heure_arrivee"] < agent["heure_depart"]
         if "Transports en commun" in modes:
             assert agent["transports_en_commun_possibles"]
-        assert bool(agent["carburant"]) == bool(modes & {"Voiture seule", "Covoiturage", "Moto"})
+        assert bool(agent["carburant"]) == bool(modes & {"Voiture seule", "Covoiturage", "Scooter / moto"})
         assert (agent["places"] is None) == (agent["role_covoiturage"] == "Être passager")
         if agent["role_covoiturage"] != "Être passager" or agent["deplacements_professionnels"]:
             assert modes & {"Voiture seule", "Covoiturage"}, "il faut une voiture"

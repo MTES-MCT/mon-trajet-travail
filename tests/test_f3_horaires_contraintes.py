@@ -151,7 +151,7 @@ def test_f3_04_sans_contrainte_on_arrive_au_bilan(ecran):
 
 
 AUTRES_CONTRAINTES = {
-    "Je rentre parfois chez moi le midi": "retour_le_midi",
+    "Je rentre manger chez moi le midi": "retour_le_midi",
     "Covoiturer à l'aller seulement": "covoiturage_aller_seulement",
     "J'ai des déplacements professionnels": "deplacements_professionnels",
 }
@@ -218,7 +218,7 @@ def test_f3_10_etape_precedente_garde_les_reponses_sans_valider(ecran):
 def test_f3_10_etape_precedente_n_exige_pas_un_ecran_complet(ecran):
     ecran.get_by_label("J'arrive au travail à").fill("09:15")
     ecran.get_by_role("group", name="Mon heure de départ est").get_by_text("Souple").click()
-    cocher(ecran, "Je rentre parfois chez moi le midi")
+    cocher(ecran, "Je rentre manger chez moi le midi")
 
     revenir_a_l_etape_1_puis_a_l_etape_2(ecran)
     expect(ecran.get_by_label("J'arrive au travail à")).to_have_value("09:15")
@@ -227,7 +227,7 @@ def test_f3_10_etape_precedente_n_exige_pas_un_ecran_complet(ecran):
     expect(depart.get_by_role("radio", name="Souple")).to_be_checked()
     arrivee = ecran.get_by_role("group", name="Mon heure d'arrivée est")
     expect(arrivee.get_by_role("radio", name="Fixe")).not_to_be_checked()
-    expect(ecran.get_by_role("checkbox", name="Je rentre parfois")).to_be_checked()
+    expect(ecran.get_by_role("checkbox", name="Je rentre manger")).to_be_checked()
     # « Voir mon bilan » exige toujours les réponses manquantes.
     terminer(ecran)
     expect(ecran.get_by_text("Indiquez votre heure de départ")).to_be_visible()
