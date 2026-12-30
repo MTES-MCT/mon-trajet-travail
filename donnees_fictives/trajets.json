@@ -1,0 +1,12 @@
+{
+  "voiture": {"km": 10, "minutes": 20},
+  "velo": {"km": 10, "minutes": 40},
+  "transports": {
+    "km": 11,
+    "minutes": 35,
+    "troncons": [
+      {"mode": "bus", "km": 3},
+      {"mode": "TER", "km": 8}
+    ]
+  }
+}

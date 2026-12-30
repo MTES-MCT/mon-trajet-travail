@@ -76,13 +76,19 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | B1-03 | #28 | Une valeur absente, en double, vide, nulle ou qui n'est pas un nombre | Un calcul la demande | Il est refusé, et le message la nomme | Oui, avec un faux Grist |
 | B1-04 | #28 | Un paramètre hors de la liste de départ | Le code le demande | C'est refusé, donc les tests échouent | Oui |
 | B1-05 | #28 | Le document de méthode | On le compare à la liste de départ | Il cite chaque valeur | Oui |
-| B3-01 | #30 | Un bilan calculé, avec ou sans jour en voiture seule | L'agent ouvre « Mon bilan » | Il lit sa dépense par an et par mois, son temps et son CO₂ ; en voiture, les trois parts du coût ; sinon, ni pompe ni volant | Oui, avec un exemple fictif ; à refaire avec B2 |
+| B2-01 | #29 | Un agent dont la semaine et le trajet sont connus, avec ou sans retour le midi | Son bilan est calculé | Le coût, le temps et le CO₂, par mois et par an, sont ceux calculés à la main | Oui, avec un trajet fictif |
+| B2-02 | #29 | Un agent qui vient en voiture seule, pour chaque carburant | Son bilan est calculé | Les trois parts (énergie, entretien, assurance) font le total | Oui |
+| B2-03 | #29 | Un agent sans voiture seule, pour chaque mode | Son bilan est calculé | Il porte sur ses modes actuels, avec des nombres ; l'abonnement se paie au mois, moins la part remboursée ; sans abonnement, des tickets, au plus le prix de l'abonnement | Oui |
+| B2-04 | #29 | Il manque le trajet d'un des modes de l'agent | Le bilan est demandé | Il est « en attente », sans montant | Oui |
+| B2-05 | #29 | Une semaine ou un paramètre modifié | L'agent rouvre son bilan | Il est à jour ; rien n'est enregistré dans Grist | Oui, avec un faux Grist |
+| B2-06 | #29 | Une valeur de calcul ou une réponse inutilisable dans Grist | L'agent ouvre son bilan | « Service momentanément indisponible », sans montant ; une valeur dont il ne dépend pas ne bloque rien | Oui, avec un faux Grist |
+| B3-01 | #30 | Un bilan calculé, avec ou sans jour en voiture seule | L'agent ouvre « Mon bilan » | Il lit sa dépense par an et par mois, son temps et son CO₂ ; en voiture, les trois parts du coût ; sinon, ni pompe ni volant | Oui, avec un trajet fictif ; l'aspect se regarde à la main |
 | B3-02 | #30 | L'écran du bilan | L'agent déplie « Détail du calcul » | Il lit son rythme, ses kilomètres, ce qui n'est pas compté, et un lien vers la méthode et les sources ; l'écran dit que ce sont des estimations | Oui |
 | B3-03 | #30 | Un écran de 390 px ou de 1 280 px | L'écran s'affiche, avec ou sans voiture, ou en attente | Aucun défilement horizontal, aucune erreur d'accessibilité | Oui ; l'aspect et le lecteur d'écran se vérifient à la main |
 | B3-04 | #30 | Un bilan « en attente » | L'agent ouvre l'écran | Un message l'explique, sans montant | Oui |
 | B3-05 | #30 | Deux agents | L'un tente d'ouvrir le bilan de l'autre par l'adresse | Il ne voit que le sien | En partie : à refaire avec la connexion (C1) |
 | B3-06 | #30 | L'espace de l'agent | Il passe d'un onglet à l'autre, sur ordinateur ou mobile ; ou son formulaire n'est pas terminé | L'onglet ouvert est signalé ; sans formulaire terminé, il revient à l'étape 1 | Oui |
-| B3-07 | #30 | Les bilans fictifs | On additionne leurs montants | Les parts font le total, et l'année fait douze mois | Oui |
+| B3-07 | #30 | Les bilans avec et sans voiture | On additionne leurs montants | Les parts font le total, et l'année fait dix mois | Oui |
 | A3-01 | #36 | Un agent qui a trois modes réalistes | Il ouvre « Mes alternatives » | Trois cartes dans l'ordre covoiturage, vélo, transports en commun, avec l'économie par an et les repères ; aucun mode recommandé | Oui, avec un exemple fictif ; à refaire avec A1 et A2 |
 | A3-02 | #36 | Le curseur sur 1 jour | L'agent le déplace au clavier | Les montants de chaque carte changent sans recharger la page, sont ceux enregistrés, et le changement est annoncé ; sans JavaScript, tout reste lisible | Oui ; la lecture par un lecteur d'écran se vérifie à la main ; « un seul jour en voiture, pas de curseur » ne s'obtient pas encore à la main |
 | A3-03 | #36 | Un agent sans mode réaliste, ou sans jour en voiture seule | Il ouvre l'écran | Un message l'explique sans le culpabiliser, et dit ce qui peut changer | Oui ; « sans mode réaliste » ne s'obtient pas encore à la main |

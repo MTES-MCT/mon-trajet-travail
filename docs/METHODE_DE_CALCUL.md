@@ -2,7 +2,7 @@
 
 *Valeurs du 30/12/2026 (ticket B1). Ce document explique les hypothèses à l'équipe et à toute personne qui veut les vérifier. La page « Méthode et sources » du service en est le résumé pour les agents.*
 
-**Où sont les valeurs ?** Dans la table `Parametres` de Grist, que l'équipe modifie : c'est elle qui fait foi. On y change la valeur, la source et la date, **jamais le nom** : la mise à jour recréerait la ligne d'origine avec sa valeur de départ. Les tableaux ci-dessous donnent les valeurs de départ. Le calcul lui-même arrive avec les tickets B2 (bilan) et A2 (économies).
+**Où sont les valeurs ?** Dans la table `Parametres` de Grist, que l'équipe modifie : c'est elle qui fait foi. On y change la valeur, la source et la date, **jamais le nom** : la mise à jour recréerait la ligne d'origine avec sa valeur de départ. Les tableaux ci-dessous donnent les valeurs de départ. Le bilan est calculé dans `bilan/calcul.py` (ticket B2) ; les économies arrivent avec A2.
 
 **Ce sont des estimations.** Elles reposent sur des moyennes nationales. Elles donnent un bon ordre de grandeur, pas la dépense exacte d'un agent.
 
@@ -20,11 +20,15 @@ Pourquoi : un agent qui change de mode un ou deux jours par semaine garde sa voi
 
 ## 2. Les formules
 
-- **Kilomètres par mois** = distance d'un aller × 2 × jours par semaine × 4 semaines. **Par an** : 10 mois travaillés, soit 40 semaines.
+- **Kilomètres par mois** = distance d'un aller × 2 × jours par semaine × 4 semaines. **Par an** : 10 mois travaillés, soit 40 semaines. Un agent qui rentre manger chez lui fait deux allers-retours par jour : × 4 au lieu de × 2.
 - **Énergie par km** = consommation ÷ 100 × prix.
 - **Voiture, dans le bilan** = énergie + entretien + assurance.
 - **Voiture, dans les économies** = énergie + entretien. L'assurance est surtout annuelle : elle ne baisse presque pas quand on roule un peu moins.
-- **Covoiturage** : le passager verse au conducteur la moitié du coût d'usage de la voiture (énergie + entretien) sur le trajet partagé.
+- **Covoiturage** : le passager verse au conducteur la moitié du coût d'usage de la voiture (énergie + entretien) sur le trajet partagé. Le formulaire ne dit ni qui conduit, ni combien ils sont : le bilan compte deux personnes, qui paient donc autant l'une que l'autre, sans l'assurance. Ce n'est vrai qu'avec une part de 0,5 : avant de la changer, revoir le calcul.
+- **Vélo et trottinette** : une seule réponse dans le formulaire, donc les valeurs du vélo classique pour tous.
+- **Scooter et moto** : énergie + entretien, toujours au prix de l'essence. L'assurance n'est pas comptée.
+- **Transports en commun** : un abonnement mensuel moyen, quel que soit le nombre de jours. 25 % restent à payer si l'employeur le rembourse. Un agent sans abonnement paie un ticket par trajet, sans dépasser le prix de l'abonnement : à partir de trois jours par semaine, s'abonner revient moins cher.
+- **Arrondis** : chaque montant du mois est arrondi à l'euro, puis multiplié par 10 pour l'année. L'agent peut ainsi refaire l'addition. Le temps et le CO₂ de l'année sont arrondis à la fin seulement.
 - **CO₂** = kilomètres × émissions du mode. En covoiturage, on divise par le nombre de personnes. En transports en commun, on additionne les tronçons : 3 km de bus et 20 km de TER font 3 × 0,1224 + 20 × 0,0277 = 0,92 kg.
 - **Marche** : durée à vélo × 3,5. Ni coût, ni CO₂.
 
@@ -86,6 +90,7 @@ Pourquoi : un agent qui change de mode un ou deux jours par semaine garde sa voi
 | Nom | Valeur | Source | Date |
 |---|---|---|---|
 | Abonnement transports | 41 €/mois | À sourcer : valeur de la V1 | 30/12/2026 |
+| Ticket transports | 2 €/trajet | À sourcer : ordre de grandeur, bus et tramway | 30/12/2026 |
 | Part abonnement remboursée | 0,75 part | Décret n° 2023-812 du 21 août 2023 | 01/09/2023 |
 | Part passager covoiturage | 0,5 part | Décision de l'équipe : moitié du coût d'usage | 30/12/2026 |
 
@@ -137,12 +142,18 @@ Pourquoi : un agent qui change de mode un ou deux jours par semaine garde sa voi
 - **Voiture hybride** : « hybride » couvre des voitures rechargeables ou non, très différentes.
 - **Trottinette** : le formulaire la réunit avec le vélo. Leurs coûts sont proches, pas leur CO₂.
 
+- **Ticket et abonnement de transports** : seule moyenne nationale trouvée, celle du GART et de l'UTP, date de janvier 2013 (179 réseaux). Ticket : 1,15 € ; abonnement mensuel : 29,08 €. Dans les villes à métro ou tramway : 1,43 € et 43,35 €. Nos 2 € et 41 € restent plausibles après treize ans de hausse des prix, sans être sourcés. À demander : les prix récents de l'enquête annuelle sur les transports urbains (DGITM, Cerema, GART, UTPF).
+- **Train** : son abonnement coûte souvent plus cher que celui du bus, mais le bilan compte le même prix. À traiter avec #24 : Transitous donne le mode et la distance de chaque tronçon, donc aucune question à ajouter au formulaire.
+- **Scooter électrique** : compté à l'essence, même si l'agent a répondu « Électrique », donc trop cher et trop de CO₂. L'écran le dit. Il faudrait une consommation et des émissions sourcées.
+- **Trajets très courts** : moins d'une demi-heure par mois s'affiche « 0 h ». À revoir avec les vrais trajets (#23).
+
 ## 6. Sources
 
 - SDES, [Bilan annuel des transports 2024](https://www.statistiques.developpement-durable.gouv.fr/media/8868/download?inline=), novembre 2025.
 - CCFA, [consommation des voitures](https://ccfa.fr/wp-content/uploads/2026/05/CCFA-2025-FR-53-54.pdf), 2025, d'après le SDES.
 - Ministère de la Transition écologique, [prix des produits pétroliers](https://www.ecologie.gouv.fr/politiques-publiques/prix-produits-petroliers).
 - ADETEC, [Le coût réel de la voiture en 2022](https://www.adetec-deplacements.com/cout-reel-voiture-ADETEC.pdf).
+- GART et UTP, [Tarification des réseaux de transports urbains](https://www.gart.org/wp-content/uploads/2016/06/GART_UTP_2014_Tarification-des-r%C3%A9seaux-de-transports-urbains.pdf), 2014 (pour comparaison).
 - FUB, [Marche et vélo : des solutions pour le pouvoir d'achat](https://www.fub.fr/sites/fub/files/fub/Actualites/241113_etude_modes_actifs_2024.pdf), 2024.
 - ADEME, [Impact CO₂](https://impactco2.fr/).
 - Ministère de la Transition écologique, [forfait mobilités durables](https://www.ecologie.gouv.fr/politiques-publiques/faq-forfait-mobilites-durables-fmd) : 100 € de 30 à 59 jours, 200 € de 60 à 99, 300 € à partir de 100. Arrêté du 13 décembre 2022, qui modifie celui du 9 mai 2020.
