@@ -58,6 +58,9 @@ for nom in ("GRIST_URL", "GRIST_DOC_ID", "GRIST_V2_API_KEY"):
     if not os.environ.get(nom) and not DEBUG:
         raise ImproperlyConfigured(f"La variable d'environnement {nom} n'est pas réglée.")
 
+# Recherche d'adresses : Base adresse nationale, servie par la Géoplateforme (IGN). Sans clé.
+ADRESSES_URL = "https://data.geopf.fr/geocodage/search"
+
 # Sans clé Grist, en développement seulement, le formulaire garde les réponses en mémoire.
 REPONSES_EN_MEMOIRE = DEBUG and not GRIST_V2_API_KEY
 

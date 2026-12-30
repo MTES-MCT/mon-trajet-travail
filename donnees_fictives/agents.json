@@ -5,6 +5,7 @@
     {
       "nom": "Site fictif de Laon",
       "type": "urbain",
+      "adresse": "Place du Général Leclerc 02000 Laon",
       "latitude": 49.564,
       "longitude": 3.62,
       "administrations": [
@@ -17,6 +18,7 @@
     {
       "nom": "Site fictif de Vervins",
       "type": "rural",
+      "adresse": "Place du Général de Gaulle 02140 Vervins",
       "latitude": 49.835,
       "longitude": 3.907,
       "administrations": [

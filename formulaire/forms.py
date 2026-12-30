@@ -4,7 +4,7 @@ from dsfr.forms import DsfrBaseForm
 from dsfr.utils import dsfr_input_class_attr
 from dsfr.widgets import InlineCheckboxSelectMultiple, InlineRadioSelect
 
-from formulaire import choix
+from formulaire import adresses, choix
 
 
 def options(valeurs, vide=None):
@@ -29,9 +29,33 @@ class FormulaireEtape(DsfrBaseForm):
         return {}
 
 
-class FormulaireSemaine(FormulaireEtape):
-    """Étape 1 : la semaine habituelle, le carburant et les aides perçues."""
+def champ_adresse(label, aide, message):
+    # Pas de remplissage par le navigateur : sa liste cacherait nos suggestions.
+    return forms.CharField(
+        label=label,
+        help_text=aide,
+        max_length=adresses.LONGUEUR_MAX,
+        widget=forms.TextInput(attrs={"autocomplete": "off", "data-adresse": ""}),
+        error_messages={"required": message},
+    )
 
+
+class FormulaireSemaine(FormulaireEtape):
+    """Étape 1 : les adresses, la semaine habituelle, le carburant et les aides perçues."""
+
+    ADRESSES = ["adresse_depart", "lieu_travail"]
+
+    adresse_depart = champ_adresse(
+        "Mon adresse de départ",
+        "Jamais affichée. Vos collègues voient une zone de 500\u00a0m. "
+        "Tapez le début, puis choisissez dans la liste.",
+        "Indiquez votre adresse de départ.",
+    )
+    lieu_travail = champ_adresse(
+        "Mon lieu de travail",
+        "L'adresse connue pour votre site. Si vous travaillez ailleurs, corrigez-la.",
+        "Indiquez l'adresse de votre lieu de travail.",
+    )
     carburant = forms.ChoiceField(
         label="Mon carburant",
         help_text="À remplir si vous venez en voiture, seul ou en covoiturage, ou à moto au moins un jour.",
@@ -51,8 +75,11 @@ class FormulaireSemaine(FormulaireEtape):
         error_messages={"required": "Dites si votre abonnement est pris en charge."},
     )
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, site=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.site = site
+        if site and not self.initial.get("lieu_travail"):
+            self.initial["lieu_travail"] = site["adresse"]
         for jour in choix.JOURS:
             self.fields[jour] = forms.ChoiceField(
                 label=jour.capitalize(),
@@ -60,10 +87,40 @@ class FormulaireSemaine(FormulaireEtape):
                 error_messages={"required": f"Choisissez un mode pour {jour}."},
             )
             dsfr_input_class_attr(self[jour])
-        self.order_fields(choix.JOURS)
+        self.order_fields([*self.ADRESSES, *choix.JOURS])
 
     def champs_des_jours(self):
         return [self[jour] for jour in choix.JOURS]
+
+    def adresse_choisie(self, nom, *connues):
+        """L'adresse et ses coordonnées, seulement si elle fait partie des suggestions.
+
+        Les coordonnées viennent toujours du service d'adresses, jamais du navigateur.
+        """
+        texte = self.cleaned_data[nom]
+        for connue in connues:  # déjà vérifiée : pas de nouvel appel
+            if connue and adresses.meme_adresse(texte, connue["adresse"]):
+                return {cle: connue[cle] for cle in ["adresse", "latitude", "longitude"]}
+        try:
+            trouvees = adresses.chercher(texte)
+        except adresses.ServiceIndisponible:
+            raise forms.ValidationError(
+                "Le service d'adresses ne répond pas. Votre saisie est conservée : "
+                "réessayez dans quelques minutes."
+            ) from None
+        for trouvee in trouvees:
+            if adresses.meme_adresse(texte, trouvee["adresse"]):
+                return trouvee
+        message = "Choisissez une adresse dans la liste proposée pendant la saisie."
+        if trouvees:
+            message += f" La plus proche\u00a0: «\u00a0{trouvees[0]['adresse']}\u00a0»."
+        raise forms.ValidationError(message)
+
+    def clean_adresse_depart(self):
+        return self.adresse_choisie("adresse_depart", self.deja.get("adresse_depart"))
+
+    def clean_lieu_travail(self):
+        return self.adresse_choisie("lieu_travail", self.site, self.deja.get("lieu_travail"))
 
     def clean(self):
         donnees = super().clean()
@@ -82,19 +139,24 @@ class FormulaireSemaine(FormulaireEtape):
 
     def premier_champ_en_erreur(self):
         # Une erreur sur toute la semaine ramène au premier jour.
-        if self.non_field_errors():
-            return choix.JOURS[0]
-        return next(nom for nom in self.fields if nom in self.errors)
+        semaine = [choix.JOURS[0]] if self.non_field_errors() else []
+        return next(nom for nom in self.fields if nom in self.errors or nom in semaine)
 
     # Passage entre les champs de l'écran et les réponses enregistrées.
 
     @staticmethod
     def depuis_reponses(reponses):
-        return {**reponses, **reponses.get("semaine", {})}
+        champs = {**reponses, **reponses.get("semaine", {})}
+        for nom in FormulaireSemaine.ADRESSES:
+            if reponses.get(nom):
+                champs[nom] = reponses[nom]["adresse"]
+        return champs
 
     def reponses(self):
         donnees = self.cleaned_data
         reponses = {
+            "adresse_depart": donnees["adresse_depart"],
+            "lieu_travail": donnees["lieu_travail"],
             "semaine": {jour: donnees[jour] for jour in choix.JOURS},
             "carburant": donnees["carburant"],
             "forfait_mobilites_durables": donnees["forfait_mobilites_durables"],

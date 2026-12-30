@@ -25,6 +25,9 @@ from config.settings import *  # noqa: E402, F403
 # Les tests utilisent les écrans de démonstration, avec le même agent fictif qu'en local.
 AGENT_FICTIF = "A001"
 
+# Jamais le vrai service d'adresses : une adresse locale où rien ne répond.
+ADRESSES_URL = "http://127.0.0.1:9"
+
 # Les tests des écrans gardent les réponses en mémoire ; ceux du ticket F7 utilisent un faux Grist.
 REPONSES_EN_MEMOIRE = True
 

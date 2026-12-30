@@ -43,6 +43,12 @@ TABLES = {
     # Écrite par le serveur : une ligne par agent. Aucune colonne n'est obligatoire.
     "Reponses": {
         "Agent": "Ref:Agents",
+        "Adresse_depart": "Text",
+        "Latitude_depart": "Numeric",
+        "Longitude_depart": "Numeric",
+        "Lieu_travail": "Text",
+        "Latitude_travail": "Numeric",
+        "Longitude_travail": "Numeric",
         "Carburant": ("Choice", choix.CARBURANTS),
         "Forfait_mobilites_durables": ("Choice", choix.FORFAIT_MOBILITES_DURABLES),
         "Abonnement_pris_en_charge": ("Choice", choix.ABONNEMENT_PRIS_EN_CHARGE),

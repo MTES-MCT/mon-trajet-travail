@@ -8,8 +8,24 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 # Ce que Grist attend, et ce qu'il met dans une cellule vide, selon le type de la colonne.
-ATTENDU = {"Text": str, "Choice": str, "ChoiceList": list, "Bool": bool, "Date": int, "Ref": int}
-VIDE = {"Text": "", "Choice": "", "ChoiceList": None, "Bool": False, "Date": None, "Ref": 0}
+ATTENDU = {
+    "Text": str,
+    "Choice": str,
+    "ChoiceList": list,
+    "Bool": bool,
+    "Date": int,
+    "Ref": int,
+    "Numeric": (int, float),
+}
+VIDE = {
+    "Text": "",
+    "Choice": "",
+    "ChoiceList": None,
+    "Bool": False,
+    "Date": None,
+    "Ref": 0,
+    "Numeric": 0,
+}
 
 
 class FauxGrist:

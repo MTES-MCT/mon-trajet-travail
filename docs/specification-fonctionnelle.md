@@ -22,7 +22,21 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 *À rédiger.*
 
 ### 3. Formulaire : mon trajet, mes horaires et mes contraintes
-**Étape 1, « Mon trajet » : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
+**Étape 1, « Mon trajet » : mon adresse de départ et mon lieu de travail (ticket F1).** Le haut de l'écran `/mon-trajet/` rappelle l'administration de l'agent, puis demande deux adresses, obligatoires.
+
+- **Mon adresse de départ** : dès trois caractères, cinq adresses au plus sont proposées. L'agent en choisit une, à la souris ou au clavier (flèches, Entrée ; Échap ferme la liste). Entrée sans choix met la première adresse en surbrillance. Après une erreur, la liste se rouvre. L'aide précise : « Jamais affichée. Vos collègues voient une zone de 500 m. »
+- **Mon lieu de travail** : déjà rempli avec l'adresse du site. Elle peut être fausse : l'agent la corrige s'il travaille ailleurs, sans limite de distance. Avec ProConnect, le site viendra du SIRET (ticket C2).
+
+Règles :
+
+- l'adresse doit faire partie des suggestions. Sinon, un message le dit et cite la plus proche. Une commune seule n'est pas proposée : elle est trop imprécise. Une rue sans numéro est acceptée ;
+- l'adresse est enregistrée avec ses coordonnées. Elles viennent toujours du service d'adresses, jamais du navigateur ;
+- si le service d'adresses ne répond pas, un message le dit et la saisie est conservée. Une adresse déjà enregistrée n'est pas vérifiée de nouveau : l'agent peut continuer ;
+- sans JavaScript, il n'y a pas de suggestions : l'agent écrit l'adresse exacte, ou recopie celle que le message propose.
+
+**Confidentialité.** Le navigateur n'interroge que notre serveur, et l'adresse tapée ne figure jamais dans une adresse web du navigateur. Notre serveur transmet seulement le texte tapé à la Base adresse nationale, service public tenu par l'IGN (Géoplateforme) : ni le nom de l'agent, ni son adresse IP. Ce texte n'est écrit dans aucun journal de l'application.
+
+**Étape 1, suite : ma semaine habituelle et mon carburant (ticket F2).** L'agent décrit une semaine ordinaire. Adresse de l'écran : `/mon-trajet/`.
 
 - **Ma semaine habituelle** : un mode pour chaque jour, du lundi au vendredi, parmi voiture seule, covoiturage, vélo / trottinette, transports en commun, marche, moto, télétravail, pas de déplacement (jour non travaillé).
 - **Mon carburant** : la question apparaît dès qu'un jour est en voiture seule, en covoiturage ou à moto (essence, diesel, éthanol E85, électrique, GPL, hybride). Sans voiture, covoiturage ni moto, aucun carburant n'est enregistré.
@@ -68,11 +82,11 @@ Règles :
 
 Absents de cet écran : le lien vers la politique de confidentialité (ticket C3, avant le premier agent réel) ; le rôle en covoiturage, les places et le détour, demandés dans un second temps dans « Mes alternatives » (ticket M8), pour classer les collègues proposés.
 
-**Enregistrement (ticket F7).** Le serveur enregistre les réponses dans Grist, tables `Semaine_type` et `Reponses`, à chaque clic sur « Continuer », « Étape précédente » ou « Voir mon bilan ». L'agent les retrouve d'un jour à l'autre. Valider deux fois remplace les réponses, sans doublon.
+**Enregistrement (ticket F7).** Le serveur enregistre les réponses dans Grist, tables `Semaine_type` et `Reponses`, à chaque clic sur « Continuer », « Étape précédente » ou « Voir mon bilan ». L'agent les retrouve d'un jour à l'autre. Valider deux fois remplace les réponses, sans doublon. Chaque adresse est enregistrée avec sa latitude et sa longitude, dans `Reponses`.
 
 Si Grist ne répond pas, une page dit à l'agent que ses réponses ne sont pas enregistrées. Il ne passe pas à l'étape suivante ; « Réessayer » renvoie ses réponses sans rien ressaisir.
 
-**Provisoire.** Tant que la connexion (C1) n'existe pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Sur un poste sans clé Grist, les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'adresse de départ et le lieu de travail viendront avec le ticket F1.
+**Provisoire.** Tant que la connexion (C1) n'existe pas, le formulaire fonctionne seulement sur un poste de développement, avec un agent fictif. Sur un poste sans clé Grist, les réponses restent en mémoire et disparaissent à l'arrêt de l'application. En ligne, ces pages sont introuvables. Le bilan (`/mon-bilan/`) ne s'ouvre que si le formulaire est terminé. L'administration et le site viennent de l'agent fictif, en attendant le rattachement (C2).
 
 ### 4. Bilan et alternatives
 
@@ -146,7 +160,7 @@ Un document Grist fermé au public, lu et modifié seulement par le serveur et l
 | `Sites` | un site de travail | Équipe | nom, administrations présentes |
 | `Agents` | un agent inscrit | Serveur | identifiant ProConnect, prénom, e-mail, administration, site, dates de consentement et de création |
 | `Semaine_type` | un jour de la semaine d'un agent | Serveur | agent, jour, mode |
-| `Reponses` | les réponses d'un agent | Serveur | agent, carburant, aides perçues, horaires et souplesse, contraintes et jours concernés, accompagnement à vélo, précisions, accord et sa date, formulaire terminé |
+| `Reponses` | les réponses d'un agent | Serveur | agent, adresse de départ et lieu de travail avec leurs coordonnées, carburant, aides perçues, horaires et souplesse, contraintes et jours concernés, accompagnement à vélo, précisions, accord et sa date, formulaire terminé |
 | `Referents` | un référent mobilité | Serveur | prénom, nom, e-mail, sites suivis |
 | `Parametres` | une valeur de calcul | Équipe | nom, valeur, unité, source, date |
 

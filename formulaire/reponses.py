@@ -42,6 +42,12 @@ CASES = {
     "formulaire_termine": "Formulaire_termine",
 }
 DATES = {"accord_donnees_le": "Accord_donnees_le"}
+# Une adresse occupe trois colonnes : son texte, sa latitude, sa longitude.
+ADRESSES = {
+    "adresse_depart": ("Adresse_depart", "Latitude_depart", "Longitude_depart"),
+    "lieu_travail": ("Lieu_travail", "Latitude_travail", "Longitude_travail"),
+}
+PARTIES_ADRESSE = ("adresse", "latitude", "longitude")
 
 
 def lire(agent):
@@ -116,6 +122,8 @@ def _vers_grist(reponses):
             case, jours = CONTRAINTES[nom]
             colonnes[case] = valeur != []
             colonnes[jours] = ["L", *valeur] if valeur else None  # « L » : une liste, pour Grist
+        elif nom in ADRESSES:
+            colonnes |= {c: valeur[p] for c, p in zip(ADRESSES[nom], PARTIES_ADRESSE, strict=True)}
         elif nom in DATES:
             colonnes[DATES[nom]] = _secondes(valeur) if valeur else None
         else:
@@ -130,12 +138,26 @@ def _depuis_grist(ligne):
     for nom, (case, jours) in CONTRAINTES.items():
         choisis = (ligne[jours] or [])[1:]
         reponses[nom] = (choisis or None) if ligne[case] else []
+    for nom, colonnes in ADRESSES.items():
+        reponses[nom] = _adresse(*[ligne[colonne] for colonne in colonnes])
     for nom, colonne in DATES.items():
         secondes = ligne[colonne]
         reponses[nom] = (
             datetime.fromtimestamp(secondes, UTC).date().isoformat() if secondes else None
         )
     return reponses | {nom: bool(ligne[colonne]) for nom, colonne in CASES.items()}
+
+
+def _adresse(texte, latitude, longitude):
+    """None s'il manque une partie, par exemple effacée à la main dans Grist : on la redemande.
+
+    Une coordonnée jamais remplie vaut 0 dans Grist. Seule la latitude le montre : la longitude
+    0 (méridien de Greenwich) traverse la France.
+    """
+    nombres = all(isinstance(valeur, int | float) for valeur in (latitude, longitude))
+    if not (texte and nombres and latitude):
+        return None
+    return dict(zip(PARTIES_ADRESSE, (texte, latitude, longitude), strict=True))
 
 
 def _secondes(jour):

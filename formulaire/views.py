@@ -2,12 +2,13 @@ import logging
 from functools import wraps
 
 from django.conf import settings
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
 from accueil.views import LIENS_EVITEMENT
 from base_grist.client import ErreurGrist
-from formulaire import reponses
+from formulaire import adresses, rattachement, reponses
 from formulaire.choix import MODES_AVEC_CARBURANT
 from formulaire.forms import FormulaireHoraires, FormulaireSemaine
 
@@ -46,11 +47,17 @@ def page_indisponible(request):
     return render(request, "formulaire/indisponible.html", contexte, status=503)
 
 
-def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=None, **contexte):
-    """Affiche une étape avec les réponses déjà données, ou enregistre et passe à la suivante."""
+def afficher_etape(
+    request, agent, classe, gabarit, titre, suivante, precedente=None, options=None, **contexte
+):
+    """Affiche une étape avec les réponses déjà données, ou enregistre et passe à la suivante.
+
+    `options` : ce que le formulaire de cette étape a besoin de savoir en plus.
+    """
+    options = options or {}
     deja = reponses.lire(agent)
     if request.method == "POST":
-        formulaire = classe(request.POST, deja=deja)
+        formulaire = classe(request.POST, deja=deja, **options)
         valide = formulaire.is_valid()
         retour = precedente and "precedente" in request.POST
         if valide or retour:
@@ -67,7 +74,7 @@ def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=
         if premier:
             formulaire.fields[premier].widget.attrs["autofocus"] = True
     else:
-        formulaire = classe(initial=classe.depuis_reponses(deja), deja=deja)
+        formulaire = classe(initial=classe.depuis_reponses(deja), deja=deja, **options)
     contexte |= {
         "skiplinks": LIENS_EVITEMENT,
         "titre_page": f"Erreur — {titre}" if formulaire.errors else titre,
@@ -78,7 +85,8 @@ def afficher_etape(request, agent, classe, gabarit, titre, suivante, precedente=
 
 @ecran_de_demonstration
 def mon_trajet(request, agent):
-    """Étape 1. L'adresse et le lieu de travail viendront avec le ticket F1."""
+    """Étape 1 : les adresses, la semaine habituelle et le carburant."""
+    agent_rattache = rattachement.lire(agent)
     return afficher_etape(
         request,
         agent,
@@ -86,8 +94,21 @@ def mon_trajet(request, agent):
         "formulaire/mon_trajet.html",
         titre="Mon trajet",
         suivante="mes_horaires",
+        options={"site": agent_rattache["site"]},
+        administration=agent_rattache["administration"],
         modes_avec_carburant=MODES_AVEC_CARBURANT,
     )
+
+
+@ecran_de_demonstration
+@require_POST
+def suggestions_adresses(request, agent):
+    """Les adresses proposées pendant la saisie. En POST : le texte n'est pas dans l'adresse web."""
+    try:
+        trouvees = adresses.chercher(request.POST.get("texte", ""))
+    except adresses.ServiceIndisponible:
+        return JsonResponse({}, status=503)
+    return JsonResponse({"adresses": [trouvee["adresse"] for trouvee in trouvees]})
 
 
 @ecran_de_demonstration

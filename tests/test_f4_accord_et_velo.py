@@ -10,6 +10,7 @@ from playwright.sync_api import expect
 
 from formulaire import reponses
 from formulaire.choix import JOURS
+from tests.adresses_fictives import DOMICILE, SITE
 
 AGENT = "A001"
 VELO = "Je peux accompagner un collègue"
@@ -17,6 +18,8 @@ ACCORD = "J'accepte le traitement de mes données"
 PRECISIONS = "Précisions complémentaires"
 
 ETAPE_1 = {
+    "adresse_depart": DOMICILE,
+    "lieu_travail": SITE,
     "semaine": dict.fromkeys(JOURS, "Voiture seule") | {"jeudi": "Vélo / trottinette"},
     "carburant": "Diesel",
     "forfait_mobilites_durables": "Non",
@@ -86,6 +89,7 @@ def test_f4_01_retirer_le_velo_de_sa_semaine_retire_le_volontariat(client):
     client.post("/mes-horaires/", ENVOI_VALIDE | {"accompagnement_velo": "on"})
     assert reponses.lire(AGENT)["accompagnement_velo"] is True
     etape_1 = {cle: valeur for cle, valeur in ETAPE_1.items() if cle != "semaine"} | SANS_VELO
+    etape_1 |= {"adresse_depart": DOMICILE["adresse"], "lieu_travail": SITE["adresse"]}
     assert client.post("/mon-trajet/", etape_1).status_code == 302
     assert reponses.lire(AGENT)["accompagnement_velo"] is False
 

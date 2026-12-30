@@ -17,6 +17,7 @@ from base_grist.mise_a_jour import mettre_a_jour
 from base_grist.structure import TABLES
 from formulaire import reponses
 from formulaire.choix import JOURS
+from tests.adresses_fictives import DOMICILE, SITE, faux_service  # noqa: F401
 from tests.test_s2_squelette import lancer_commande_django
 
 AGENT = "A001"
@@ -25,6 +26,8 @@ ETAPE_1 = dict.fromkeys(JOURS, "Voiture seule") | {
     "carburant": "Diesel",
     "forfait_mobilites_durables": "Je ne sais pas",
     "abonnement_pris_en_charge": "Non",
+    "adresse_depart": DOMICILE["adresse"],
+    "lieu_travail": SITE["adresse"],
 }
 ETAPE_2 = {
     "heure_arrivee": "08:30",
@@ -41,7 +44,7 @@ ETAPE_2 = {
 
 
 @pytest.fixture
-def base_prete(grist, settings):
+def base_prete(grist, settings, faux_service):  # noqa: F811
     """Le formulaire branché sur le faux Grist, où deux agents ont déjà une ligne."""
     settings.REPONSES_EN_MEMOIRE = False
     mettre_a_jour(TABLES)
@@ -62,6 +65,8 @@ def test_f7_01_toutes_les_reponses_sont_retrouvees(base_prete, client):
     assert client.post("/mes-horaires/", ETAPE_2).url == "/mon-bilan/"
 
     assert reponses.lire(AGENT) == {
+        "adresse_depart": DOMICILE,
+        "lieu_travail": SITE,
         "semaine": {jour: ETAPE_1[jour] for jour in JOURS},
         "carburant": "Diesel",
         "forfait_mobilites_durables": "Je ne sais pas",
@@ -143,6 +148,7 @@ def test_f7_05_les_reponses_sont_gardees_dans_la_page_et_renvoyees(
 ):
     adresse = settings.GRIST_URL
     page.goto(live_server.url + "/mon-trajet/")
+    page.get_by_label("Mon adresse de départ").fill(DOMICILE["adresse"])
     for jour in JOURS:
         page.get_by_label(jour.capitalize()).select_option("Marche")
     page.get_by_role("group", name="Je perçois le forfait").get_by_text("Oui").click()
@@ -159,6 +165,7 @@ def test_f7_05_les_reponses_sont_gardees_dans_la_page_et_renvoyees(
     expect(page.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
     assert reponses.lire(AGENT)["semaine"] == dict.fromkeys(JOURS, "Marche")
     assert reponses.lire(AGENT)["forfait_mobilites_durables"] == "Oui"
+    assert reponses.lire(AGENT)["adresse_depart"] == DOMICILE
 
 
 def test_f7_05_toutes_les_valeurs_d_une_reponse_multiple_sont_gardees(grist_en_panne, client):

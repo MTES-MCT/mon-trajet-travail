@@ -140,7 +140,7 @@ La commande `/audit-securite` passe le code au crible de trois contrôles consei
 2. **Développer** : un ticket, une branche, une Pull Request. `git pull` avant de commencer ; commits fréquents ; aucun commit direct sur `main`.
 3. **Relire** : lancer l'agent `relecteur` avec le numéro du ticket avant d'ouvrir la PR, puis corriger ses constats bloquants. En zone sensible, lancer aussi `/audit-securite`.
 4. **Recetter** : l'autre membre de l'équipe essaie la fonctionnalité sur la version de test (au démarrage, sur la version réelle tant qu'elle ne contient aucune donnée réelle : décision du 16/12/2026), critère d'acceptation par critère, puis lance une relecture par Claude depuis sa propre session (`/code-review`).
-5. **Fusionner** : la recette est validée et la CI est verte. Une PR qui touche une zone sensible attend en plus l'avis d'un développeur.
+5. **Fusionner** : la recette est validée et la CI est verte. Une PR qui touche une zone sensible attend en plus l'avis d'un développeur (sauf au démarrage, voir plus bas).
 
 L'équipe ne compte pas de développeur. La recette porte donc sur le comportement, pas sur le code : le contrôle technique repose sur les contrôles automatiques, sur les relectures par Claude et, pour les zones sensibles, sur un développeur extérieur à l'équipe.
 
@@ -154,7 +154,16 @@ Décision du 16/12/2026. Tant que la version réelle ne contient aucune donnée 
 - la CI est verte et le relecteur ne signale aucun constat bloquant ;
 - l'auteur a fait la recette lui-même, critère par critère, et l'a noté dans la PR.
 
-En zone sensible, rien ne change : recette croisée et avis du développeur référent. Dès le premier agent inscrit, la recette croisée redevient la règle pour toutes les PR. Comme pour l'exception d'absence, la décision et la fusion reviennent à l'auteur : ne jamais fusionner à sa place.
+**En zone sensible** (décision du 29/12/2026) : pendant cette période, une PR peut être fusionnée sans l'avis du développeur référent si toutes ces conditions sont réunies :
+
+- l'autre membre de l'équipe a fait la recette ;
+- `/audit-securite` ne signale rien de critique ni d'élevé ;
+- la CI est verte et le relecteur ne signale aucun constat bloquant ;
+- la PR est inscrite dans la liste « À relire par le CTO » de `docs/DECISIONS.md`.
+
+Le développeur référent relit toute la liste avant le premier agent réel. Sans cette relecture, le service n'ouvre pas.
+
+Dès le premier agent inscrit, la recette croisée redevient la règle pour toutes les PR. Comme pour l'exception d'absence, la décision et la fusion reviennent à l'auteur : ne jamais fusionner à sa place.
 
 ### En l'absence de l'autre membre
 
@@ -188,9 +197,9 @@ Elle est écrite pour un lecteur non technique et contient :
 
 Prévenir l'équipe dès qu'une demande ou un changement semble toucher une de ces zones, sans attendre la PR : au cadrage, en cours de développement ou à la relecture. Dire en langage simple quelle zone est concernée, ce qui pourrait mal tourner, et quelle question poser à un développeur. Cette alerte peut donner lieu à un échange avec le développeur référent : l'équipe décide de l'organiser, et le travail sur ce point attend sa réponse.
 
-Pendant le démarrage (aucun agent inscrit), une question au développeur référent qui ne bloque ni le ticket ni la fusion ne lui est pas envoyée : l'ajouter à la question 32 de `docs/DECISIONS.md`. Toutes sont posées avant le premier agent réel. Son avis sur chaque PR en zone sensible n'est pas concerné. En cas de doute, considérer que la question bloque.
+Pendant le démarrage (aucun agent inscrit), une question au développeur référent qui ne bloque ni le ticket ni la fusion ne lui est pas envoyée : l'ajouter à la question 32 de `docs/DECISIONS.md`. Toutes sont posées avant le premier agent réel. Son avis sur chaque PR en zone sensible suit la règle de la partie « Au démarrage ». En cas de doute, considérer que la question bloque.
 
-Ne jamais proposer la fusion d'une PR en zone sensible sans l'avis du développeur référent. En cas de doute sur le classement, répondre « oui » et prévenir.
+Ne jamais proposer la fusion d'une PR en zone sensible sans l'avis du développeur référent, sauf si toutes les conditions de la partie « Au démarrage » sont réunies. En cas de doute sur le classement, répondre « oui » et prévenir.
 
 `CLAUDE.local.md` et `.claude/settings.local.json` sont personnels et restent hors git (voir `.gitignore`). Les préférences de chacun vont là, pas dans ce fichier.
 
@@ -204,7 +213,7 @@ Un ticket est terminé quand :
 - tous les contrôles automatiques passent ;
 - le relecteur ne signale plus de constat bloquant ;
 - l'autre membre de l'équipe a validé la recette (ou l'exception de démarrage ou d'absence s'applique) ;
-- en zone sensible, `/audit-securite` ne signale aucun problème critique ou élevé et le développeur référent a donné son avis ;
+- en zone sensible, `/audit-securite` ne signale aucun problème critique ou élevé et le développeur référent a donné son avis (ou la PR est dans la liste « À relire par le CTO », au démarrage) ;
 - la PR ne contient ni donnée réelle ni secret.
 
 ## Commandes
