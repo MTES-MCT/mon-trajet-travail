@@ -2,11 +2,24 @@
 
 {% block ecran %}
   <h1>Méthode et sources</h1>
-  <p>Cette page est en préparation. Elle donnera la source de chaque valeur utilisée dans votre bilan.</p>
+  <p>Votre bilan est une estimation, calculée à partir de moyennes nationales. Il donne un bon ordre de grandeur, pas votre dépense exacte.</p>
   <h2>Coût de la voiture</h2>
-  <p>Le bilan compte le coût complet : le carburant, l'usure et l'entretien, l'assurance.</p>
-  <p>Prix du carburant : moyenne nationale à la pompe du dernier mois complet, toutes taxes comprises, publiée par le ministère de la Transition écologique.</p>
-  <h2>Autres valeurs</h2>
-  <p>Les sources du coût au kilomètre et des émissions de CO₂ sont en cours de vérification.</p>
+  <p>Le bilan compte le coût d'usage : le carburant ou la recharge, l'usure et l'entretien, l'assurance. Il ne compte pas l'achat de la voiture, le stationnement ni les péages.</p>
+  <ul>
+    <li>Prix du carburant : moyenne nationale à la pompe du dernier mois complet, toutes taxes comprises, publiée par le ministère de la Transition écologique.</li>
+    <li>Consommation : Comité des constructeurs français d'automobiles (CCFA), 2025.</li>
+    <li>Assurance : Bilan annuel des transports 2024, service statistique du ministère (SDES).</li>
+    <li>Entretien : étude ADETEC sur le coût de la voiture en 2022, actualisée avec les chiffres du SDES.</li>
+  </ul>
+  <h2>Économies</h2>
+  <p>Quand vous laissez votre voiture, nous comptons le carburant et l'entretien économisés, mais pas l'assurance : vous la payez toujours.</p>
+  <h2>Vélo, vélo électrique et trottinette</h2>
+  <p>Le bilan compte le coût d'usage : l'entretien et la recharge. Il ne compte ni l'achat, ni le remplacement de la batterie. Source pour le vélo : étude de la Fédération des usagers de la bicyclette (FUB), 2024.</p>
+  <h2>Émissions de CO₂</h2>
+  <p>Elles viennent d'Impact CO₂ (ADEME) et comprennent la fabrication du véhicule.</p>
+  <h2>Temps de travail</h2>
+  <p>Un mois compte 4 semaines de travail, et une année 10 mois, pour tenir compte des congés.</p>
+  <h2>Ce qui reste à vérifier</h2>
+  <p>Les valeurs de la voiture électrique, de l'E85, du GPL, de l'hybride, du vélo électrique, de la trottinette, de la moto et de l'abonnement de transports sont des estimations. Leurs sources sont en cours de vérification.</p>
   <a class="fr-link fr-icon-arrow-left-line fr-link--icon-left" href="{% url 'mon_bilan' %}">Revenir à mon bilan</a>
 {% endblock ecran %}

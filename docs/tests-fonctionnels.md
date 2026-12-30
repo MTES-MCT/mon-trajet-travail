@@ -71,8 +71,13 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F7-09 | #71 | Un formulaire terminé, et Grist qui tombe en panne pendant l'enregistrement de l'étape 1 | L'agent clique sur « Continuer » | Des réponses mélangées ne restent jamais « terminées » ; « Réessayer » répare tout | Oui, avec un faux Grist |
 | F7-10 | #71 | Une colonne prévue absente de Grist | L'agent ouvre un écran | La page d'indisponibilité s'affiche ; le journal nomme la colonne | Oui, avec un faux Grist |
 | F7-08 | #71 | Les deux tables | Un visiteur non identifié essaie de les lire ou d'y écrire | C'est refusé | Non : à la main, puis en permanence avec le ticket n° 10 |
+| B1-01 | #28 | Une base neuve | On lance `mettre_a_jour_grist` | Chaque valeur de `Parametres` a un nom, une unité, une source ou « À sourcer », et une date | Oui, avec un faux Grist |
+| B1-02 | #28 | Une valeur modifiée ou supprimée par l'équipe dans Grist | On la relit, ou on relance la commande | La nouvelle valeur est utilisée et jamais écrasée ; une ligne supprimée revient | Oui, avec un faux Grist ; l'usage dans un bilan viendra avec B2 |
+| B1-03 | #28 | Une valeur absente, en double, vide, nulle ou qui n'est pas un nombre | Un calcul la demande | Il est refusé, et le message la nomme | Oui, avec un faux Grist |
+| B1-04 | #28 | Un paramètre hors de la liste de départ | Le code le demande | C'est refusé, donc les tests échouent | Oui |
+| B1-05 | #28 | Le document de méthode | On le compare à la liste de départ | Il cite chaque valeur | Oui |
 | B3-01 | #30 | Un bilan calculé, avec ou sans jour en voiture seule | L'agent ouvre « Mon bilan » | Il lit sa dépense par an et par mois, son temps et son CO₂ ; en voiture, les trois parts du coût ; sinon, ni pompe ni volant | Oui, avec un exemple fictif ; à refaire avec B2 |
-| B3-02 | #30 | L'écran du bilan | L'agent déplie « Détail du calcul » | Il lit son rythme, ses kilomètres, ce qui n'est pas compté, et un lien vers la méthode et les sources | Oui ; la page « Méthode et sources » reste à compléter |
+| B3-02 | #30 | L'écran du bilan | L'agent déplie « Détail du calcul » | Il lit son rythme, ses kilomètres, ce qui n'est pas compté, et un lien vers la méthode et les sources ; l'écran dit que ce sont des estimations | Oui |
 | B3-03 | #30 | Un écran de 390 px ou de 1 280 px | L'écran s'affiche, avec ou sans voiture, ou en attente | Aucun défilement horizontal, aucune erreur d'accessibilité | Oui ; l'aspect et le lecteur d'écran se vérifient à la main |
 | B3-04 | #30 | Un bilan « en attente » | L'agent ouvre l'écran | Un message l'explique, sans montant | Oui |
 | B3-05 | #30 | Deux agents | L'un tente d'ouvrir le bilan de l'autre par l'adresse | Il ne voit que le sien | En partie : à refaire avec la connexion (C1) |

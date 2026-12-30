@@ -85,7 +85,7 @@ Ordre : F1, F2, F3 après C2. F4 peut démarrer (accord provisoire du 23/12, que
 
 | Réf. | Ticket | N° | État | Zone sensible |
 |---|---|---|---|---|
-| B1 | Paramètres de calcul : une seule valeur, avec sa source | [28](https://github.com/MTES-MCT/mon-trajet-travail/issues/28) | Prêt | non |
+| B1 | Paramètres de calcul : une seule valeur, avec sa source | [28](https://github.com/MTES-MCT/mon-trajet-travail/issues/28) | En cours | non |
 | B2 | Calculer le bilan : coût, temps et CO₂ | [29](https://github.com/MTES-MCT/mon-trajet-travail/issues/29) | Prêt | non |
 | B3 | Écran « Mon bilan » | [30](https://github.com/MTES-MCT/mon-trajet-travail/issues/30) | En cours : écran fait, calcul (B2) et carte (B5) à brancher | non |
 | B4 | Corriger mon trajet sur la carte | [31](https://github.com/MTES-MCT/mon-trajet-travail/issues/31) | Prêt | non |
@@ -102,6 +102,7 @@ Ordre : B1 et B5 en parallèle, puis B2, B3, B4. B1b au palier 2 (décision du 1
 | A2 | Calculer le gain de chaque alternative | [35](https://github.com/MTES-MCT/mon-trajet-travail/issues/35) | Prêt | non |
 | A3 | Écran « Mes alternatives » | [36](https://github.com/MTES-MCT/mon-trajet-travail/issues/36) | En cours : écran fait, modes (A1) et gains (A2) à brancher | non |
 | A4 | Carte des alternatives : itinéraire à vélo et ligne de transports en commun | [37](https://github.com/MTES-MCT/mon-trajet-travail/issues/37) | Prêt | non |
+| A5 | Calculer et afficher le trajet à pied avec l'IGN | [82](https://github.com/MTES-MCT/mon-trajet-travail/issues/82) | En attente | oui |
 
 Ordre : A1, puis A2, puis A3 et A4.
 

@@ -22,9 +22,11 @@
     </ul>
     <p class="fr-text--bold">Dont {{ cout_cache|intcomma }}&nbsp;€ {% if bilan.voiture.carburant == "Électrique" %}en plus de la recharge{% else %}invisibles à la pompe{% endif %}.</p>
     {% if bilan.cout_autres_modes %}
-      <p>Mes autres trajets : {{ bilan.cout_autres_modes|intcomma }}&nbsp;€ par mois</p>
+      <p>Mes autres trajets ({{ autres_modes|join:", "|lower }}) : {{ bilan.cout_autres_modes|intcomma }}&nbsp;€ par mois</p>
     {% endif %}
   {% endif %}
+
+  <p class="fr-text--sm">Ces montants sont des estimations, calculées à partir de moyennes nationales. Ils donnent un bon ordre de grandeur, pas votre dépense exacte.</p>
 
   <h2 class="fr-h6 fr-mb-1w">Mon temps et mon CO₂</h2>
   <ul class="fr-raw-list fr-mb-4w">

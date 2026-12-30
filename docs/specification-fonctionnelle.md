@@ -95,9 +95,10 @@ Si Grist ne répond pas, une page dit à l'agent que ses réponses ne sont pas e
 L'agent y lit :
 
 - sa dépense par an et par mois ;
-- s'il vient en voiture seule : le coût mensuel de sa voiture, une barre et une légende écrite en trois parts (carburant, usure et entretien, assurance), et « Dont … € invisibles à la pompe » (usure, entretien et assurance), ou « Dont … € en plus de la recharge » pour une voiture électrique. Ses autres trajets sont donnés à part, s'ils coûtent quelque chose ;
+- s'il vient en voiture seule : le coût mensuel de sa voiture, une barre et une légende écrite en trois parts (carburant, usure et entretien, assurance), et « Dont … € invisibles à la pompe » (usure, entretien et assurance), ou « Dont … € en plus de la recharge » pour une voiture électrique. Ses autres trajets sont donnés à part, avec leurs modes entre parenthèses, s'ils coûtent quelque chose ;
+- une phrase qui dit que les montants sont des estimations, tirées de moyennes nationales ;
 - ses heures de trajet par mois, dont les heures au volant, et son CO₂ par mois ;
-- dans « Détail du calcul », replié : son rythme par mode, ses kilomètres, ses totaux par an, ce qui n'est pas compté, et un lien vers « Méthode et sources » (`/methode-et-sources/`, à compléter : question 12).
+- dans « Détail du calcul », replié : son rythme par mode, ses kilomètres, ses totaux par an, ce qui n'est pas compté, et un lien vers « Méthode et sources » (`/methode-et-sources/`), qui résume [METHODE_DE_CALCUL.md](METHODE_DE_CALCUL.md).
 
 **Sans jour en voiture seule**, l'écran ne parle ni de pompe, ni de volant, ni de voiture : dépense, « … h de trajet par mois », CO₂ et détail.
 
@@ -163,5 +164,7 @@ Un document Grist fermé au public, lu et modifié seulement par le serveur et l
 | `Reponses` | les réponses d'un agent | Serveur | agent, adresse de départ et lieu de travail avec leurs coordonnées, carburant, aides perçues, horaires et souplesse, contraintes et jours concernés, accompagnement à vélo, précisions, accord et sa date, formulaire terminé |
 | `Referents` | un référent mobilité | Serveur | prénom, nom, e-mail, sites suivis |
 | `Parametres` | une valeur de calcul | Équipe | nom, valeur, unité, source, date |
+
+**Valeurs de calcul (ticket B1).** La commande `mettre_a_jour_grist` ajoute dans `Parametres` les valeurs de départ qui manquent, sans jamais modifier une ligne existante. L'équipe les corrige dans Grist (valeur, source, date, jamais le nom), sans nouvelle mise en ligne. Une valeur absente, en double, vide, nulle ou qui n'est pas un nombre fait refuser le calcul, avec un message qui la nomme. Liste, formules et sources : [METHODE_DE_CALCUL.md](METHODE_DE_CALCUL.md).
 
 Les autres tables et colonnes arrivent avec le ticket qui en a besoin.

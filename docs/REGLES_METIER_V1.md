@@ -27,7 +27,7 @@ Le formulaire calcule les itinéraires dans le navigateur dès que les deux adre
 | Vélo + TC | Transitous (MOTIS) | Durée intermodale, correspondances | Idem |
 | Lieux de covoiturage | Base nationale des lieux de covoiturage (BNLC), fichier local | Parkings proches des zones de rendez-vous | Fichier à mettre à jour à la main |
 
-**Décidé (18/11/2026)** : Google Maps (Routes) seulement pour le temps en voiture avec trafic. Coût estimé : nul pour 5 000 agents à une requête chacun (quota gratuit mensuel), environ 50 $ pour un aller et un retour. À vérifier avant : niveau de facturation du trafic, heure de départ type, envoi de coordonnées arrondies plutôt que d'adresses (RGPD).
+**Décidé (18/11/2026), remplacé le 30/12/2026 par l'IGN** (`DECISIONS.md`) : Google Maps (Routes) seulement pour le temps en voiture avec trafic. Coût estimé : nul pour 5 000 agents à une requête chacun (quota gratuit mensuel), environ 50 $ pour un aller et un retour. À vérifier avant : niveau de facturation du trafic, heure de départ type, envoi de coordonnées arrondies plutôt que d'adresses (RGPD).
 
 À étudier (backlog) : Navitia pour les TC, Géovélo pour le vélo, part de pistes cyclables comme critère de « vélo crédible ».
 
@@ -54,7 +54,7 @@ Toutes les valeurs sont **mensuelles**, calculées dans des formules Grist. Le n
 
 **Ce que demande la maquette V13** : euros par mois et par an, heures au volant dont temps dans les bouchons, CO₂, gain annuel de chaque option, forfait mobilités durables (100 € dès 30 jours à vélo ou en covoiturage, 200 € à 60 jours, 300 € à 100 jours ; rien pour le bus), abonnement TC déduit de la prise en charge.
 
-**Décidé (05/11/2026)** : coût complet au prix actuel du carburant.
+**Décidé (05/11/2026, modifié le 30/12/2026)** : coût d'usage, hors achat du véhicule, au prix actuel du carburant (`METHODE_DE_CALCUL.md`).
 
 ---
 

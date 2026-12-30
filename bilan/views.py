@@ -6,7 +6,7 @@ from django.shortcuts import redirect, render
 from accueil.views import LIENS_EVITEMENT
 from bilan import alternatives, bilans
 from formulaire import reponses
-from formulaire.choix import MODES
+from formulaire.choix import MODES, MODES_SANS_TRAJET, VOITURE
 from formulaire.views import ecran_de_demonstration
 
 
@@ -58,6 +58,11 @@ def mon_bilan(request, agent):
     if voiture:
         contexte["cout_cache"] = voiture["cout_usure"] + voiture["cout_assurance"]
         contexte["cout_voiture"] = voiture["cout_carburant"] + contexte["cout_cache"]
+        contexte["autres_modes"] = [
+            ligne["mode"]
+            for ligne in contexte["rythme"]
+            if ligne["mode"] not in [VOITURE, *MODES_SANS_TRAJET]
+        ]
     return render(request, "bilan/mon_bilan.html", contexte)
 
 
@@ -123,6 +128,6 @@ def mes_alternatives(request, agent):
 
 @ecran_de_demonstration
 def methode(request, agent):
-    """Méthode et sources du bilan. À compléter avec les sources (question 12)."""
+    """Méthode et sources du bilan : résumé de docs/METHODE_DE_CALCUL.md."""
     contexte = {"skiplinks": LIENS_EVITEMENT, "titre_page": "Méthode et sources"}
     return render(request, "bilan/methode.html", contexte)
