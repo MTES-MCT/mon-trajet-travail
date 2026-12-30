@@ -371,3 +371,71 @@ def test_f3_09_sans_javascript_les_jours_restent_visibles_et_le_serveur_verifie(
     verifier_bilan(page)
     assert reponses.lire(AGENT)["contrainte_matin"] == []
     contexte.close()
+
+
+CONTRAINTES_DU_COVOITURAGE = [
+    MATIN,
+    SOIR,
+    "Covoiturer à l'aller seulement",
+    "J'ai des déplacements professionnels",
+]
+
+
+@pytest.mark.parametrize(
+    "mode, demandees",
+    [
+        ("Voiture seule", True),
+        ("Covoiturage", True),
+        ("Vélo / trottinette", False),
+        ("Transports en commun", False),
+        ("Marche", False),
+        ("Scooter / moto", False),
+    ],
+)
+def test_f3_11_les_contraintes_dependent_du_mode(ecran, mode, demandees):
+    # Un seul jour suffit.
+    semaine = dict.fromkeys(JOURS, "Télétravail") | {"mardi": mode}
+    reponses.enregistrer(AGENT, {"semaine": semaine})
+    ecran.reload()
+    for libelle in CONTRAINTES_DU_COVOITURAGE:
+        expect(ecran.get_by_role("checkbox", name=libelle)).to_have_count(int(demandees))
+    cocher(ecran, "Je rentre manger chez moi le midi")
+    remplir_horaires(ecran)
+    terminer(ecran)
+    verifier_bilan(ecran)
+    assert reponses.lire(AGENT)["retour_le_midi"] is True
+
+
+@pytest.mark.accessibilite
+def test_f3_11_l_ecran_court_n_a_pas_d_erreur_d_accessibilite(ecran):
+    reponses.enregistrer(AGENT, {"semaine": dict.fromkeys(JOURS, "Marche")})
+    ecran.reload()
+    resultats = Axe().run(ecran)
+    assert resultats.violations_count == 0, resultats.generate_report()
+
+
+def test_f3_11_ne_plus_venir_en_voiture_efface_les_contraintes(client):
+    donnees = {
+        "contrainte_matin": ["mardi"],
+        "contrainte_soir": None,
+        "covoiturage_aller_seulement": True,
+        "deplacements_professionnels": True,
+        "retour_le_midi": True,
+    }
+    reponses.enregistrer(AGENT, donnees)
+    etape_1 = {
+        "adresse_depart": DOMICILE["adresse"],
+        "lieu_travail": SITE["adresse"],
+        "carburant": "Diesel",
+        "forfait_mobilites_durables": "Non",
+        "abonnement_pris_en_charge": "Non",
+    }
+    client.post("/mon-trajet/", etape_1 | dict.fromkeys(JOURS, "Voiture seule"))
+    assert reponses.lire(AGENT).items() >= donnees.items()
+
+    client.post("/mon-trajet/", etape_1 | dict.fromkeys(JOURS, "Marche"))
+    enregistre = reponses.lire(AGENT)
+    assert enregistre["contrainte_matin"] == enregistre["contrainte_soir"] == []
+    assert enregistre["covoiturage_aller_seulement"] is False
+    assert enregistre["deplacements_professionnels"] is False
+    assert enregistre["retour_le_midi"] is True

@@ -12,6 +12,21 @@ def options(valeurs, vide=None):
     return premiere + [(valeur, choix.LIBELLES.get(valeur, valeur)) for valeur in valeurs]
 
 
+# Réponses d'un agent à qui l'étape 2 ne demande pas ses contraintes.
+SANS_CONTRAINTE = {
+    "contrainte_matin": [],
+    "contrainte_soir": [],
+    "covoiturage_aller_seulement": False,
+    "deplacements_professionnels": False,
+}
+
+
+def demande_les_contraintes(reponses):
+    """Elles servent au covoiturage : sans jour en voiture, on ne les demande pas."""
+    modes = reponses.get("semaine", {}).values()
+    return any(mode in choix.MODES_AVEC_CONTRAINTES for mode in modes)
+
+
 class FormulaireEtape(DsfrBaseForm):
     """Base des étapes. `deja` : les réponses déjà enregistrées, toutes étapes confondues."""
 
@@ -165,6 +180,8 @@ class FormulaireSemaine(FormulaireEtape):
         if choix.VELO not in reponses["semaine"].values():
             # L'étape 2 ne pose plus la question : l'ancienne réponse ne doit pas rester.
             reponses["accompagnement_velo"] = False
+        if not demande_les_contraintes(reponses):
+            reponses |= SANS_CONTRAINTE
         return reponses
 
 
@@ -257,6 +274,9 @@ class FormulaireHoraires(FormulaireEtape):
         # Sans jour à vélo, la question n'est pas posée.
         if choix.VELO not in self.deja.get("semaine", {}).values():
             del self.fields["accompagnement_velo"]
+        if not demande_les_contraintes(self.deja):
+            for nom in ["matin", "soir", *SANS_CONTRAINTE]:
+                del self.fields[nom]
 
     def clean(self):
         donnees = super().clean()
@@ -265,8 +285,8 @@ class FormulaireHoraires(FormulaireEtape):
             self.add_error("heure_depart", "L'heure de départ doit être après l'heure d'arrivée.")
         for moment in ["matin", "soir"]:
             jours = f"contrainte_{moment}"
-            if not donnees[moment]:
-                # Case décochée : les jours ne sont pas demandés, on ignore leur contenu.
+            if not donnees.get(moment):
+                # Case décochée ou absente : les jours ne sont pas demandés, on ignore leur contenu.
                 donnees[jours] = []
                 self.errors.pop(jours, None)
             elif not donnees.get(jours) and jours not in self.errors:

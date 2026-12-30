@@ -20,13 +20,17 @@
     <fieldset class="fr-fieldset" aria-labelledby="contraintes-legende">
       <legend class="fr-fieldset__legend" id="contraintes-legende">Mes contraintes (facultatif)</legend>
       <div class="fr-fieldset__element">
+        {% if formulaire.matin %}
         {{ formulaire.matin.as_field_group }}
         <div data-si-coche="{{ formulaire.matin.id_for_label }}">{{ formulaire.contrainte_matin.as_field_group }}</div>
         {{ formulaire.soir.as_field_group }}
         <div data-si-coche="{{ formulaire.soir.id_for_label }}">{{ formulaire.contrainte_soir.as_field_group }}</div>
+        {% endif %}
         {{ formulaire.retour_le_midi.as_field_group }}
+        {% if formulaire.covoiturage_aller_seulement %}
         {{ formulaire.covoiturage_aller_seulement.as_field_group }}
         {{ formulaire.deplacements_professionnels.as_field_group }}
+        {% endif %}
       </div>
     </fieldset>
 

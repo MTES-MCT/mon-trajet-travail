@@ -54,6 +54,7 @@ Règles :
 
 - **J'arrive au travail à**, **Je repars du travail à** : une heure chacune, puis « fixe » ou « souple (± 15 min) ». Les quatre réponses sont obligatoires.
 - **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, repas de midi chez soi (une seule case, qui vaut pour tous les jours de travail sur site), covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
+- **Sans jour en voiture seule ni en covoiturage**, seul le repas de midi est demandé : les autres contraintes ne servent qu'au covoiturage et aux trajets en voiture. Retirer ces jours de sa semaine, à l'étape 1, efface aussi ces réponses.
 - Les jours concernés, du lundi au vendredi, apparaissent quand la contrainte du matin ou du soir est cochée.
 
 Règles :
