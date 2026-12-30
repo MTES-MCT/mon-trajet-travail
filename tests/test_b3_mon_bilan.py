@@ -48,7 +48,8 @@ def test_b3_01_un_agent_en_voiture_lit_son_bilan(live_server, page):
     for part in ["Diesel : 52 €", "Usure et entretien : 40 €", "Assurance : 26 €"]:
         assert part in texte
     assert "Dont 66 € invisibles à la pompe." in texte
-    assert "Mes autres trajets : 2 € par mois" in texte
+    assert "Mes autres trajets (vélo / trottinette) : 2 € par mois" in texte
+    assert "Ces montants sont des estimations" in texte
     assert "18 h de trajet par mois, dont 13 h au volant" in texte
     assert "91 kg de CO₂ par mois" in texte
 

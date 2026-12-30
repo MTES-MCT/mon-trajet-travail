@@ -129,6 +129,8 @@ GRIST_V2_API_KEY=
 
 **Dans Grist, on peut changer le titre d'une colonne, jamais le nom d'une table** : l'application ne la retrouverait plus, et relancer la commande en créerait une nouvelle, vide. Avant de changer un titre, avoir lancé la commande une fois sur ce document : c'est elle qui protège les colonnes.
 
+La commande ajoute aussi dans `Parametres` les valeurs de calcul qui manquent. **On y change la valeur, la source et la date, jamais le nom** : la ligne d'origine reviendrait avec sa valeur de départ.
+
 **Règles d'accès, une fois par document, à la main.** Accès public désactivé dans le partage. Puis, dans « Règles d'accès », activer les permissions avancées et ajouter une règle par défaut avec le « + » du tableau « Toutes » : condition `user.Access != OWNER`, « Tout refuser ». Elle passe avant les lignes grisées, qui ne se suppriment pas. Le compte de service doit être propriétaire du document.
 
 ### Proxy du ministère (RIE)
