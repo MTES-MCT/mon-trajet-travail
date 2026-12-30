@@ -53,7 +53,7 @@ Règles :
 **Étape 2, « Mes horaires et mes contraintes » (ticket F3).** L'agent indique ses horaires et ce qui l'empêche parfois de changer de mode. Adresse de l'écran : `/mes-horaires/`.
 
 - **J'arrive au travail à**, **Je repars du travail à** : une heure chacune, puis « fixe » ou « souple (± 15 min) ». Les quatre réponses sont obligatoires.
-- **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, retour chez soi le midi, covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
+- **Mes contraintes (facultatif)** : contrainte le matin, contrainte le soir, repas de midi chez soi (une seule case, qui vaut pour tous les jours de travail sur site), covoiturage à l'aller seulement, déplacements professionnels en journée avec sa voiture.
 - Les jours concernés, du lundi au vendredi, apparaissent quand la contrainte du matin ou du soir est cochée.
 
 Règles :

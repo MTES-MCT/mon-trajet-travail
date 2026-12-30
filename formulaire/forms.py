@@ -221,7 +221,9 @@ class FormulaireHoraires(FormulaireEtape):
     )
     contrainte_soir = champ_jours("Jours concernés le soir")
     retour_le_midi = forms.BooleanField(
-        label="Je rentre parfois chez moi le midi", required=False
+        label="Je rentre manger chez moi le midi",
+        help_text="Compté pour tous vos jours de travail sur site.",
+        required=False,
     )
     covoiturage_aller_seulement = forms.BooleanField(
         label="Covoiturer à l'aller seulement me conviendrait",
