@@ -26,7 +26,7 @@ Un test par critère d'acceptation de chaque ticket. Ce document les décrit en 
 | F1-01 | #19 | Un agent rattaché | Il tape le début de son adresse, choisit une suggestion à la souris ou au clavier, et continue | Son adresse et ses coordonnées sont enregistrées ; son lieu de travail était déjà rempli | Oui, avec un faux service ; à vérifier aussi à la main avec le vrai |
 | F1-02 | #19 | Une adresse vide, ou absente des suggestions | L'agent continue | Un message lié au champ s'affiche, cite l'adresse la plus proche, et rien n'est enregistré ; la liste se rouvre ; les coordonnées envoyées par le navigateur sont ignorées | Oui |
 | F1-03 | #19 | Le service d'adresses en panne | L'agent tape, puis continue | Un message le dit, sa saisie est conservée | Oui |
-| F1-04 | #19 | Un lieu de travail modifié | Il est à plus de 1 km du site, ou à moins | Refusé avec une explication, ou accepté | Oui |
+| F1-04 | #19 | Un lieu de travail prérempli mais faux | L'agent le corrige, même loin du site | Une adresse choisie dans la liste est acceptée et enregistrée ; une adresse hors de la liste est refusée | Oui |
 | F1-05 | #19 | L'étape 1 de bout en bout | On observe le navigateur | Il n'appelle que notre serveur, et aucune adresse ne figure dans une adresse web | Oui |
 | F1-06 | #19 | Le service d'adresses | Notre serveur l'appelle | Seul le texte tapé part ; ni redirection suivie, ni texte dans les journaux ; une réponse anormale est traitée comme une panne | Oui, avec un faux serveur |
 | F1-07 | #19 | Un écran de 390 px ou de 1 280 px, liste ouverte ou erreurs affichées | L'écran s'affiche | Aucun défilement horizontal, aucune erreur d'accessibilité | Oui ; le lecteur d'écran se vérifie à la main |

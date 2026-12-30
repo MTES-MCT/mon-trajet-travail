@@ -17,7 +17,6 @@ from base_grist.mise_a_jour import mettre_a_jour
 from base_grist.structure import TABLES
 from formulaire import adresses, reponses
 from formulaire.choix import JOURS
-from formulaire.forms import FormulaireSemaine
 from tests.adresses_fictives import ANNEXE, DOMICILE, LOIN, RUE, SITE, faux_service  # noqa: F401
 
 AGENT = "A001"
@@ -245,22 +244,27 @@ def test_f1_03_en_panne_l_envoi_garde_la_saisie(client, en_panne):
     assert f'value="{DOMICILE["adresse"]}"' in page.content.decode()
 
 
-# Critère 4 : lieu de travail proche du site.
+# Critère 4 : le lieu de travail prérempli peut être faux, l'agent le corrige sans limite de distance.
 
 
-def test_f1_04_le_lieu_de_travail_reste_proche_du_site(client, faux_service):  # noqa: F811
-    page = client.post("/mon-trajet/", ENVOI | {"lieu_travail": LOIN["adresse"]})
+def test_f1_04_le_lieu_de_travail_se_corrige_meme_loin_du_site(ecran):
+    champ = ecran.get_by_label(TRAVAIL)
+    expect(champ).to_have_value(SITE["adresse"])
+    expect(champ).to_have_accessible_description(re.compile("Si vous travaillez ailleurs, corrigez-la"))
+    ecran.get_by_label(DEPART).fill(DOMICILE["adresse"])
+    remplir_la_suite(ecran)
+    champ.fill("lointain")
+    ecran.get_by_role("option", name=LOIN["adresse"]).click()
+    ecran.get_by_role("button", name="Continuer").click()
+    expect(ecran.get_by_role("heading", level=1)).to_contain_text("Mes horaires")
+    assert reponses.lire(AGENT)["lieu_travail"] == LOIN
+
+
+def test_f1_04_un_lieu_de_travail_corrige_doit_etre_dans_la_liste(client, faux_service):  # noqa: F811
+    page = client.post("/mon-trajet/", ENVOI | {"lieu_travail": "rue du lointain"})
     assert list(erreurs(page)) == ["lieu_travail"]
-    message = erreurs(page)["lieu_travail"][0]
-    assert "à plus de 1\xa0km de votre site" in message and SITE["adresse"] in message
-
-    assert client.post("/mon-trajet/", ENVOI | {"lieu_travail": ANNEXE["adresse"]}).status_code == 302
-    assert reponses.lire(AGENT)["lieu_travail"] == ANNEXE
-
-
-def test_f1_04_sans_site_le_controle_n_est_jamais_saute(faux_service):  # noqa: F811
-    with pytest.raises(TypeError):
-        FormulaireSemaine(ENVOI | {"lieu_travail": LOIN["adresse"]}).is_valid()
+    assert LOIN["adresse"] in erreurs(page)["lieu_travail"][0]
+    assert reponses.lire(AGENT) == {}
 
 
 # Critère 5 : le navigateur n'appelle que notre serveur, rien dans les adresses web.

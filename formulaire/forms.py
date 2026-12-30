@@ -29,11 +29,6 @@ class FormulaireEtape(DsfrBaseForm):
         return {}
 
 
-# Le lieu de travail peut être précisé, mais reste sur le site de l'agent.
-# PROVISOIRE : cette distance ira dans la table `Parametres` avec le ticket B1.
-DISTANCE_MAX_SITE_KM = 1
-
-
 def champ_adresse(label, aide, message):
     # Pas de remplissage par le navigateur : sa liste cacherait nos suggestions.
     return forms.CharField(
@@ -58,7 +53,7 @@ class FormulaireSemaine(FormulaireEtape):
     )
     lieu_travail = champ_adresse(
         "Mon lieu de travail",
-        f"L'adresse de votre site. Vous pouvez la préciser, à {DISTANCE_MAX_SITE_KM}\u00a0km au plus.",
+        "L'adresse connue pour votre site. Si vous travaillez ailleurs, corrigez-la.",
         "Indiquez l'adresse de votre lieu de travail.",
     )
     carburant = forms.ChoiceField(
@@ -125,16 +120,7 @@ class FormulaireSemaine(FormulaireEtape):
         return self.adresse_choisie("adresse_depart", self.deja.get("adresse_depart"))
 
     def clean_lieu_travail(self):
-        lieu = self.adresse_choisie("lieu_travail", self.site, self.deja.get("lieu_travail"))
-        if self.site is None and lieu == self.deja.get("lieu_travail"):
-            return lieu  # l'étape 2 relit une adresse déjà contrôlée
-        # Sans site, une nouvelle adresse provoque une erreur : le contrôle n'est jamais sauté.
-        if adresses.distance_km(lieu, self.site) > DISTANCE_MAX_SITE_KM:
-            raise forms.ValidationError(
-                f"Cette adresse est à plus de {DISTANCE_MAX_SITE_KM}\u00a0km de votre site "
-                f"({self.site['adresse']}). Choisissez une adresse plus proche."
-            )
-        return lieu
+        return self.adresse_choisie("lieu_travail", self.site, self.deja.get("lieu_travail"))
 
     def clean(self):
         donnees = super().clean()

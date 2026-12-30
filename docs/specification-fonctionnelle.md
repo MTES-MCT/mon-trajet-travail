@@ -25,14 +25,13 @@ Elle ne demande ni connexion ni donnée, et tous ses fichiers (styles, polices, 
 **Étape 1, « Mon trajet » : mon adresse de départ et mon lieu de travail (ticket F1).** Le haut de l'écran `/mon-trajet/` rappelle l'administration de l'agent, puis demande deux adresses, obligatoires.
 
 - **Mon adresse de départ** : dès trois caractères, cinq adresses au plus sont proposées. L'agent en choisit une, à la souris ou au clavier (flèches, Entrée ; Échap ferme la liste). Entrée sans choix met la première adresse en surbrillance. Après une erreur, la liste se rouvre. L'aide précise : « Jamais affichée. Vos collègues voient une zone de 500 m. »
-- **Mon lieu de travail** : déjà rempli avec l'adresse du site. L'agent peut la préciser, à 1 km du site au plus.
+- **Mon lieu de travail** : déjà rempli avec l'adresse du site. Elle peut être fausse : l'agent la corrige s'il travaille ailleurs, sans limite de distance. Avec ProConnect, le site viendra du SIRET (ticket C2).
 
 Règles :
 
 - l'adresse doit faire partie des suggestions. Sinon, un message le dit et cite la plus proche. Une commune seule n'est pas proposée : elle est trop imprécise. Une rue sans numéro est acceptée ;
 - l'adresse est enregistrée avec ses coordonnées. Elles viennent toujours du service d'adresses, jamais du navigateur ;
 - si le service d'adresses ne répond pas, un message le dit et la saisie est conservée. Une adresse déjà enregistrée n'est pas vérifiée de nouveau : l'agent peut continuer ;
-- un lieu de travail trop éloigné du site est refusé, avec un message qui rappelle l'adresse du site ;
 - sans JavaScript, il n'y a pas de suggestions : l'agent écrit l'adresse exacte, ou recopie celle que le message propose.
 
 **Confidentialité.** Le navigateur n'interroge que notre serveur, et l'adresse tapée ne figure jamais dans une adresse web du navigateur. Notre serveur transmet seulement le texte tapé à la Base adresse nationale, service public tenu par l'IGN (Géoplateforme) : ni le nom de l'agent, ni son adresse IP. Ce texte n'est écrit dans aucun journal de l'application.
